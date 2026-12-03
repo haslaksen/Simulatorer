@@ -37,7 +37,17 @@
 :root{--lk-w:1040px}
 :root[data-theme]{--bg:var(--lk-bg);--panel:var(--lk-panel);--ink:var(--lk-ink);--muted:var(--lk-muted);--line:var(--lk-line);--accent:var(--lk-orange);--accent-ink:var(--lk-on-accent);--ok:var(--lk-green);--bad:var(--lk-red);--bench:var(--lk-steel-soft);--bench-line:var(--lk-line);--display:var(--lk-font);--body:var(--lk-font);--mono:var(--lk-mono);}
 .wrap > header > div:first-child{display:none!important}
-</style><!--lk:head-slutt--></head><body><!--lk:start-->
+</style><!--lk:head-slutt--><style id="skjerm-pc">
+/* PC-skjerm (1366×768 og større): figuren til venstre, innstillingene i en kolonne til høyre. Mobil er som før. */
+@media (min-width:1100px){
+body .wrap{max-width:1360px;padding-block:12px 40px;grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+body .wrap>*{grid-column:1/-1}
+body .wrap>.stage{grid-column:1}
+body .wrap>.grid{grid-column:2;grid-template-columns:1fr}
+body #over{max-height:calc((100vh - 248px)*.35)}
+}
+</style>
+</head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Momentnøkkel</span></a>
   <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
