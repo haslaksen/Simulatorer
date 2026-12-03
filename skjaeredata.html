@@ -677,10 +677,77 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
   }
   addEventListener('resize', resize);
 
+  // ---------- Verktøytegninger (sett ovenfra, nesen i (0,0), y opp) ----------
+  function inset(P, d){ // flytt alle kantene innover med d
+    const n = P.length, cx = P.reduce((a,p)=>a+p[0],0)/n, cyy = P.reduce((a,p)=>a+p[1],0)/n, L = [];
+    for(let i=0;i<n;i++){
+      const a = P[i], b = P[(i+1)%n]; let nx = a[1]-b[1], ny = b[0]-a[0]; const l = Math.hypot(nx,ny); nx/=l; ny/=l;
+      if((cx-a[0])*nx + (cyy-a[1])*ny < 0){ nx=-nx; ny=-ny; }
+      L.push([a[0]+nx*d, a[1]+ny*d, b[0]-a[0], b[1]-a[1]]);
+    }
+    return L.map((l,i) => { const m = L[(i+n-1)%n], den = m[2]*l[3]-m[3]*l[2], u = ((l[0]-m[0])*l[3]-(l[1]-m[1])*l[2])/den; return [m[0]+m[2]*u, m[1]+m[3]*u]; }); // hjørne i ligger mellom kant i-1 og i
+  }
+  function roundPoly(P, R){
+    const n = P.length; ctx.beginPath();
+    ctx.moveTo((P[0][0]+P[1][0])/2, (P[0][1]+P[1][1])/2);
+    for(let i=1;i<=n;i++){ const a = P[i%n], b = P[(i+1)%n]; ctx.arcTo(a[0], a[1], b[0], b[1], R[i%n]); }
+    ctx.closePath();
+  }
+  // DNMG: 55° rombe, negativt skjær med hull og sponbryter, i holder med 93° innstillingsvinkel (PDJNR)
+  function drawDNMG(x, y, H){
+    const L = clamp(H*0.13, 26, 40), u = L/36, rad = d => d*Math.PI/180;
+    const N = [0,0], A = [L*Math.cos(rad(87)), L*Math.sin(rad(87))], B = [L*Math.cos(rad(32)), L*Math.sin(rad(32))];
+    const C = [A[0]+B[0], A[1]+B[1]], P = [N, B, C, A], M = [C[0]/2, C[1]/2];
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, -1);
+    // holder: hode og skaft
+    const hx0 = -1.5*u, hx1 = C[0]+16*u;
+    const head = [[hx0, 14*u], [hx0, 400], [hx1, 400], [hx1, B[1]+4*u], [B[0]+4*u, B[1]+1*u], [B[0]*.45, B[1]*.45+3*u]];
+    const g = ctx.createLinearGradient(hx0, 0, hx1, 0);
+    g.addColorStop(0, '#2f353a'); g.addColorStop(.25, '#4f575e'); g.addColorStop(1, '#353c42');
+    ctx.fillStyle = g; roundPoly(head, [3*u,0,0,3*u,2*u,2*u]); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(hx0, C[1]+14*u); ctx.lineTo(hx1, C[1]+14*u); ctx.stroke(); // overgang hode/skaft
+    // underlagsplate
+    ctx.fillStyle = '#8b9298'; roundPoly(inset(P, -1.6*u), [2*u,2*u,3*u,2*u]); ctx.fill();
+    // låseskrue for vippearmen bak skjæret
+    const sx = C[0]+5*u, sy = C[1]+3*u;
+    ctx.fillStyle = '#1f2428'; ctx.beginPath(); ctx.arc(sx, sy, 5*u, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#7d858c'; ctx.lineWidth = 1.2*u; ctx.beginPath(); ctx.arc(sx, sy, 2.4*u, 0, 7); ctx.stroke();
+    // skjæret
+    const ins = ctx.createLinearGradient(0, 0, C[0], C[1]);
+    ins.addColorStop(0, '#e2c25a'); ins.addColorStop(.55, '#c9a640'); ins.addColorStop(1, '#a8862c');
+    ctx.fillStyle = ins; roundPoly(P, [1.8*u, 1.2*u, 1.8*u, 1.2*u]); ctx.fill();
+    ctx.strokeStyle = '#6e5517'; ctx.lineWidth = 1; ctx.stroke();
+    // sponbryter: spor innenfor eggfasen, platå i midten
+    ctx.fillStyle = '#8f7225'; roundPoly(inset(P, 2.2*u), [2*u,1.5*u,2*u,1.5*u]); ctx.fill();
+    ctx.fillStyle = '#d4b24c'; roundPoly(inset(P, 4.6*u), [2*u,2*u,2*u,2*u]); ctx.fill();
+    ctx.strokeStyle = 'rgba(80,60,10,.5)'; ctx.lineWidth = .8; ctx.stroke();
+    // liten sponformer ved nesen
+    const nb = [(B[0]+A[0])*.13, (B[1]+A[1])*.13];
+    ctx.fillStyle = '#d4b24c'; ctx.beginPath(); ctx.ellipse(nb[0], nb[1], 2.2*u, 1.4*u, rad(60), 0, 7); ctx.fill();
+    // hull med vippearm
+    ctx.fillStyle = '#b8962f'; ctx.beginPath(); ctx.arc(M[0], M[1], 6.6*u, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1b1f22'; ctx.beginPath(); ctx.arc(M[0], M[1], 5*u, 0, 7); ctx.fill();
+    ctx.fillStyle = '#6a7279'; ctx.beginPath(); ctx.arc(M[0]+1.6*u, M[1]+1.2*u, 2.4*u, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  // HSS dreiestål: firkantet stål slipt til spiss
+  function drawHSS(x, y, H){
+    const L = clamp(H*0.13, 26, 40), u = L/36, w = 30*u, rad = d => d*Math.PI/180;
+    const ax = 36*u*Math.cos(rad(87)), by = w*Math.tan(rad(32));
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, -1);
+    const g = ctx.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, '#9aa0a5'); g.addColorStop(.35, '#e4e7ea'); g.addColorStop(1, '#a9afb4');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(w, by); ctx.lineTo(w, 400); ctx.lineTo(ax, 400); ctx.lineTo(ax, 36*u); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#5d646a'; ctx.lineWidth = 1; ctx.stroke();
+    // slipt sponflate
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(2*u, 3*u); ctx.lineTo(w-3*u, by+1*u); ctx.lineTo(w-3*u, by+14*u); ctx.lineTo(ax+3*u, 30*u); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
   function drawLathe(W, H, dt){
     const s = S(), c = sim.c, m = mat(), t = tool();
     const ink = tok('--ink'), muted = tok('--muted');
-    const cy = H*0.5, x0 = 70, xE = W - 24;
+    const cy = H*0.5, x0 = 70, xE = W - 70;
     const rpx = 12 + (s.D - 5)/195*(H*0.3 - 12), ppm = rpx/(s.D/2);
     const apx = clamp(s.ap*ppm, 1.5, rpx*.6), rc = rpx - apx;
     const span = xE - x0 - 26;
@@ -707,9 +774,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     // verktøy
     const tipY = cy - rc;
     const rv = c.vc / c.R.vcHi;
-    ctx.fillStyle = '#3b4247'; ctx.fillRect(tx+4, tipY - 78, 30, 62);
-    ctx.fillStyle = t.hm ? '#c9a640' : '#cfd3d6';
-    ctx.beginPath(); ctx.moveTo(tx, tipY); ctx.lineTo(tx+26, tipY-10); ctx.lineTo(tx+34, tipY-24); ctx.lineTo(tx+8, tipY-16); ctx.closePath(); ctx.fill();
+    if(t.hm) drawDNMG(tx, tipY, H); else drawHSS(tx, tipY, H);
     if(rv > 1.3){
       ctx.fillStyle = `rgba(255,${t.hm?140:80},40,${t.hm?.45:.75})`;
       ctx.beginPath(); ctx.arc(tx+4, tipY-4, t.hm ? 8 : 12, 0, 7); ctx.fill();
