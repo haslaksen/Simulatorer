@@ -163,6 +163,27 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
 #prof .dim{stroke:var(--accent);stroke-width:1.5;fill:none}
 #prof .tool{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .rafacts{display:grid;gap:4px;font-variant-numeric:tabular-nums}
+/* PC-skjerm (1366×768 og større): maskinen til venstre, oppsett og innstilling ved siden av, alt synlig uten å scrolle */
+@media (min-width:1200px){
+.wrap{max-width:1400px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);align-items:start}
+.wrap > header{grid-column:1/-1}
+.wrap > .grid{display:contents}
+.stage{grid-column:1;grid-row:2}
+#setupcard{grid-column:2;grid-row:2}
+#machcard{grid-column:3;grid-row:2}
+/* Oppgave: oppsettet er låst og står i oppgaveteksten, så oppgaven tar plassen og oppsettet flyttes ned */
+#taskcard{grid-column:2;grid-row:2}
+.wrap:has(#taskcard:not([hidden])) #setupcard{grid-row:3}
+.wrap > .grid > .wide{grid-column:1/-1}
+#cv{height:250px}
+}
+@media (min-width:1200px) and (max-height:900px){
+.wrap{padding-block:12px 40px;gap:12px}
+#cv{height:220px}
+.card{padding:12px 14px;gap:10px}
+.notes .note{font-size:14px}
+.task{font-size:19px}
+}
 </style>
 
 <div class="wrap">
