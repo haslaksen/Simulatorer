@@ -37,7 +37,14 @@
 :root{--lk-w:1160px}
 :root[data-theme]{--bg:var(--lk-bg);--panel:var(--lk-panel);--ink:var(--lk-ink);--muted:var(--lk-muted);--line:var(--lk-line);--accent:var(--lk-orange);--accent-soft:var(--lk-orange-soft);--accent-ink:var(--lk-orange);--f-display:var(--lk-font);--f-body:var(--lk-font);--f-mono:var(--lk-mono);}
 .wrap > header > div:first-child{display:none!important}
-body{padding:0!important}.wrap{padding:20px 16px 40px}</style><!--lk:head-slutt--></head><body><!--lk:start-->
+body{padding:0!important}.wrap{padding:20px 16px 40px}</style><!--lk:head-slutt--><style id="skjerm-pc">
+/* PC-skjerm (1366×768 og større): alle materialene på én rad og maskinen tilpasset høyden, så start-knappen synes uten å scrolle. Mobil er som før. */
+@media (min-width:1100px){
+body .wrap{max-width:1340px}
+body .rig canvas{height:min(440px,calc(100vh - 375px))}
+body .chartbox canvas{height:min(400px,calc(100vh - 415px))}
+}
+</style></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Strekkprøve</span></a>
   <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
