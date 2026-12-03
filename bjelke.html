@@ -37,7 +37,12 @@
 :root{--lk-w:1240px}
 :root[data-theme]{--paper:var(--lk-bg);--sheet:var(--lk-panel);--ink:var(--lk-ink);--muted:var(--lk-muted);--rule:var(--lk-line);--accent:var(--lk-orange);--ok:var(--lk-green);--bad:var(--lk-red);--f-display:var(--lk-font);--f-body:var(--lk-font);--f-mono:var(--lk-mono);}
 .wrap > header{display:none!important}
-</style><!--lk:head-slutt--></head><body><!--lk:start-->
+</style><!--lk:head-slutt--><style id="skjerm-pc">
+/* PC-skjerm (1366×768 og større): innstillingene til venstre blir stående mens du ser på diagrammene, og får egen rullefelt. Mobil er som før. */
+@media (min-width:861px){
+body .layout>aside.panel{position:sticky;top:64px;max-height:calc(100vh - 72px);overflow-y:auto}
+}
+</style></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Bjelke</span></a>
   <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
