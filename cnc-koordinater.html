@@ -64,6 +64,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .note.ok{border-color:var(--ok)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
+/* Liten PC (1366×768): figur til venstre, «Flytt verktøyet» og «Oppgave» til høyre, uten å scrolle */
+@media (min-width:1000px){
+.wrap{max-width:1240px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.wrap>header{grid-column:1/-1}
+.wrap>.grid{grid-template-columns:1fr;gap:12px}
+#fig{max-height:calc(100vh - 245px)}
+}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
 .coords{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .coords label{display:grid;gap:2px;font:700 20px var(--display)}
