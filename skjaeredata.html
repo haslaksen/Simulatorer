@@ -209,6 +209,16 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
 .tile{position:relative}
 .tfx{position:absolute;right:12px;top:10px;font-size:15px;color:var(--ink);font-weight:600}
 .formula .fx{font-family:var(--mono);margin-block:2px}
+.iso.S{background:#e8590c}.iso.H{background:#8a9299}
+details.info{position:relative;margin-left:auto;font-weight:500}
+details.info > summary{list-style:none;cursor:pointer;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 9px;white-space:nowrap}
+details.info > summary::-webkit-details-marker{display:none}
+details.info[open] > summary{color:var(--ink);border-color:var(--accent)}
+details.info .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(330px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:14px;line-height:1.4}
+details.info .pop p{margin:4px 0 6px;color:var(--muted)}
+details.info .pop ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+details.info .pop li{display:flex;align-items:center;gap:8px}
+details.info .pop .iso{width:22px;height:22px;font-size:13px;border-radius:5px}
 details.more > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
 details.more > summary::-webkit-details-marker{display:none}
 details.more > summary::before{content:"▸";color:var(--muted);font-size:14px;transition:transform .15s}
@@ -286,7 +296,20 @@ details.more:not([open]){padding-block:12px}
         <div class="fb" id="fb" hidden></div>
       </div>
 
-      <div class="step setup"><span class="sh">Velg materiale</span>
+      <div class="step setup"><span class="sh"><span>Velg materiale</span>
+        <details class="info" id="isoinfo"><summary title="Hva betyr bokstavene og fargene?">ⓘ Materialgrupper</summary>
+          <div class="pop">
+            <b>ISO-materialgrupper</b>
+            <p>Skjærprodusentene deler materialene i grupper. Gruppen bestemmer hvilket skjær og hvilken v<sub>c</sub> du velger. Fargen står på verktøyeskene.</p>
+            <ul>
+              <li><span class="iso P">P</span> Stål (ulegert og lavlegert)</li>
+              <li><span class="iso M">M</span> Rustfritt stål</li>
+              <li><span class="iso K">K</span> Støpejern</li>
+              <li><span class="iso N">N</span> Aluminium, kobber, messing og plast</li>
+              <li><span class="iso S">S</span> Varmefaste legeringer og titan</li>
+              <li><span class="iso H">H</span> Herdet stål</li>
+            </ul>
+          </div></details></span>
         <div class="chips mats" id="matbtns" role="group" aria-label="Materiale"></div></div>
 
       <div class="step setup"><span class="sh">Velg verktøy</span>
@@ -789,6 +812,7 @@ details.more:not([open]){padding-block:12px}
     if(st.mode === 'oppgave') newTask(); else { checked = false; update(); }
   });
   document.querySelectorAll('#optabs button').forEach(b => b.onclick = () => { st.op = b.dataset.op; st.dreiing.raT = st.op === 'grov' ? 6.3 : 1.6; defaultsCut(); update(); });
+  document.addEventListener('click', e => { const d = $('isoinfo'); if(d.open && !d.contains(e.target)) d.open = false; });
   $('opentab').onclick = () => { $('tabdet').open = true; $('tabdet').scrollIntoView({behavior:'smooth', block:'start'}); };
   $('drange').oninput = e => { const s = S(); s.D = +e.target.value; if(tool().kind === 'plan') defaultZ(); s.ae = Math.min(s.ae, s.D); update(); };
   $('dtext').onchange = e => { const v = num(e.target.value), t = tool(); if(isFinite(v)) { S().D = clamp(v, t.Dmin, t.Dmax); S().ae = Math.min(S().ae, S().D); } $('dtext').blur(); update(); };
