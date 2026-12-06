@@ -137,7 +137,7 @@ if (renderer) {
   const place = (cm, pos, look, aspect) => { const k = Math.max(1, 1.5/aspect); cm.position.set(look[0] + (pos[0]-look[0])*k, look[1] + (pos[1]-look[1])*k, look[2] + (pos[2]-look[2])*k); cm.lookAt(look[0], look[1], look[2]); };
   const proj = (cm, x, y, z, W, H) => { const v = new THREE.Vector3(x, y, z).project(cm); return [(v.x + 1)/2*W, (1 - v.y)/2*H]; };
 
-  // Ekte skjærende verktøy: tverrsnitt med sponspor som vris rundt aksen (spiral). y = 0 er spissen/enden.
+  // Ekte skjærende verktøy: tverrsnitt med sponspor som vris rundt aksen. Høyrespiral (som vanlige bor og freser): sett forfra stiger sporene mot høyre, og når verktøyet roterer med klokka sett ovenfra, vandrer sporene oppover (sponet føres opp). y = 0 er spissen/enden.
   // o: {R, web, flutes, flute (vinkelbredde), cutLen, shankLen, pitch, tip (høyde på spissen, 0 = flat ende)}
   function fluted(o){
     const N = 96, pos = [], idx = [];
@@ -152,8 +152,8 @@ if (renderer) {
     const ring = (y, sc, twist, plain) => { const base = pos.length/3; for (let i = 0; i < N; i++) { const th = i/N*2*Math.PI, r = (plain ? o.R : prof(th))*sc, a = th + twist; pos.push(Math.cos(a)*r, y, Math.sin(a)*r); } return base; };
     const rings = [];
     const tipSteps = o.tip > 0 ? 10 : 0, steps = 70;
-    if (o.tip > 0) for (let j = 0; j <= tipSteps; j++) { const y = o.tip*j/tipSteps; rings.push(ring(y, Math.max(0.02, j/tipSteps), y/o.pitch*2*Math.PI)); }
-    for (let j = o.tip > 0 ? 1 : 0; j <= steps; j++) { const y = o.tip + (o.cutLen - o.tip)*j/steps; rings.push(ring(y, 1, y/o.pitch*2*Math.PI)); }
+    if (o.tip > 0) for (let j = 0; j <= tipSteps; j++) { const y = o.tip*j/tipSteps; rings.push(ring(y, Math.max(0.02, j/tipSteps), -y/o.pitch*2*Math.PI)); }
+    for (let j = o.tip > 0 ? 1 : 0; j <= steps; j++) { const y = o.tip + (o.cutLen - o.tip)*j/steps; rings.push(ring(y, 1, -y/o.pitch*2*Math.PI)); }
     rings.push(ring(o.cutLen + 0.08, 1, 0, true));          // overgang til skaftet
     rings.push(ring(o.cutLen + o.shankLen, 1, 0, true));
     for (let k = 0; k < rings.length - 1; k++) for (let i = 0; i < N; i++) {
