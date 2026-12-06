@@ -720,20 +720,24 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     const N = [0,0], A = [L*Math.cos(rad(87)), L*Math.sin(rad(87))], B = [L*Math.cos(rad(32)), L*Math.sin(rad(32))];
     const C = [A[0]+B[0], A[1]+B[1]], P = [N, B, C, A], M = [C[0]/2, C[1]/2];
     ctx.save(); ctx.translate(x, y); ctx.scale(1, -1);
-    // holder: hode og skaft
-    const hx0 = -1.5*u, hx1 = C[0]+16*u;
-    const head = [[hx0, 14*u], [hx0, 400], [hx1, 400], [hx1, B[1]+4*u], [B[0]+4*u, B[1]+1*u], [B[0]*.45, B[1]*.45+3*u]];
-    const g = ctx.createLinearGradient(hx0, 0, hx1, 0);
-    g.addColorStop(0, '#2f353a'); g.addColorStop(.25, '#4f575e'); g.addColorStop(1, '#353c42');
-    ctx.fillStyle = g; roundPoly(head, [3*u,0,0,3*u,2*u,2*u]); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(hx0, C[1]+14*u); ctx.lineTo(hx1, C[1]+14*u); ctx.stroke(); // overgang hode/skaft
+    // holder: PDJNR, skrått hode og skaft vinkelrett på emnet (etter Håkons referansefigur)
+    const sc = p => [p[0]*u, p[1]*u];
+    const hold = [B, sc([81,50]), sc([81,400]), sc([16,400]), sc([16,93]), sc([6,90]), [A[0]-1*u, A[1]+2*u]];
+    const g = ctx.createLinearGradient(0, 0, 81*u, 0);
+    g.addColorStop(0, '#2f353a'); g.addColorStop(.3, '#4f575e'); g.addColorStop(1, '#353c42');
+    ctx.fillStyle = g; roundPoly(hold, [2*u,2*u,0,0,1.5*u,1.5*u,1*u]); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.beginPath();
+    ctx.moveTo(16*u, 86*u); ctx.lineTo(81*u, 86*u); ctx.moveTo(16*u, 93*u); ctx.lineTo(81*u, 93*u); ctx.stroke(); // overgang hode/skaft
+    // spor for låsestiften
+    ctx.save(); ctx.translate(39.5*u, 50.5*u); ctx.rotate(rad(32));
+    ctx.fillStyle = '#1f2428'; roundPoly([[-3.5*u,-6.5*u],[3.5*u,-6.5*u],[3.5*u,6.5*u],[-3.5*u,6.5*u]], [3.4*u,3.4*u,3.4*u,3.4*u]); ctx.fill();
+    ctx.restore();
     // underlagsplate
     ctx.fillStyle = '#8b9298'; roundPoly(inset(P, -1.6*u), [2*u,2*u,3*u,2*u]); ctx.fill();
-    // låseskrue for vippearmen bak skjæret
-    const sx = C[0]+5*u, sy = C[1]+3*u;
-    ctx.fillStyle = '#1f2428'; ctx.beginPath(); ctx.arc(sx, sy, 5*u, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#7d858c'; ctx.lineWidth = 1.2*u; ctx.beginPath(); ctx.arc(sx, sy, 2.4*u, 0, 7); ctx.stroke();
+    // låseskrue
+    ctx.fillStyle = '#1f2428'; ctx.beginPath(); ctx.arc(15*u, 64*u, 7*u, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#7d858c'; ctx.lineWidth = 1.4*u; ctx.beginPath(); ctx.arc(15*u, 64*u, 3.4*u, 0, 7); ctx.stroke();
     // skjæret
     const ins = ctx.createLinearGradient(0, 0, C[0], C[1]);
     ins.addColorStop(0, '#e2c25a'); ins.addColorStop(.55, '#c9a640'); ins.addColorStop(1, '#a8862c');
