@@ -41,11 +41,10 @@ if (renderer) {
   sun.shadow.bias = -0.0004; sun.shadow.radius = 4;
   scene.add(sun);
 
-  // Maskinbenk (vange) under emnet
+  // Bare en svak skygge under (ingen benk): bildet viser chuck, dreiestål og emne
   const steelDark = new THREE.MeshStandardMaterial({color: 0x4a5157, metalness: .6, roughness: .45});
-  const bed = new THREE.Mesh(new THREE.BoxGeometry(17, 0.8, 5.5), new THREE.MeshStandardMaterial({color: 0x5b6369, metalness: .3, roughness: .6}));
-  bed.position.set(0, -2.9, 0.6); bed.receiveShadow = true; scene.add(bed);
-  for (const z of [-1.4, 2.6]) { const w = new THREE.Mesh(new THREE.BoxGeometry(16, 0.25, 0.7), steelDark); w.position.set(0, -2.4, z); w.receiveShadow = w.castShadow = true; scene.add(w); }
+  const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({opacity: .18}));
+  shadowFloor.rotation.x = -Math.PI/2; shadowFloor.position.y = -2.6; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
 
   // Tekstur med svake striper rundt emnet, så rotasjonen synes
   const tc = document.createElement('canvas'); tc.width = 512; tc.height = 8;
@@ -57,12 +56,22 @@ if (renderer) {
   const spin = new THREE.Group(); scene.add(spin);
   const X0 = -4.6, XE = 4.6;
   const chuckMat = new THREE.MeshStandardMaterial({color: 0x585f66, metalness: .75, roughness: .35});
+  // Trebakkechuck: kropp + frontplate, og tre trinnbakker som går inn til emnet og griper rundt det
+  const FACE = X0 - 0.35;                                   // chuckens frontflate
   const chuck = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 1.3, 64), chuckMat);
-  chuck.rotation.z = Math.PI/2; chuck.position.x = X0 - 0.95; chuck.castShadow = true; spin.add(chuck);
+  chuck.rotation.z = Math.PI/2; chuck.position.x = FACE - 0.65; chuck.castShadow = true; spin.add(chuck);
+  const front = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.1, 0.06, 64), new THREE.MeshStandardMaterial({color: 0x6b737a, metalness: .7, roughness: .3}));
+  front.rotation.z = Math.PI/2; front.position.x = FACE - 0.03; spin.add(front);
+  const jawMat = new THREE.MeshStandardMaterial({color: 0x7b838a, metalness: .75, roughness: .3});
+  const slotMat = new THREE.MeshStandardMaterial({color: 0x2a2f33, metalness: .4, roughness: .6});
   const jaws = [];
   for (let k = 0; k < 3; k++) {
-    const j = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.9, 0.55), new THREE.MeshStandardMaterial({color: 0x6f777e, metalness: .7, roughness: .35}));
-    j.castShadow = true; jaws.push(j); spin.add(j);
+    const g = new THREE.Group();
+    const outer = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1, 0.62), jawMat);   // ytre, høyt trinn
+    const inner = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1, 0.62), jawMat);   // indre trinn som griper emnet
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.02, 1, 0.7), slotMat);    // spor i frontplata
+    [outer, inner].forEach(m => { m.castShadow = m.receiveShadow = true; g.add(m); });
+    g.add(slot); g.userData = {outer, inner, slot}; jaws.push(g); spin.add(g);
   }
   const wpMat = new THREE.MeshStandardMaterial({color: 0x9aa3aa, metalness: .9, roughness: .28, map: stripe});
   const faceMat = new THREE.MeshStandardMaterial({color: 0x9aa3aa, metalness: .9, roughness: .4});
@@ -94,18 +103,154 @@ if (renderer) {
   flat(shape(toward(P, .55), [plat]), 0.012, gold, 0.057);                                      // platå
   const screw = new THREE.Mesh(new THREE.CylinderGeometry(4.6*u, 4.6*u, 0.12, 24), new THREE.MeshStandardMaterial({color: 0x1d2125, metalness: .7, roughness: .4}));
   screw.position.set(M[0], 0.0, M[1]); tool.add(screw);
-  // stålholder (verktøyblokk) og planslede under skaftet
-  const post = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.9, 1.5), new THREE.MeshStandardMaterial({color: 0x6a7278, metalness: .5, roughness: .45}));
-  post.position.set(48*u, -0.62 - 0.45, 175*u); post.castShadow = post.receiveShadow = true; tool.add(post);
-  const slide = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.3, 3.2), new THREE.MeshStandardMaterial({color: 0x585f65, metalness: .45, roughness: .5}));
-  slide.position.set(48*u, -1.67, 175*u); slide.castShadow = slide.receiveShadow = true; tool.add(slide);
   const lock = new THREE.Mesh(new THREE.CylinderGeometry(7*u, 7*u, 0.1, 24), screw.material); lock.position.set(15*u, -0.02, 64*u); tool.add(lock);
   const glow = new THREE.PointLight ? null : null;
+
+
+  // ---------- Felles for boring og fresing ----------
+  const envTex = scene.environment;
+  function lightScene(){
+    const sc = new THREE.Scene(); sc.environment = envTex;
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x50565c, 0.8));
+    const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(-3, 12, 10); d.castShadow = true;
+    d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, {left:-8, right:8, top:8, bottom:-8, near:1, far:40}); d.shadow.bias = -0.0004;
+    sc.add(d);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({opacity: .18})); f.rotation.x = -Math.PI/2; f.position.y = -2.2; f.receiveShadow = true; sc.add(f);
+    return sc;
+  }
+  // skrulinjer (sponspor) på bor og fres
+  function fluteTex(dark){
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); g.fillStyle = dark;
+    for (let k = -1; k < 3; k++) { g.beginPath(); g.moveTo(k*128, 256); g.lineTo(k*128 + 70, 256); g.lineTo(k*128 + 70 + 256, 0); g.lineTo(k*128 + 256, 0); g.closePath(); g.fill(); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  // skravur for snittflaten
+  const hc = document.createElement('canvas'); hc.width = hc.height = 64; { const g = hc.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,64,64); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (let k = -64; k < 128; k += 16) { g.beginPath(); g.moveTo(k, 64); g.lineTo(k + 64, 0); g.stroke(); } }
+  const hatch = new THREE.CanvasTexture(hc); hatch.wrapS = hatch.wrapT = THREE.RepeatWrapping; hatch.repeat.set(2, 2); hatch.colorSpace = THREE.SRGBColorSpace;
+  const camB = new THREE.PerspectiveCamera(30, 2, 0.1, 100), camM = new THREE.PerspectiveCamera(30, 2, 0.1, 100);
+  const view = (sc, cm, W, H) => {
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
+    cm.aspect = W/H; cm.updateProjectionMatrix(); renderer.render(sc, cm);
+  };
+  // smale skjermer (mobil): kameraet trekkes lenger unna så hele maskinen er med
+  const place = (cm, pos, look, aspect) => { const k = Math.max(1, 1.5/aspect); cm.position.set(look[0] + (pos[0]-look[0])*k, look[1] + (pos[1]-look[1])*k, look[2] + (pos[2]-look[2])*k); cm.lookAt(look[0], look[1], look[2]); };
+  const proj = (cm, x, y, z, W, H) => { const v = new THREE.Vector3(x, y, z).project(cm); return [(v.x + 1)/2*W, (1 - v.y)/2*H]; };
+
+  // ---------- Boring: emne skåret gjennom hullet, bor i borekjoks ----------
+  const sB = lightScene();
+  const blkSide = new THREE.MeshStandardMaterial({color: 0x9aa3aa, metalness: .85, roughness: .35});
+  const blkCut = new THREE.MeshStandardMaterial({color: 0x9aa3aa, metalness: .4, roughness: .6, map: hatch});
+  let blk = null, blkKey = '';
+  const holeMat = new THREE.MeshStandardMaterial({color: 0x6d757c, metalness: .8, roughness: .45, side: THREE.BackSide});
+  const holeWall = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48, 1, true, Math.PI/2, Math.PI), holeMat); sB.add(holeWall);
+  const drill = new THREE.Group(); sB.add(drill);
+  const drillMat = new THREE.MeshStandardMaterial({color: 0xe2e6e9, metalness: .55, roughness: .3, map: fluteTex('#8a9197')});
+  const dBody = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), drillMat); dBody.castShadow = true; drill.add(dBody);
+  const dTip = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 48), new THREE.MeshStandardMaterial({color: 0xd5dade, metalness: .55, roughness: .3})); dTip.rotation.x = Math.PI; drill.add(dTip);
+  const kMat = new THREE.MeshStandardMaterial({color: 0x5d656b, metalness: .75, roughness: .3});
+  const kBody = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.1, 48), kMat), kCone = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.3, 0.45, 48), kMat);
+  kBody.castShadow = kCone.castShadow = true; sB.add(kBody); sB.add(kCone);
+  const blkParts = [];
+  function block(d, rp, cone){
+    const key = [d.toFixed(3), rp.toFixed(3), cone.toFixed(3)].join();
+    if (key === blkKey) return; blkKey = key;
+    blkParts.forEach(m => { sB.remove(m); m.geometry.dispose(); }); blkParts.length = 0;
+    const W = 3, B = -1.8, Z = 2.6, wall = Math.max(0, d - cone);
+    const add = (g, mat, setup) => { const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; setup && setup(m); sB.add(m); blkParts.push(m); };
+    // snittflaten foran (z = 0) med hullprofilen: sylinder + spiss
+    const f = new THREE.Shape(); f.moveTo(-W, B); f.lineTo(W, B); f.lineTo(W, 0);
+    if (d > 0.001) { f.lineTo(rp, 0); f.lineTo(rp, -wall); f.lineTo(0, -d); f.lineTo(-rp, -wall); f.lineTo(-rp, 0); }
+    f.lineTo(-W, 0); f.closePath();
+    const fg = new THREE.ShapeGeometry(f), uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i)/1.5, uv.getY(i)/1.5);
+    add(fg, blkCut, m => m.position.z = 0.003);
+    // klossen under hullveggen
+    add(new THREE.BoxGeometry(2*W, -wall - B, Z), blkSide, m => m.position.set(0, (B - wall)/2, -Z/2));
+    // øverste lag med halvt hull (sett ovenfra: halvsirkel bak snittet)
+    if (wall > 0.001) {
+      const t = new THREE.Shape(); t.moveTo(-W, -Z); t.lineTo(W, -Z); t.lineTo(W, 0); t.lineTo(rp, 0); t.absarc(0, 0, rp, 0, Math.PI, true); t.lineTo(-W, 0); t.closePath();
+      add(new THREE.ExtrudeGeometry(t, {depth: wall, bevelEnabled: false, curveSegments: 32}), blkSide, m => { m.rotation.x = Math.PI/2; m.position.y = 0; });
+    }
+  }
+
+  // ---------- Fresing: emne med frest spor, fres i spindel ----------
+  const sM = lightScene();
+  const mMat = new THREE.MeshStandardMaterial({color: 0x9aa3aa, metalness: .85, roughness: .32});
+  const parts = [0,1,2,3].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), mMat); m.castShadow = m.receiveShadow = true; sM.add(m); return m; });
+  const cutter = new THREE.Group(); sM.add(cutter);
+  const endMat = new THREE.MeshStandardMaterial({color: 0xd5dade, metalness: .55, roughness: .3, map: fluteTex('#7d858b')});
+  const endMill = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), endMat); endMill.castShadow = true; cutter.add(endMill);
+  const faceBody = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.8, 1, 64), new THREE.MeshStandardMaterial({color: 0x3b4247, metalness: .6, roughness: .4})); faceBody.castShadow = true; cutter.add(faceBody);
+  const inserts = [];
+  for (let k = 0; k < 10; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.22), gold); m.castShadow = true; inserts.push(m); cutter.add(m); }
+  const arbor = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), new THREE.MeshStandardMaterial({color: 0xa7aeb4, metalness: .55, roughness: .3})); arbor.castShadow = true; sM.add(arbor);
 
   let lastBench = '';
   window.Sim3D = {
     ok: true,
     hide() { if (renderer.domElement.style.display !== 'none') { renderer.domElement.style.display = 'none'; cv.style.background = ''; } },
+    show(bench) {
+      const el = renderer.domElement;
+      if (el.style.display !== 'block') { el.style.display = 'block'; cv.style.background = 'transparent'; }
+      if (bench !== lastBench) { const c = new THREE.Color(bench); scene.background = sB.background = sM.background = c; renderer.setClearColor(c); lastBench = bench; }
+    },
+    size(W, H) {
+      const el = renderer.domElement, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (el.width !== Math.round(W*dpr) || el.height !== Math.round(H*dpr)) { renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); }
+    },
+    // p: {W, H, D, tip (grader), hm, prog, phase, col, bench}
+    drill(p) {
+      this.show(p.bench); this.size(p.W, p.H);
+      const rp = 0.14 + p.D/30*0.5, cone = rp/Math.tan(p.tip/2*Math.PI/180);
+      const maxD = 1.5, depth = p.prog*maxD;               // dybden spissen har nådd under oversiden
+      blkSide.color.set(p.col); blkCut.color.set(p.col);
+      block(depth, rp, cone);
+      holeWall.visible = depth > cone*0.2;
+      const wallH = Math.max(0.001, depth - cone); holeWall.scale.set(rp*0.999, wallH, rp*0.999); holeWall.position.set(0, -wallH/2, 0);
+      const tipY = -depth, top = 2.9, bodyLen = top - (tipY + cone);
+      dBody.scale.set(rp, bodyLen, rp); dBody.position.y = tipY + cone + bodyLen/2;
+      drillMat.map.repeat.set(1, bodyLen/(rp*4.5));
+      dTip.scale.set(rp, cone, rp); dTip.position.y = tipY + cone/2;
+      drill.rotation.y = -p.phase;                         // med klokka sett ovenfra
+      kBody.position.y = top + 0.55; kCone.position.y = top - 0.2;
+      place(camB, [2.6, 4.6, 9.5], [0.2, 0.2, 0], p.W/p.H);
+      view(sB, camB, p.W, p.H);
+      const [tx, ty] = proj(camB, 0, 0, 0, p.W, p.H), [ex, ey] = proj(camB, rp, 0, 0, p.W, p.H), [ax, ay] = proj(camB, 0, top - 0.6, 0, p.W, p.H), [bx] = proj(camB, rp, top - 0.6, 0, p.W, p.H);
+      return {tipX: tx, tipY: ty, rpx: Math.abs(ex - tx), arrowX: ax, arrowY: ay, arrowR: Math.abs(bx - ax)};
+    },
+    // p: {W, H, D, plan, z, ap, ae, prog, phase, col, bench, hm}
+    mill(p) {
+      this.show(p.bench); this.size(p.W, p.H);
+      const rp = p.plan ? 0.75 + (p.D - 40)/85*0.75 : 0.18 + p.D/25*0.55, ppm = rp/(p.D/2);
+      const ap = Math.min(Math.max(p.ap*ppm, 0.05), 0.9), ae = Math.min(Math.max(p.ae*ppm, 0.05), 2*rp);
+      const L = 3.6, Wd = 1.8, Hh = 1.4;                   // emnet: x ±L, z ±Wd, y fra -Hh til 0
+      const cx = -L - rp + p.prog*(2*L + 2*rp);
+      const xc = Math.min(Math.max(cx, -L), L);            // så langt sporet er frest
+      const z0 = Wd - ae;                                   // sporet ligger mot forkanten (operatøren)
+      const box = (m, x0, x1, y0, y1, za, zb) => { const w = Math.max(x1 - x0, 1e-3); m.visible = x1 - x0 > 1e-3; m.scale.set(w, y1 - y0, zb - za); m.position.set((x0 + x1)/2, (y0 + y1)/2, (za + zb)/2); };
+      mMat.color.set(p.col);
+      box(parts[0], -L, L, -Hh, -ap, -Wd, Wd);              // under sporet
+      box(parts[1], -L, L, -ap, 0, -Wd, z0);                // ved siden av sporet
+      box(parts[2], xc, L, -ap, 0, z0, Wd);                 // ikke frest ennå
+      parts[3].visible = false;
+      endMill.visible = !p.plan; faceBody.visible = p.plan; inserts.forEach((m, k) => m.visible = p.plan && k < p.z);
+      const zc = z0 + rp - (p.plan ? 0 : 0);                // fresens senter
+      const zC = p.plan ? Wd - ae + rp : Wd - ae + rp;
+      if (p.plan) {
+        faceBody.scale.set(rp, 0.6, rp); faceBody.position.y = 0.3;
+        inserts.forEach((m, k) => { const a = k*2*Math.PI/p.z; m.position.set(Math.cos(a)*(rp - 0.1), 0.06, Math.sin(a)*(rp - 0.1)); m.rotation.y = -a; });
+        endMat.map.repeat.set(1, 1);
+      } else {
+        const len = ap + 1.6; endMill.scale.set(rp, len, rp); endMill.position.y = -ap + len/2;
+        endMat.map.repeat.set(Math.max(1, p.z/2), len/(rp*3.5));
+      }
+      cutter.position.set(cx, 0, zC); cutter.rotation.y = -p.phase;
+      const aTop = p.plan ? 0.6 : 1.6 - ap; arbor.scale.set(p.plan ? rp*0.45 : rp*1.35, p.plan ? 1.4 : 0.9, p.plan ? rp*0.45 : rp*1.35); arbor.position.set(cx, aTop + (p.plan ? 0.7 : 0.45), zC);
+      place(camM, [2.2, 7.5, 10], [0, -0.6, 0.4], p.W/p.H);
+      view(sM, camM, p.W, p.H);
+      const [x, y] = proj(camM, cx, 0, zC, p.W, p.H), [x2] = proj(camM, cx + rp, 0, zC, p.W, p.H);
+      return {cx: x, cy: y, rp: Math.abs(x2 - x), inWork: cx + rp > -L && cx - rp < L};
+    },
     // p: {W, H, WL, D, ap, prog, phase, col, bench}
     lathe(p) {
       const el = renderer.domElement;
@@ -118,16 +263,23 @@ if (renderer) {
       const rc = r - Math.min(Math.max(p.ap/(p.D/2)*r, 0.04), r*0.6);
       const xt = XE - 0.25 - p.prog*(XE - X0 - 0.9);
       wpMat.color.set(p.col); faceMat.color.set(p.col);
-      uncut.scale.set(r, xt - X0, r); uncut.position.x = (X0 + xt)/2;
+      uncut.scale.set(r, xt - FACE, r); uncut.position.x = (FACE + xt)/2;
       cut.scale.set(rc, XE - xt, rc); cut.position.x = (xt + XE)/2;
       shoulder.scale.set(r, 1, r); shoulder.position.x = xt;
       endFace.scale.set(rc, 1, rc); endFace.position.x = XE;
-      jaws.forEach((j, k) => { const a = k*2*Math.PI/3; j.position.set(X0 - 0.1, Math.cos(a)*(r + 0.42), Math.sin(a)*(r + 0.42)); j.rotation.x = -a; });
+      jaws.forEach((g, k) => {
+        const a = k*2*Math.PI/3 + Math.PI/6, {outer, inner, slot} = g.userData;
+        g.rotation.x = a;                                   // gruppens y-akse peker radielt ut
+        const ri = r, rm = r + 0.35, ro = 1.95;               // indre trinn fra emnet, ytre trinn videre ut
+        inner.scale.y = rm - ri; inner.position.set(FACE + 0.425, (ri + rm)/2, 0);
+        outer.scale.y = ro - rm; outer.position.set(FACE + 0.275, (rm + ro)/2, 0);
+        slot.scale.y = 2.0 - ri; slot.position.set(FACE + 0.005, (ri + 2.0)/2, 0);
+      });
       spin.rotation.x = p.phase;
       tool.position.set(xt, 0, rc);
       // kamera: skrått ovenfra og forfra, emnet til venstre i bildet
       cam.aspect = p.WL/p.H; cam.updateProjectionMatrix();
-      cam.position.set(1.0, 11.5, 14.5); cam.lookAt(0.0, -0.9, 1.0);
+      place(cam, [1.0, 11.5, 14.5], [0.0, -0.9, 1.0], p.WL/p.H);
       renderer.setScissorTest(false); renderer.setViewport(0, 0, p.W, p.H); renderer.clear();
       renderer.setViewport(0, 0, p.WL, p.H);
       renderer.render(scene, cam);

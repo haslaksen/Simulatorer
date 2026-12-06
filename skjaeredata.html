@@ -999,6 +999,11 @@ details.more:not([open]){padding-block:12px}
     const rp = clamp(t.kind === 'plan' ? 10 + s.D*0.45 : 8 + s.D*1.3, 8, H*0.34), ppm = rp/(s.D/2);
     const xa = 30, xb = W - 30, span = xb - xa + 2*rp;
     const cx = xa - rp + sim.prog*span;
+    if(window.Sim3D && window.Sim3D.ok){
+      const q = window.Sim3D.mill({W, H, D:s.D, plan:t.kind === 'plan', z:s.z, ap:s.ap, ae:s.ae, prog:sim.prog, phase:sim.phase, col:m.col, bench:tok('--bench'), hm:t.hm});
+      if(c.vc / c.R.vcHi > 1.3){ ctx.fillStyle = 'rgba(255,110,40,.35)'; ctx.beginPath(); ctx.ellipse(q.cx, q.cy, q.rp + 6, (q.rp + 6)*0.6, 0, 0, 7); ctx.fill(); }
+      return {tipX: q.cx, tipY: q.cy, dirX: 1, dirY: -1, ppm, span, mill:true, cx:q.cx, cy:q.cy, rp:q.rp, inWork:q.inWork};
+    }
     ctx.fillStyle = m.col; ctx.fillRect(xa, top, xb-xa, bot-top);
     ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(xa, top, xb-xa, 4);
     // frest spor
@@ -1035,6 +1040,20 @@ details.more:not([open]){padding-block:12px}
     const rp = clamp(5 + s.D*2.1, 7, H*0.15), ppm = rp/(s.D/2);
     const cone = rp/Math.tan((t.tip/2)*Math.PI/180);
     const depth = sim.prog*Tpx, tipY = top - cone*0.6 + depth;
+    if(window.Sim3D && window.Sim3D.ok){
+      const q = window.Sim3D.drill({W, H, D:s.D, tip:t.tip, hm:t.hm, prog:sim.prog, phase:sim.phase, col:m.col, bench:tok('--bench')});
+      const ew = q.arrowR + 16, eh = 7, ey = q.arrowY;
+      ctx.strokeStyle = '#1c6fd1'; ctx.fillStyle = '#1c6fd1'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(q.arrowX, ey, ew, eh, 0, 0.15, Math.PI - 0.25); ctx.stroke();
+      const ax = q.arrowX - ew*Math.cos(0.25), ay = ey + eh*Math.sin(0.25);
+      ctx.beginPath(); ctx.moveTo(ax - 9, ay - 2); ctx.lineTo(ax + 1, ay - 7); ctx.lineTo(ax + 1, ay + 4); ctx.closePath(); ctx.fill();
+      ctx.font = '600 13px Barlow, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.fillText('Med klokka sett ovenfra', q.arrowX + ew + 8, ey);
+      ctx.fillStyle = tok('--ink'); ctx.fillText('Ø ' + fmt(s.D, s.D%1?1:0) + ' mm · spissvinkel ' + t.tip + '°', q.arrowX + ew + 8, ey + 22);
+      if(c.vc / c.R.vcHi > 1.3){ ctx.fillStyle = 'rgba(255,110,40,.4)'; ctx.beginPath(); ctx.arc(q.tipX, q.tipY, q.rpx + 8, 0, 7); ctx.fill(); }
+      if(sim.prog > .98) sim.prog = 0;
+      return {tipX: q.tipX, tipY: q.tipY, ppm, span: Tpx, rp: q.rpx, drill:true};
+    }
     // emnet i snitt med skravur
     const xa = W*0.08, xb = W*0.82;
     ctx.fillStyle = m.col; ctx.fillRect(xa, top, xb-xa, bot-top);
@@ -1086,7 +1105,7 @@ details.more:not([open]){padding-block:12px}
     const r = cv.getBoundingClientRect(), W = r.width, H = r.height;
     if(!sim.c || !W){ requestAnimationFrame(frame); return; }
     ctx.clearRect(0,0,W,H);
-    const use3D = st.proc === 'dreiing' && window.Sim3D && window.Sim3D.ok;
+    const use3D = !!(window.Sim3D && window.Sim3D.ok);
     if(!use3D){ ctx.fillStyle = tok('--bench'); ctx.fillRect(0,0,W,H); if(window.Sim3D) window.Sim3D.hide(); }
     const s = S(), c = sim.c;
     const okN = s.n <= s.maxN;
@@ -1122,9 +1141,11 @@ details.more:not([open]){padding-block:12px}
     });
     ctx.globalAlpha = 1;
     ctx.font = '500 12px Barlow, sans-serif'; ctx.textBaseline = 'bottom';
-    if(use3D){ ctx.fillStyle = tok('--panel'); ctx.globalAlpha = .85; ctx.fillRect(6, H - 24, ctx.measureText('Ikke i skala. Matingen går 4× fortere.').width + 12, 20); ctx.globalAlpha = 1; }
+    const msg = okN ? (still ? 'Animasjon av (redusert bevegelse)' : st.proc === 'dreiing' ? (use3D ? 'Ikke i skala. Matingen går 4× fortere.' : 'Sett ovenfra. Ikke i skala. Matingen går 4× fortere.') : st.proc === 'boring' ? (use3D ? 'Emnet er skåret gjennom hullet. Ikke i skala. Matingen går 4× fortere.' : 'Snitt gjennom emnet. Ikke i skala. Matingen går 4× fortere.') : 'Ikke i skala. Matingen går 4× fortere.') : 'Maskinen står: turtallet er over maks.';
+    ctx.textAlign = 'left';
+    if(use3D){ ctx.fillStyle = tok('--panel'); ctx.globalAlpha = .85; ctx.fillRect(6, H - 24, ctx.measureText(msg).width + 12, 20); ctx.globalAlpha = 1; }
     ctx.fillStyle = tok('--muted');
-    ctx.textAlign = 'left'; ctx.fillText(okN ? (still ? 'Animasjon av (redusert bevegelse)' : st.proc === 'dreiing' ? (use3D ? 'Ikke i skala. Matingen går 4× fortere.' : 'Sett ovenfra. Ikke i skala. Matingen går 4× fortere.') : st.proc === 'boring' ? 'Snitt gjennom emnet. Ikke i skala. Matingen går 4× fortere.' : 'Ikke i skala. Matingen går 4× fortere.') : 'Maskinen står: turtallet er over maks.', 12, H - 8);
+    ctx.fillText(msg, 12, H - 8);
     requestAnimationFrame(frame);
   }
 
