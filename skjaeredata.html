@@ -52,7 +52,7 @@
     </div>
     <div class="lk-card">
       <h2>Slik gjør du</h2>
-      <ol class="lk-steps"><li><span>Velg materiale og verktøy.</span></li><li><span>Finn skjærehastigheten v<sub>c</sub> i tabellen.</span></li><li><span>Regn ut turtallet: n = v<sub>c</sub> · 1000 / (π · D).</span></li><li><span>Still inn turtall og mating, og se resultatet. Prøv deretter <b>Oppgave</b>.</span></li></ol>
+      <ol class="lk-steps"><li><span>Velg materiale og verktøy.</span></li><li><span>Finn skjærehastigheten v<sub>c</sub> i tabellen.</span></li><li><span>Regn ut turtallet: n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span>π · D</span></span></span></li><li><span>Still inn turtall og mating, og se resultatet. Prøv deretter <b>Oppgave</b>.</span></li></ol>
       <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#m3-valg" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 3.1 Valg av skjæredata ↗</a>
     </div>
   </div>
@@ -199,6 +199,16 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
 .taskbox{display:grid;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .taskbox .task{font-size:20px}
 .score{margin-left:auto}
+.br{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15}
+.br > span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em .05em}
+.br > span:last-child{padding:.05em .2em 0}
+.br-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fx{white-space:nowrap;font-family:var(--body);font-variant-numeric:tabular-nums}
+.vcbox .fx{font-size:15px;font-weight:600;display:inline-flex;align-items:center}
+.vcbox > div.fx{display:flex}
+.tile{position:relative}
+.tfx{position:absolute;right:12px;top:10px;font-size:15px;color:var(--ink);font-weight:600}
+.formula .fx{font-family:var(--mono);margin-block:2px}
 details.more > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
 details.more > summary::-webkit-details-marker{display:none}
 details.more > summary::before{content:"▸";color:var(--muted);font-size:14px;transition:transform .15s}
@@ -206,6 +216,7 @@ details.more[open] > summary::before{transform:rotate(90deg)}
 details.more:not([open]){padding-block:12px}
 .moregrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 @media (max-width:900px){.moregrid{grid-template-columns:1fr}}
+@media (max-width:620px){.tfx{position:static;order:9;font-size:13px}}
 @media (max-width:520px){.chips.mats{grid-template-columns:1fr 1fr}.tile b{font-size:24px}}
 /* PC-skjerm (1366×768 og større): maskin og resultat til venstre, trinnene til høyre, alt synlig uten å scrolle */
 @media (min-width:1000px){
@@ -257,7 +268,7 @@ details.more:not([open]){padding-block:12px}
       <div class="stage-head"><span class="label" id="stagelabel">Dreiebenk</span><span class="pill info" id="pill">–</span></div>
       <canvas id="cv" role="img" aria-label="Animasjon av bearbeidingen"></canvas>
       <div class="tiles">
-        <div class="tile" id="tvc"><span class="tl">Skjærehastighet v<sub>c</sub></span><b id="t-vc">–</b><span class="ts" id="t-vcs"></span></div>
+        <div class="tile" id="tvc"><span class="fx tfx">v<sub>c</sub> = <span class="br"><span>π · D · n</span><i class="br-h">/</i><span>1000</span></span></span><span class="tl">Skjærehastighet v<sub>c</sub></span><b id="t-vc">–</b><span class="ts" id="t-vcs"></span></div>
         <div class="tile" id="t2"><span class="tl" id="t2l">Overflatefinhet R<sub>a</sub></span><b id="t-2">–</b><span class="ts" id="t-2s"></span></div>
       </div>
       <div class="notes" id="notes" aria-live="polite"></div>
@@ -292,9 +303,11 @@ details.more:not([open]){padding-block:12px}
         <div class="vcbox" id="vcbox">
           <div><span class="unit">Anbefalt v<sub>c</sub></span><b id="s-vc">–</b></div>
           <div class="arrow">→</div>
-          <div><span class="unit">Turtall n = v<sub>c</sub> · 1000 / (π · D)</span><b id="s-n">–</b></div>
+          <div class="fx">n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span>π · D</span></span></div>
+          <div class="arrow">=</div>
+          <div><span class="unit">Turtall</span><b id="s-n">–</b></div>
         </div>
-        <div class="vcbox oppg" id="vcboxtask"><span>Slå opp v<sub>c</sub> i tabellen og regn ut: <b>n = v<sub>c</sub> · 1000 / (π · D)</b></span>
+        <div class="vcbox oppg" id="vcboxtask"><span>Slå opp v<sub>c</sub> i tabellen og regn ut turtallet:</span> <span class="fx">n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span>π · D</span></span></span>
           <button class="btn" type="button" id="opentab">Åpne tabellen</button></div></div>
 
       <div class="step big"><label class="sh" for="ntext">Still inn turtallet, n (o/min)</label>
@@ -373,7 +386,7 @@ details.more:not([open]){padding-block:12px}
     <ol>
       <li>Finn materialgruppen. ISO deler materialene inn i <b>P</b> (stål), <b>M</b> (rustfritt), <b>K</b> (støpejern) og <b>N</b> (aluminium, kobber og messing). Fargen står også på verktøyeskene.</li>
       <li>Les av skjærehastigheten <b>vc</b> i m/min for verktøyet og bearbeidingen. Hardmetall tåler omtrent 5–8 ganger høyere vc enn HSS.</li>
-      <li>Regn ut turtallet: <b>n = vc · 1000 / (π · D)</b>. Stor diameter gir lavt turtall, liten diameter gir høyt turtall.</li>
+      <li>Regn ut turtallet: <span class="fx">n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span>π · D</span></span></span>. Stor diameter gir lavt turtall, liten diameter gir høyt turtall.</li>
       <li>Velg mating. Ved dreiing er matingen <b>f</b> i mm per omdreining. Ved fresing er den <b>fz</b> i mm per tann, og matehastigheten blir <b>vf = fz · z · n</b>.</li>
       <li>Grovbearbeiding: stor skjæredybde og stor mating for å fjerne mye materiale. Finbearbeiding: liten skjæredybde, liten mating og gjerne litt høyere vc for fin overflate.</li>
     </ol>
@@ -624,10 +637,10 @@ details.more:not([open]){padding-block:12px}
     const vcU = R.vcMid, nU = R.nMid;
     const lines = [
       `<div class="c">Turtall fra midt i anbefalt område:</div>`,
-      `<div>n = vc · 1000 / (π · D)</div>`,
-      `<div>n = ${fmt(vcU)} · 1000 / (π · ${fmt(s.D, s.D%1?1:0)}) = <b>${fmt(nU)} o/min</b></div>`,
+      `<div class="fx">n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span>π · D</span></span></div>`,
+      `<div class="fx">n = <span class="br"><span>${fmt(vcU)} · 1000</span><i class="br-h">/</i><span>π · ${fmt(s.D, s.D%1?1:0)}</span></span> = <b>${fmt(nU)} o/min</b></div>`,
       `<div class="c">Med innstilt turtall blir skjærehastigheten:</div>`,
-      `<div>vc = π · D · n / 1000 = π · ${fmt(s.D, s.D%1?1:0)} · ${fmt(s.n)} / 1000 = <b>${fmt(c.vc)} m/min</b></div>`,
+      `<div class="fx">v<sub>c</sub> = <span class="br"><span>π · D · n</span><i class="br-h">/</i><span>1000</span></span> = <span class="br"><span>π · ${fmt(s.D, s.D%1?1:0)} · ${fmt(s.n)}</span><i class="br-h">/</i><span>1000</span></span> = <b>${fmt(c.vc)} m/min</b></div>`,
       `<div class="c">Matehastighet:</div>`,
       st.proc !== 'fresing'
         ? `<div>vf = f · n = ${fmt(s.f,3)} · ${fmt(s.n)} = <b>${fmt(c.vf)} mm/min</b></div>`
@@ -760,7 +773,7 @@ details.more:not([open]){padding-block:12px}
     fb.innerHTML = `<span class="h">${ok ? 'Riktig!' : 'Ikke helt.'}</span>
       <span>Turtall: ${nOk ? '✓' : '✗'} du valgte ${fmt(s.n)} o/min. Riktig område er ${nAns}.</span>
       <span>Mating: ${fOk ? '✓' : '✗'} du valgte ${fmt(s.f,3)} ${fu}. Riktig område er ${fmt(fA/0.95 > fm ? fA : R.fLo,3)}–${fmt(Math.min(R.fHi, fm),3)} ${fu}.${raLim ? ` Overflatekravet Ra ${fmt(s.raT,1)} µm gir største mating √(${fmt(s.raT,1)} · 32 · ${fmt(s.re,1)} / 1000) = ${fmt(fm,3)} mm/omdr.` : ''}</span>
-      <span>Utregning: n = ${fmt(R.vcLo)}…${fmt(R.vcHi)} · 1000 / (π · ${fmt(s.D)}) = ${fmt(R.nLo)}…${fmt(R.nHi)} o/min.</span>`;
+      <span class="fx">Utregning: n = <span class="br"><span>${fmt(R.vcLo)}…${fmt(R.vcHi)} · 1000</span><i class="br-h">/</i><span>π · ${fmt(s.D)}</span></span> = ${fmt(R.nLo)}…${fmt(R.nHi)} o/min.</span>`;
     $('score').textContent = `${score.ok} av ${score.tot} riktige`;
     update();
   }
