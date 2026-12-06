@@ -48,11 +48,11 @@
     <div>
       <div class="lk-kicker">Vg2 industriteknologi · Maskinering</div>
       <h1>Skjæredata</h1>
-      <p class="lk-lead">Velg turtall og mating for dreiing og fresing ut fra materiale, verktøy og diameter.</p>
+      <p class="lk-lead">Velg turtall og mating for dreiing, fresing og boring ut fra materiale, verktøy og diameter.</p>
     </div>
     <div class="lk-card">
       <h2>Slik gjør du</h2>
-      <ol class="lk-steps"><li><span>Velg materiale og verktøy.</span></li><li><span>Finn skjærehastigheten v<sub>c</sub> i tabellen nederst.</span></li><li><span>Regn ut turtallet: n = v<sub>c</sub> · 1000 / (π · D).</span></li><li><span>Still inn turtall og mating, og se resultatet. Prøv deretter <b>Oppgave</b>.</span></li></ol>
+      <ol class="lk-steps"><li><span>Velg materiale og verktøy.</span></li><li><span>Finn skjærehastigheten v<sub>c</sub> i tabellen.</span></li><li><span>Regn ut turtallet: n = v<sub>c</sub> · 1000 / (π · D).</span></li><li><span>Still inn turtall og mating, og se resultatet. Prøv deretter <b>Oppgave</b>.</span></li></ol>
       <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#m3-valg" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 3.1 Valg av skjæredata ↗</a>
     </div>
   </div>
@@ -163,26 +163,73 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
 #prof .dim{stroke:var(--accent);stroke-width:1.5;fill:none}
 #prof .tool{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .rafacts{display:grid;gap:4px;font-variant-numeric:tabular-nums}
-/* PC-skjerm (1366×768 og større): maskinen til venstre, oppsett og innstilling ved siden av, alt synlig uten å scrolle */
-@media (min-width:1200px){
-.wrap{max-width:1400px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);align-items:start}
-.wrap > header{grid-column:1/-1}
-.wrap > .grid{display:contents}
-.stage{grid-column:1;grid-row:2}
-#setupcard{grid-column:2;grid-row:2}
-#machcard{grid-column:3;grid-row:2}
-/* Oppgave: oppsettet er låst og står i oppgaveteksten, så oppgaven tar plassen og oppsettet flyttes ned */
-#taskcard{grid-column:2;grid-row:2}
-.wrap:has(#taskcard:not([hidden])) #setupcard{grid-row:3}
-.wrap > .grid > .wide{grid-column:1/-1}
-#cv{height:250px}
+/* Ny layout (2026-12): maskinen og resultatene til venstre, trinnene 1–6 til høyre. Resten ligger i sammenleggbare bokser under. */
+.main{display:grid;gap:16px}
+.stage{display:grid}
+#cv{height:clamp(230px,52vw,300px)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 4px}
+.tile{border:2px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:0;background:var(--bg);font-variant-numeric:tabular-nums}
+.tile .tl{font-size:14px;color:var(--muted);font-weight:600}
+.tile b{font:700 30px/1.15 var(--display);color:var(--ink)}
+.tile .ts{font-size:13px;color:var(--muted)}
+.tile.ok{border-color:var(--ok)} .tile.ok b{color:var(--ok)}
+.tile.warn{border-color:var(--warn)} .tile.warn b{color:var(--warn)}
+.tile.bad{border-color:var(--bad)} .tile.bad b{color:var(--bad)}
+.notes{border-top:0;min-height:0;padding-top:6px}
+.steps{counter-reset:steg;gap:10px}
+.step{display:grid;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0;padding-bottom:0}
+.step .sh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--ink)}
+.step .sh::before{counter-increment:steg;content:counter(steg);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--body);background:var(--accent);color:var(--accent-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{font:600 14px var(--body);display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;cursor:pointer;text-align:left;line-height:1.2}
+.chip .iso{width:22px;height:22px;font-size:13px;border-radius:5px}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);background:var(--panel)}
+.chip:disabled{cursor:default}
+.tabs.small{align-self:start;justify-self:start;padding:3px}
+.row2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tabs.small button{font-size:14px;padding:4px 9px}
+.vcbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.vcbox > div:not(.arrow){display:grid}
+.vcbox b{font:700 24px/1.15 var(--display)}
+.vcbox .arrow{font-size:22px;color:var(--muted)}
+.vcbox.oppg{font-size:15px;justify-content:space-between}
+.vcbox.oppg b{font:600 15px var(--mono)}
+.taskbox{display:grid;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.taskbox .task{font-size:20px}
+.score{margin-left:auto}
+details.more > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::before{content:"▸";color:var(--muted);font-size:14px;transition:transform .15s}
+details.more[open] > summary::before{transform:rotate(90deg)}
+details.more:not([open]){padding-block:12px}
+.moregrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:900px){.moregrid{grid-template-columns:1fr}}
+@media (max-width:520px){.chips.mats{grid-template-columns:1fr 1fr}.tile b{font-size:24px}}
+/* PC-skjerm (1366×768 og større): maskin og resultat til venstre, trinnene til høyre, alt synlig uten å scrolle */
+@media (min-width:1000px){
+.wrap{max-width:1320px}
+.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+#cv{height:clamp(220px,calc(100vh - 430px),340px)}
 }
-@media (min-width:1200px) and (max-height:900px){
-.wrap{padding-block:12px 40px;gap:12px}
-#cv{height:220px}
-.card{padding:12px 14px;gap:10px}
+@media (min-width:1000px) and (max-height:900px){
+.wrap{padding-block:10px 40px;gap:10px}
+.steps .slider input[type=text]{padding:4px 10px}
+.big .slider input[type=text]{font-size:18px}
+.chip{padding:4px 8px}
+.vcbox{padding:5px 12px}
+.vcbox b{font-size:22px}
+.step .sh{font-size:15px}
+.step .sh::before{width:24px;height:24px}
+.gl{font-size:12px}
+.gauge{height:12px}
+.card{padding:12px 14px}
+.steps{gap:6px}
+.step{gap:3px;padding-bottom:6px}
+.tile b{font-size:26px}
 .notes .note{font-size:14px}
-.task{font-size:19px}
+.taskbox .task{font-size:18px}
 }
 </style>
 
@@ -196,6 +243,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
       <div class="tabs" role="tablist" aria-label="Prosess" id="proctabs">
         <button role="tab" aria-selected="true" data-proc="dreiing">Dreiing</button>
         <button role="tab" aria-selected="false" data-proc="fresing">Fresing</button>
+        <button role="tab" aria-selected="false" data-proc="boring">Boring</button>
       </div>
       <div class="tabs" role="tablist" aria-label="Modus" id="modetabs">
         <button role="tab" aria-selected="true" data-mode="utforsk">Utforsk</button>
@@ -204,122 +252,133 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     </div>
   </header>
 
-  <section class="stage" aria-label="Maskin">
-    <div class="stage-head"><span class="label" id="stagelabel">Dreiebenk</span><span class="pill info" id="pill">–</span></div>
-    <canvas id="cv" role="img" aria-label="Animasjon av bearbeidingen"></canvas>
-    <div class="notes" id="notes" aria-live="polite"></div>
-  </section>
-
-  <div class="grid">
-    <section class="card" id="taskcard" hidden>
-      <span class="label">Oppgave</span>
-      <div class="task" id="tasktext"></div>
-      <p class="hint" style="margin:0">Finn skjærehastighet og mating i tabellen nederst. Regn ut turtallet, still inn maskinen til høyre og trykk Sjekk.</p>
-      <div class="row">
-        <button class="btn primary" type="button" id="checkbtn">Sjekk</button>
-        <button class="btn" type="button" id="newbtn">Ny oppgave</button>
+  <div class="main">
+    <section class="stage" aria-label="Maskin">
+      <div class="stage-head"><span class="label" id="stagelabel">Dreiebenk</span><span class="pill info" id="pill">–</span></div>
+      <canvas id="cv" role="img" aria-label="Animasjon av bearbeidingen"></canvas>
+      <div class="tiles">
+        <div class="tile" id="tvc"><span class="tl">Skjærehastighet v<sub>c</sub></span><b id="t-vc">–</b><span class="ts" id="t-vcs"></span></div>
+        <div class="tile" id="t2"><span class="tl" id="t2l">Overflatefinhet R<sub>a</sub></span><b id="t-2">–</b><span class="ts" id="t-2s"></span></div>
       </div>
-      <div class="fb" id="fb" hidden></div>
-      <div class="score" id="score">0 av 0 riktige</div>
+      <div class="notes" id="notes" aria-live="polite"></div>
     </section>
 
-    <section class="card" id="setupcard">
-      <span class="label">Oppsett</span>
-      <div class="field"><label for="mat">Materiale</label>
-        <div class="matsel"><span class="iso P" id="isochip">P</span><select id="mat"></select></div></div>
-      <div class="field"><label for="tool">Verktøy</label><select id="tool"></select></div>
-      <div class="field"><span>Bearbeiding</span>
-        <div class="tabs" id="optabs" role="group" aria-label="Bearbeiding">
+    <section class="card steps" id="stepcard">
+      <div class="taskbox" id="taskcard" hidden>
+        <span class="label">Oppgave</span>
+        <div class="task" id="tasktext"></div>
+        <div class="row">
+          <button class="btn primary" type="button" id="checkbtn">Sjekk</button>
+          <button class="btn" type="button" id="newbtn">Ny oppgave</button>
+          <span class="score" id="score">0 av 0 riktige</span>
+        </div>
+        <div class="fb" id="fb" hidden></div>
+      </div>
+
+      <div class="step setup"><span class="sh">Velg materiale</span>
+        <div class="chips mats" id="matbtns" role="group" aria-label="Materiale"></div></div>
+
+      <div class="step setup"><span class="sh">Velg verktøy</span>
+        <div class="row2"><div class="chips" id="toolbtns" role="group" aria-label="Verktøy"></div>
+        <div class="tabs small" id="optabs" role="group" aria-label="Bearbeiding">
           <button type="button" data-op="grov" aria-pressed="true">Grovbearbeiding</button>
           <button type="button" data-op="fin" aria-pressed="false">Finbearbeiding</button>
-        </div></div>
-      <div class="field"><label for="dtext" id="dlabel">Diameter på emnet, D (mm)</label>
-        <div class="slider"><input type="range" id="drange" aria-label="Diameter"><input type="text" id="dtext" inputmode="decimal"></div></div>
-      <div class="two">
-        <div class="field" id="zwrap"><label for="z">Antall tenner, z</label><select id="z"></select></div>
-        <div class="field"><label for="ap">Skjæredybde, aₚ (mm)</label><input type="text" id="ap" inputmode="decimal"></div>
-        <div class="field" id="aewrap"><label for="ae">Skjærebredde, aₑ (mm)</label><input type="text" id="ae" inputmode="decimal"></div>
-        <div class="field"><label for="len">Lengde å bearbeide (mm)</label><input type="text" id="len" inputmode="decimal"></div>
-      </div>
-    </section>
+        </div></div></div>
 
-    <section class="card big" id="machcard">
-      <span class="label">Still inn maskinen</span>
-      <div class="field"><label for="ntext">Turtall, n (o/min)</label>
+      <div class="step setup"><label class="sh" for="dtext" id="dlabel">Diameter på emnet, D (mm)</label>
+        <div class="slider"><input type="range" id="drange" aria-label="Diameter"><input type="text" id="dtext" inputmode="decimal"></div></div>
+
+      <div class="step"><span class="sh"><span>Finn v<sub>c</sub> og regn ut turtallet</span></span>
+        <div class="vcbox" id="vcbox">
+          <div><span class="unit">Anbefalt v<sub>c</sub></span><b id="s-vc">–</b></div>
+          <div class="arrow">→</div>
+          <div><span class="unit">Turtall n = v<sub>c</sub> · 1000 / (π · D)</span><b id="s-n">–</b></div>
+        </div>
+        <div class="vcbox oppg" id="vcboxtask"><span>Slå opp v<sub>c</sub> i tabellen og regn ut: <b>n = v<sub>c</sub> · 1000 / (π · D)</b></span>
+          <button class="btn" type="button" id="opentab">Åpne tabellen</button></div></div>
+
+      <div class="step big"><label class="sh" for="ntext">Still inn turtallet, n (o/min)</label>
         <div class="slider"><input type="range" id="nrange" min="20" step="10" aria-label="Turtall"><input type="text" id="ntext" inputmode="numeric"></div>
         <div class="gauge" id="gvc"><div class="z"></div><div class="m"></div></div>
         <div class="gl"><span id="gvcl">Skjærehastighet vc</span><span id="gvcr"></span></div></div>
-      <div class="field"><label for="ftext" id="flabel">Mating, f (mm/omdr)</label>
+
+      <div class="step big"><label class="sh" for="ftext" id="flabel">Still inn matingen, f (mm/omdr)</label>
         <div class="slider"><input type="range" id="frange" aria-label="Mating"><input type="text" id="ftext" inputmode="decimal"></div>
         <div class="gauge" id="gf"><div class="z"></div><div class="m"></div></div>
         <div class="gl"><span id="gfl">Mating</span><span id="gfr"></span></div></div>
-      <div class="two">
-        <div class="field"><label for="maxn">Maskinens maks turtall</label><input type="text" id="maxn" inputmode="numeric"></div>
-        <div class="field"><label for="maxp">Spindeleffekt (kW)</label><input type="text" id="maxp" inputmode="decimal"></div>
-      </div>
     </section>
+  </div>
 
-    <section class="card wide" id="racard">
-      <span class="label">Overflateruhet, neseradius og mating</span>
-      <div class="ragrid">
-        <div style="display:grid;gap:12px;min-width:0">
-          <div class="field"><span>Neseradius på skjæret, r<sub>ε</sub> (mm)</span>
-            <div class="tabs" id="retabs" role="group" aria-label="Neseradius"></div></div>
-          <div class="field"><label for="ratarget">Krav til overflate</label><select id="ratarget"></select></div>
-          <div class="readout rafacts" id="rafacts">
-            <div class="r"><span>Ruhet med valgt mating, Ra</span><span id="o-ra2"></span></div>
-            <div class="r"><span>Profildybde, Rt</span><span id="o-rt"></span></div>
-            <div class="r sum"><span>Største mating for kravet</span><span id="o-fmax"></span></div>
-          </div>
-          <div class="row"><button class="btn" type="button" id="usefmax">Bruk største mating</button></div>
+  <details class="card more" id="tabdet">
+    <summary><span class="label" id="tablelabel">Tabell: veiledende skjæredata</span></summary>
+    <div class="tw"><table class="data" id="table"></table></div>
+    <p class="hint" style="margin:0" id="tablenote"></p>
+  </details>
+
+  <details class="card more" id="racard">
+    <summary><span class="label">Overflatefinhet: neseradius og mating</span></summary>
+    <div class="ragrid">
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="field"><span>Neseradius på skjæret, r<sub>ε</sub> (mm)</span>
+          <div class="tabs" id="retabs" role="group" aria-label="Neseradius"></div></div>
+        <div class="field"><label for="ratarget">Krav til overflate</label><select id="ratarget"></select></div>
+        <div class="readout rafacts" id="rafacts">
+          <div class="r"><span>Overflatefinhet med valgt mating, Ra</span><span id="o-ra2"></span></div>
+          <div class="r"><span>Profildybde, Rt</span><span id="o-rt"></span></div>
+          <div class="r sum"><span>Største mating for kravet</span><span id="o-fmax"></span></div>
         </div>
-        <div style="display:grid;gap:8px;min-width:0">
-          <svg id="prof" viewBox="0 0 460 170" role="img" aria-label="Overflateprofil etter dreiing"></svg>
-          <div class="formula" id="raformula"></div>
+        <div class="row"><button class="btn" type="button" id="usefmax">Bruk største mating</button></div>
+      </div>
+      <div style="display:grid;gap:8px;min-width:0">
+        <svg id="prof" viewBox="0 0 460 170" role="img" aria-label="Overflateprofil etter dreiing"></svg>
+        <div class="formula" id="raformula"></div>
+      </div>
+    </div>
+    <p class="hint" style="margin:0">Neseradiusen og matingen lager små riller i overflaten. Rillene står med avstand f, og dybden er Rt ≈ f² / (8 · r<sub>ε</sub>). Dobbelt så stor mating gir fire ganger så dyp rille. Dobbelt så stor neseradius halverer dybden. Stor neseradius gir sterkere egg og finere overflate, men øker skjærkreftene og faren for vibrasjoner på slanke emner. Dette er teoretisk overflatefinhet. I praksis blir overflaten litt grovere.</p>
+  </details>
+
+  <details class="card more" id="moredet">
+    <summary><span class="label">Flere tall: skjæredybde, maskin, effekt og tid</span></summary>
+    <div class="moregrid">
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="two">
+          <div class="field" id="apwrap"><label for="ap">Skjæredybde, aₚ (mm)</label><input type="text" id="ap" inputmode="decimal"></div>
+          <div class="field"><label for="len" id="lenlabel">Lengde å bearbeide (mm)</label><input type="text" id="len" inputmode="decimal"></div>
+          <div class="field" id="aewrap"><label for="ae">Skjærebredde, aₑ (mm)</label><input type="text" id="ae" inputmode="decimal"></div>
+          <div class="field" id="zwrap"><label for="z">Antall tenner, z</label><select id="z"></select></div>
+          <div class="field"><label for="maxn">Maskinens maks turtall</label><input type="text" id="maxn" inputmode="numeric"></div>
+          <div class="field"><label for="maxp">Spindeleffekt (kW)</label><input type="text" id="maxp" inputmode="decimal"></div>
         </div>
       </div>
-      <p class="hint" style="margin:0">Neseradiusen og matingen lager små riller i overflaten. Rillene står med avstand f, og dybden er Rt ≈ f² / (8 · r<sub>ε</sub>). Dobbelt så stor mating gir fire ganger så dyp rille. Dobbelt så stor neseradius halverer dybden. Stor neseradius gir sterkere egg og finere overflate, men øker skjærkreftene og faren for vibrasjoner på slanke emner. Dette er teoretisk ruhet. I praksis blir overflaten litt grovere.</p>
-    </section>
-
-    <section class="card">
-      <span class="label">Resultat</span>
       <div class="readout" id="readout">
-        <div class="r sum"><span>Skjærehastighet vc</span><span id="o-vc"></span></div>
+        <div class="r"><span>Skjærehastighet vc</span><span id="o-vc"></span></div>
         <div class="r"><span>Anbefalt vc</span><span id="o-vcrec"></span></div>
         <div class="r"><span>Anbefalt turtall</span><span id="o-nrec"></span></div>
         <div class="r"><span>Matehastighet vf</span><span id="o-vf"></span></div>
         <div class="r"><span>Sponvolum Q</span><span id="o-q"></span></div>
         <div class="r"><span>Effektbehov, ca.</span><span id="o-p"></span></div>
-        <div class="r" id="rarow"><span>Teoretisk ruhet Ra</span><span id="o-ra"></span></div>
+        <div class="r" id="rarow"><span>Teoretisk overflatefinhet Ra</span><span id="o-ra"></span></div>
         <div class="r"><span>Verktøylevetid, ca.</span><span id="o-t"></span></div>
         <div class="r"><span>Bearbeidingstid</span><span id="o-tid"></span></div>
       </div>
-    </section>
+      <div style="display:grid;gap:8px;align-content:start">
+        <div class="formula" id="formula"></div>
+        <p class="hint" style="margin:0">Regn alltid med diameteren der verktøyet skjærer: emnets diameter ved dreiing, fresens diameter ved fresing. Rund turtallet ned til nærmeste verdi maskinen kan stille inn.</p>
+      </div>
+    </div>
+  </details>
 
-    <section class="card">
-      <span class="label">Utregning</span>
-      <div class="formula" id="formula"></div>
-      <p class="hint" style="margin:0">Regn alltid med diameteren der verktøyet skjærer: emnets diameter ved dreiing, fresens diameter ved fresing. Rund turtallet ned til nærmeste verdi maskinen kan stille inn.</p>
-    </section>
-
-    <section class="card wide">
-      <span class="label" id="tablelabel">Veiledende skjæredata</span>
-      <div class="tw"><table class="data" id="table"></table></div>
-      <p class="hint" style="margin:0" id="tablenote"></p>
-    </section>
-
-    <section class="card wide howto">
-      <span class="label">Slik velger du skjæredata</span>
-      <ol>
-        <li>Finn materialgruppen. ISO deler materialene inn i <b>P</b> (stål), <b>M</b> (rustfritt), <b>K</b> (støpejern) og <b>N</b> (aluminium, kobber og messing). Fargen står også på verktøyeskene.</li>
-        <li>Les av skjærehastigheten <b>vc</b> i m/min for verktøyet og bearbeidingen. Hardmetall tåler omtrent 5–8 ganger høyere vc enn HSS.</li>
-        <li>Regn ut turtallet: <b>n = vc · 1000 / (π · D)</b>. Stor diameter gir lavt turtall, liten diameter gir høyt turtall.</li>
-        <li>Velg mating. Ved dreiing er matingen <b>f</b> i mm per omdreining. Ved fresing er den <b>fz</b> i mm per tann, og matehastigheten blir <b>vf = fz · z · n</b>.</li>
-        <li>Grovbearbeiding: stor skjæredybde og stor mating for å fjerne mye materiale. Finbearbeiding: liten skjæredybde, liten mating og gjerne litt høyere vc for fin overflate.</li>
-      </ol>
-      <p>Tallene i tabellen er veiledende utgangsverdier. Les alltid anbefalingene fra verktøyleverandøren, og juster etter lyd, spon og overflate. Gode spon fra stål er brune til gylne. Blå spon betyr at det er varmt, og glødende spon eller gnister betyr at skjærehastigheten er for høy.</p>
-    </section>
-  </div>
+  <details class="card more howto">
+    <summary><span class="label">Slik velger du skjæredata</span></summary>
+    <ol>
+      <li>Finn materialgruppen. ISO deler materialene inn i <b>P</b> (stål), <b>M</b> (rustfritt), <b>K</b> (støpejern) og <b>N</b> (aluminium, kobber og messing). Fargen står også på verktøyeskene.</li>
+      <li>Les av skjærehastigheten <b>vc</b> i m/min for verktøyet og bearbeidingen. Hardmetall tåler omtrent 5–8 ganger høyere vc enn HSS.</li>
+      <li>Regn ut turtallet: <b>n = vc · 1000 / (π · D)</b>. Stor diameter gir lavt turtall, liten diameter gir høyt turtall.</li>
+      <li>Velg mating. Ved dreiing er matingen <b>f</b> i mm per omdreining. Ved fresing er den <b>fz</b> i mm per tann, og matehastigheten blir <b>vf = fz · z · n</b>.</li>
+      <li>Grovbearbeiding: stor skjæredybde og stor mating for å fjerne mye materiale. Finbearbeiding: liten skjæredybde, liten mating og gjerne litt høyere vc for fin overflate.</li>
+    </ol>
+    <p>Tallene i tabellen er veiledende utgangsverdier. Les alltid anbefalingene fra verktøyleverandøren, og juster etter lyd, spon og overflate. Gode spon fra stål er brune til gylne. Blå spon betyr at det er varmt, og glødende spon eller gnister betyr at skjærehastigheten er for høy.</p>
+  </details>
 </div>
 
 <script>
@@ -342,7 +401,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
   // [grov lav, grov høy, fin lav, fin høy] i samme rekkefølge som MAT
   const TOOLS = {
     dreiing: [
-      {id:'hm', name:'Hardmetall vendeskjær, belagt', short:'hardmetall vendeskjær', hm:true, re:0.8, tay:0.25, T0:15, Dmin:5, Dmax:200,
+      {id:'hm', chip:'Hardmetall vendeskjær', name:'Hardmetall vendeskjær, belagt', short:'hardmetall vendeskjær', hm:true, re:0.8, tay:0.25, T0:15, Dmin:5, Dmax:200,
         vc:[[180,250,250,350],[150,200,200,260],[120,170,160,220],[150,220,200,300],[400,800,500,1000],[200,350,250,400]],
         f:[[.25,.4,.08,.15],[.2,.35,.08,.15],[.2,.3,.08,.15],[.25,.4,.1,.2],[.2,.4,.05,.15],[.2,.35,.05,.15]]},
       {id:'hss', name:'HSS dreiestål', short:'HSS dreiestål', hm:false, re:0.4, tay:0.125, T0:60, Dmin:5, Dmax:200,
@@ -360,13 +419,28 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
         vc:[[180,260,220,300],[150,200,180,240],[120,180,150,200],[180,260,220,300],[400,1000,600,1200],[200,300,250,350]],
         f:[[.15,.25,.08,.12],[.12,.2,.08,.12],[.1,.18,.06,.1],[.15,.25,.1,.15],[.1,.2,.05,.1],[.1,.2,.06,.1]]},
     ],
+    // Boring: vc fra Verkstedhåndboka (3.11). Matingen følger borediameteren (DRILL-tabellen i håndboka) og materialet (fk).
+    boring: [
+      {id:'hssbor', chip:'HSS-spiralbor', name:'HSS spiralbor', short:'HSS-spiralbor', kind:'bor', hm:false, tip:118, tay:0.125, T0:60, Dmin:3, Dmax:30,
+        vc:[[20,30,20,30],[12,20,12,20],[8,15,8,15],[15,25,15,25],[60,120,60,120],[40,80,40,80]]},
+      {id:'hmbor', chip:'Hardmetallbor', name:'Hardmetallbor (massivt)', short:'hardmetallbor', kind:'bor', hm:true, tip:140, tay:0.25, T0:20, Dmin:3, Dmax:20,
+        vc:[[80,120,80,120],[60,100,60,100],[40,70,40,70],[70,120,70,120],[150,300,150,300],[120,250,120,250]]},
+    ],
   };
+  const DRILL = [[3,.05,.08],[5,.08,.12],[8,.12,.16],[10,.15,.20],[14,.18,.25],[20,.25,.32],[30,.30,.40]];
+  const FK = {s235:1, '42cr':.85, '316':.7, gg25:1.1, alu:1.2, ms:1};
+  function drillFeed(D, mid){
+    let i = DRILL.findIndex(r => r[0] >= D); if(i < 0) i = DRILL.length - 1; if(i === 0) i = 1;
+    const a = DRILL[i-1], b = DRILL[i], k = clamp((D - a[0])/(b[0] - a[0]), 0, 1), f = FK[mid] || 1;
+    return [(a[1] + (b[1]-a[1])*k)*f, (a[2] + (b[2]-a[2])*k)*f];
+  }
 
   // ---------- Tilstand ----------
   const st = {
     mode:'utforsk', proc:'dreiing', op:'grov',
     dreiing:{mat:'s235', tool:'hm', D:60, z:1, ap:3, ae:0, L:100, n:1000, f:0.2, maxN:4000, maxP:15, re:0.8, raT:6.3},
     fresing:{mat:'s235', tool:'hmend', D:12, z:4, ap:6, ae:6, L:100, n:3000, f:0.04, maxN:6000, maxP:7.5},
+    boring:{mat:'s235', tool:'hssbor', D:10, z:2, ap:5, ae:0, L:20, n:500, f:0.1, maxN:3000, maxP:4},
   };
   const S = () => st[st.proc];
   const tool = () => TOOLS[st.proc].find(t => t.id === S().tool);
@@ -381,15 +455,17 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     const k = t.scale ? clamp(s.D/12, .4, 1.6) : 1;
     const r3 = v => Math.round(v*1000)/1000;
     const vcLo = t.vc[i][o], vcHi = t.vc[i][o+1];
-    const fLo = r3(t.f[i][o]*k), fHi = r3(t.f[i][o+1]*k);
+    let fLo, fHi;
+    if(t.kind === 'bor'){ const fd = drillFeed(s.D, s.mat); fLo = r3(fd[0]); fHi = r3(fd[1]); }
+    else { fLo = r3(t.f[i][o]*k); fHi = r3(t.f[i][o+1]*k); }
     const nOf = vc => vc*1000/(Math.PI*s.D);
     return {vcLo, vcHi, vcMid:(vcLo+vcHi)/2, fLo, fHi, nLo:nOf(vcLo), nHi:nOf(vcHi), nMid:nOf((vcLo+vcHi)/2)};
   }
   function calc(){
     const s = S(), t = tool(), m = mat(), R = rec();
     const vc = Math.PI*s.D*s.n/1000;
-    const vf = st.proc === 'dreiing' ? s.f*s.n : s.f*s.z*s.n;
-    const Q = st.proc === 'dreiing' ? s.ap*s.f*vc : s.ap*s.ae*vf/1000;
+    const vf = st.proc !== 'fresing' ? s.f*s.n : s.f*s.z*s.n;
+    const Q = st.proc === 'dreiing' ? s.ap*s.f*vc : st.proc === 'boring' ? s.D*s.f*vc/4 : s.ap*s.ae*vf/1000;
     const P = Q*m.kc/60000/0.8;
     const Ra = st.proc === 'dreiing' ? s.f*s.f/(32*s.re)*1000 : null;
     const T = t.T0*Math.pow(R.vcMid/vc, 1/t.tay);
@@ -413,7 +489,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
       : 'Altfor høy skjærehastighet! HSS-stålet blir glødende og mister hardheten. Eggen brenner opp.']);
     else if(v > hi) out.push(['warn', 'Høy skjærehastighet. Verktøyet slites fort, og levetiden går kraftig ned.']);
     else out.push(['ok', 'Skjærehastigheten er innenfor anbefalt område.']);
-    const f = s.f, fn = st.proc === 'dreiing' ? 'Matingen' : 'Matingen per tann';
+    const f = s.f, fn = st.proc !== 'fresing' ? 'Matingen' : 'Matingen per tann';
     if(f < R.fLo*0.6) out.push(['warn', `${fn} er for liten. Eggen gnir i stedet for å skjære, og det kan bli vibrasjoner.` + (m.id === '316' ? ' Rustfritt stål kaldherder når eggen gnir.' : '')]);
     else if(f < R.fLo) out.push(['info', `${fn} er litt liten. Anbefalt er ${fmt(R.fLo,3)}–${fmt(R.fHi,3)} mm.`]);
     else if(f > R.fHi*1.4) out.push(['bad', `${fn} er altfor stor. Skjærkanten kan brekke.`]);
@@ -430,23 +506,35 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
   }
 
   // ---------- Kontroller ----------
+  const MATKORT = {s235:'Konstruksjonsstål', '42cr':'Seigherdet stål', '316':'Rustfritt stål', gg25:'Støpejern', alu:'Aluminium', ms:'Messing'};
   function fillMat(){
-    const sel = $('mat'); sel.innerHTML = '';
-    MAT.forEach(m => sel.append(new Option(`${m.iso} · ${m.name}`, m.id)));
+    const box = $('matbtns'); box.innerHTML = '';
+    MAT.forEach(m => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.id = m.id; b.title = m.name;
+      b.innerHTML = `<span class="iso ${m.iso}">${m.iso}</span><span>${MATKORT[m.id]}</span>`;
+      b.onclick = () => { S().mat = m.id; if(st.proc === 'fresing') defaultZ(); update(); };
+      box.append(b);
+    });
   }
   function fillTools(){
-    const sel = $('tool'); sel.innerHTML = '';
-    TOOLS[st.proc].forEach(t => sel.append(new Option(t.name, t.id)));
+    const box = $('toolbtns'); box.innerHTML = '';
+    TOOLS[st.proc].forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.id = t.id; b.textContent = t.chip || t.name; b.title = t.name;
+      b.onclick = () => { const s = S(); s.tool = t.id; if(st.proc === 'dreiing') s.re = t.re; s.D = clamp(s.D, t.Dmin, t.Dmax); if(t.kind === 'plan' && s.D < 40) s.D = 63; defaultZ(); defaultsCut(); update(); };
+      box.append(b);
+    });
   }
   function defaultsCut(){
     const s = S(), t = tool();
     if(st.proc === 'dreiing'){ s.ap = st.op === 'grov' ? 3 : 0.5; }
+    else if(st.proc === 'boring'){ s.ap = s.D/2; }
     else if(t.kind === 'end'){ s.ap = Math.round(s.D*(st.op === 'grov' ? .5 : 1)*10)/10; s.ae = Math.round(s.D*(st.op === 'grov' ? .5 : .1)*10)/10; }
     else { s.ap = st.op === 'grov' ? 3 : 0.5; s.ae = Math.round(s.D*.7); }
   }
   function defaultZ(){
     const s = S(), t = tool();
     if(st.proc === 'dreiing') s.z = 1;
+    else if(st.proc === 'boring') s.z = 2;
     else if(t.kind === 'end') s.z = s.mat === 'alu' ? 3 : 4;
     else s.z = clamp(Math.round(s.D/16)+1, 3, 8);
   }
@@ -455,16 +543,20 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     document.querySelectorAll('#proctabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.proc === st.proc)));
     document.querySelectorAll('#modetabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === st.mode)));
     document.querySelectorAll('#optabs button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.op === st.op)); b.disabled = locked; });
-    $('stagelabel').textContent = st.proc === 'dreiing' ? 'Dreiebenk' : 'Fresemaskin';
-    $('mat').value = s.mat; $('mat').disabled = locked;
-    $('isochip').className = 'iso ' + m.iso; $('isochip').textContent = m.iso;
-    $('tool').value = s.tool; $('tool').disabled = locked;
-    $('dlabel').textContent = st.proc === 'dreiing' ? 'Diameter på emnet, D (mm)' : 'Diameter på fresen, D (mm)';
+    $('stagelabel').textContent = {dreiing:'Dreiebenk', fresing:'Fresemaskin', boring:'Søyleboremaskin'}[st.proc];
+    $('optabs').hidden = st.proc === 'boring';
+    $('lenlabel').textContent = st.proc === 'boring' ? 'Hulldybde (mm)' : 'Lengde å bearbeide (mm)';
+    $('apwrap').hidden = st.proc === 'boring';
+    document.querySelectorAll('#matbtns .chip').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.id === s.mat)); b.disabled = locked; });
+    document.querySelectorAll('#toolbtns .chip').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.id === s.tool)); b.disabled = locked; });
+    document.querySelectorAll('.step.setup').forEach(e => e.hidden = locked);
+    $('vcbox').hidden = locked; $('vcboxtask').hidden = !locked;
+    $('dlabel').textContent = {dreiing:'Diameter på emnet, D (mm)', fresing:'Diameter på fresen, D (mm)', boring:'Diameter på boret, D (mm)'}[st.proc];
     const dr = $('drange'); dr.min = t.Dmin; dr.max = t.Dmax; dr.step = st.proc === 'dreiing' ? 1 : (t.kind === 'plan' ? 1 : 0.5); dr.value = s.D; dr.disabled = locked;
     if(document.activeElement !== $('dtext')) $('dtext').value = fmt(s.D, s.D % 1 ? 1 : 0);
     $('dtext').disabled = locked;
-    $('zwrap').hidden = st.proc === 'dreiing';
-    $('aewrap').hidden = st.proc === 'dreiing';
+    $('zwrap').hidden = st.proc !== 'fresing';
+    $('aewrap').hidden = st.proc !== 'fresing';
     const zs = $('z'); if(zs.options.length !== 10){ zs.innerHTML = ''; for(let i=1;i<=10;i++) zs.append(new Option(i, i)); }
     zs.value = s.z; zs.disabled = locked;
     ['ap','ae','len'].forEach(id => { const k = id === 'len' ? 'L' : id; if(document.activeElement !== $(id)) $(id).value = fmt(s[k], s[k] % 1 ? 1 : 0); $(id).disabled = locked && id !== 'len'; });
@@ -473,8 +565,9 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     const nr = $('nrange'); nr.max = s.maxN; nr.value = s.n;
     if(document.activeElement !== $('ntext')) $('ntext').value = fmt(s.n);
     const fr = $('frange');
-    if(st.proc === 'dreiing'){ fr.min = .02; fr.max = .8; fr.step = .01; $('flabel').textContent = 'Mating, f (mm/omdr)'; }
-    else { fr.min = .005; fr.max = t.kind === 'plan' ? .4 : .2; fr.step = .005; $('flabel').textContent = 'Mating per tann, fz (mm/tann)'; }
+    if(st.proc === 'dreiing'){ fr.min = .02; fr.max = .8; fr.step = .01; $('flabel').textContent = 'Still inn matingen, f (mm/omdr)'; }
+    else if(st.proc === 'boring'){ fr.min = .01; fr.max = .6; fr.step = .01; $('flabel').textContent = 'Still inn matingen, f (mm/omdr)'; }
+    else { fr.min = .005; fr.max = t.kind === 'plan' ? .4 : .2; fr.step = .005; $('flabel').textContent = 'Still inn matingen per tann, fz (mm/tann)'; }
     fr.value = s.f;
     if(document.activeElement !== $('ftext')) $('ftext').value = fmt(s.f, s.f < .1 ? 3 : 2);
   }
@@ -494,9 +587,27 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     const s = S(), t = tool(), c = calc(), R = c.R;
     const hide = st.mode === 'oppgave' && !checked;
     gauge('gvc', c.vc, R.vcLo, R.vcHi, !hide, 'vc', 'm/min', 0);
-    gauge('gf', s.f, R.fLo, R.fHi, !hide, st.proc === 'dreiing' ? 'f' : 'fz', st.proc === 'dreiing' ? 'mm/omdr' : 'mm/tann', 3);
-    if(hide){ $('gvcl').textContent = 'Skjærehastighet vc'; $('gfl').textContent = st.proc === 'dreiing' ? 'Mating f' : 'Mating fz'; }
+    gauge('gf', s.f, R.fLo, R.fHi, !hide, st.proc !== 'fresing' ? 'f' : 'fz', st.proc !== 'fresing' ? 'mm/omdr' : 'mm/tann', 3);
+    if(hide){ $('gvcl').textContent = 'Skjærehastighet vc'; $('gfl').textContent = st.proc !== 'fresing' ? 'Mating f' : 'Mating fz'; }
     $('o-vc').textContent = fmt(c.vc) + ' m/min';
+    $('s-vc').textContent = `${fmt(R.vcLo)}–${fmt(R.vcHi)} m/min`;
+    $('s-n').textContent = R.nLo > s.maxN ? `over maks, bruk ${fmt(s.maxN)} o/min` : `${fmt(R.nLo)}–${fmt(Math.min(R.nHi, s.maxN))} o/min`;
+    const vcCls = (R.nLo > s.maxN && s.n >= s.maxN*0.95 && s.n <= s.maxN) ? 'ok' : c.vc > R.vcHi*1.3 ? 'bad' : (c.vc > R.vcHi || c.vc < R.vcLo*0.6) ? 'warn' : c.vc < R.vcLo ? 'warn' : 'ok';
+    $('tvc').className = 'tile ' + (hide ? '' : vcCls);
+    $('t-vc').textContent = hide ? '?' : fmt(c.vc) + ' m/min';
+    $('t-vcs').textContent = hide ? 'Vises når du trykker Sjekk' : `anbefalt ${fmt(R.vcLo)}–${fmt(R.vcHi)} m/min`;
+    if(st.proc === 'dreiing'){
+      const raBad = c.Ra > s.raT*1.02;
+      $('t2l').innerHTML = 'Overflatefinhet R<sub>a</sub>';
+      $('t2').className = 'tile ' + (hide ? '' : raBad ? 'warn' : 'ok');
+      $('t-2').textContent = hide ? '?' : fmt(c.Ra, c.Ra < 10 ? 1 : 0) + ' µm';
+      $('t-2s').textContent = `krav: Ra ${fmt(s.raT,1)} µm eller finere`;
+    } else {
+      $('t2l').innerHTML = 'Matehastighet v<sub>f</sub>';
+      $('t2').className = 'tile';
+      $('t-2').textContent = hide ? '?' : fmt(c.vf) + ' mm/min';
+      $('t-2s').textContent = st.proc === 'boring' ? 'vf = f · n' : `vf = fz · z · n, z = ${s.z} tenner`;
+    }
     $('o-vcrec').textContent = `${fmt(R.vcLo)}–${fmt(R.vcHi)} m/min`;
     $('o-nrec').textContent = R.nLo > s.maxN ? `maks ${fmt(s.maxN)} o/min` : `${fmt(R.nLo)}–${fmt(Math.min(R.nHi, s.maxN))} o/min`;
     $('o-vf').textContent = fmt(c.vf) + ' mm/min';
@@ -518,7 +629,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
       `<div class="c">Med innstilt turtall blir skjærehastigheten:</div>`,
       `<div>vc = π · D · n / 1000 = π · ${fmt(s.D, s.D%1?1:0)} · ${fmt(s.n)} / 1000 = <b>${fmt(c.vc)} m/min</b></div>`,
       `<div class="c">Matehastighet:</div>`,
-      st.proc === 'dreiing'
+      st.proc !== 'fresing'
         ? `<div>vf = f · n = ${fmt(s.f,3)} · ${fmt(s.n)} = <b>${fmt(c.vf)} mm/min</b></div>`
         : `<div>vf = fz · z · n = ${fmt(s.f,3)} · ${s.z} · ${fmt(s.n)} = <b>${fmt(c.vf)} mm/min</b></div>`,
     ];
@@ -527,24 +638,32 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
 
     // tabell
     const iRow = MAT.findIndex(m => m.id === s.mat), k = t.scale ? clamp(s.D/12, .4, 1.6) : 1;
-    const fu = st.proc === 'dreiing' ? 'f (mm/omdr)' : 'fz (mm/tann)';
+    const fu = st.proc !== 'fresing' ? 'f (mm/omdr)' : 'fz (mm/tann)';
     let h = `<tr><th>ISO</th><th>Materiale</th><th>vc grov (m/min)</th><th>vc fin (m/min)</th><th>${fu} grov</th><th>${fu} fin</th></tr>`;
     const f3 = v => fmt(Math.round(v*k*1000)/1000, 3);
+    if(st.proc === 'boring'){
+      h = `<tr><th>ISO</th><th>Materiale</th><th>vc (m/min)</th><th>f (mm/omdr) for Ø ${fmt(s.D, s.D%1?1:0)} mm</th></tr>`;
+      MAT.forEach((m, i) => { const v = t.vc[i], fd = drillFeed(s.D, m.id);
+        h += `<tr class="${i===iRow?'cur':''}"><td><span class="iso ${m.iso}">${m.iso}</span></td><td>${m.name}</td><td>${v[0]}–${v[1]}</td><td>${fmt(fd[0],2)}–${fmt(fd[1],2)}</td></tr>`; });
+    } else
     MAT.forEach((m, i) => {
       const v = t.vc[i], f = t.f[i];
       h += `<tr class="${i===iRow?'cur':''}"><td><span class="iso ${m.iso}">${m.iso}</span></td><td>${m.name}</td><td>${v[0]}–${v[1]}</td><td>${v[2]}–${v[3]}</td><td>${f3(f[0])}–${f3(f[1])}</td><td>${f3(f[2])}–${f3(f[3])}</td></tr>`;
     });
     $('table').innerHTML = h;
     $('tablelabel').textContent = 'Veiledende skjæredata · ' + t.name;
-    $('tablenote').textContent = t.scale
+    $('tablenote').textContent = st.proc === 'boring' ? 'Matingen ved boring øker med diameteren på boret. Bor med kjølevæske, og hakkebor dype hull (dypere enn ca. 3 · D).' : t.scale
       ? `Matingen per tann for endefres avhenger av diameteren. Verdiene i tabellen gjelder Ø ${fmt(s.D, s.D%1?1:0)} mm.`
       : st.proc === 'dreiing' ? `Valgt neseradius på skjæret: ${fmt(S().re,1)} mm. Ved finbearbeiding kan overflatekravet gi lavere mating enn tabellen.` : 'Antall tenner på planfresen følger diameteren. Sjekk alltid hvor mange skjær fresen har.';
 
     // vurdering
-    const notes = hide ? [['info', 'Regn ut turtall og mating, still inn maskinen og trykk Sjekk.']] : assess(c);
+    const RANG = {bad:0, warn:1, info:2, ok:3};
+    const all = hide ? [['info', 'Regn ut turtall og mating, still inn maskinen og trykk Sjekk.']] : assess(c);
+    const notes = all.slice().sort((a, b) => RANG[a[0]] - RANG[b[0]]).slice(0, 2); // bare de to viktigste
+
     $('notes').innerHTML = '';
     notes.forEach(([cl, tx]) => { const d = document.createElement('div'); d.className = 'note ' + cl; d.textContent = tx; $('notes').append(d); });
-    const worst = hide ? 'info' : notes.some(n => n[0]==='bad') ? 'bad' : notes.some(n => n[0]==='warn') ? 'warn' : notes.some(n => n[0]==='info') ? 'warn' : 'ok';
+    const worst = hide ? 'info' : all.some(n => n[0]==='bad') ? 'bad' : all.some(n => n[0]==='warn') ? 'warn' : all.some(n => n[0]==='info') ? 'warn' : 'ok';
     $('pill').className = 'pill ' + worst;
     $('pill').textContent = hide ? 'Ikke sjekket' : {ok:'Gode skjæredata', warn:'Kan forbedres', bad:'Feil innstilling'}[worst];
     updateRa(c, hide);
@@ -606,13 +725,16 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
   function newTask(){
     const tl = TOOLS[st.proc], t = rnd(tl), s = S();
     s.tool = t.id; s.mat = rnd(MAT).id; st.op = rnd(['grov','fin']);
-    if(st.proc === 'dreiing') s.D = rnd([16,20,25,30,40,50,60,80,100,120,150]);
+    if(st.proc === 'boring'){ st.op = 'grov'; s.D = rnd(t.hm ? [5,6,8,10,12,14,16] : [5,6,8,10,12,14,16,20,25]); }
+    else if(st.proc === 'dreiing') s.D = rnd([16,20,25,30,40,50,60,80,100,120,150]);
     else s.D = t.kind === 'plan' ? rnd([50,63,80,100,125]) : rnd([4,6,8,10,12,16,20]);
     defaultZ(); defaultsCut();
     if(st.proc === 'dreiing'){ s.re = t.re; s.raT = st.op === 'grov' ? 6.3 : 1.6; }
-    s.n = Math.min(500, s.maxN); s.f = st.proc === 'dreiing' ? 0.1 : 0.02;
+    s.n = Math.min(500, s.maxN); s.f = st.proc === 'fresing' ? 0.02 : 0.1;
     const m = mat(), opTxt = st.op === 'grov' ? 'grov' : 'fin';
-    task = {txt: st.proc === 'dreiing'
+    task = {txt: st.proc === 'boring'
+      ? `Du skal <b>bore et Ø ${fmt(s.D)} mm hull</b> i <b>${m.short}</b> med et <b>${t.short}</b>.`
+      : st.proc === 'dreiing'
       ? `Du skal <b>${opTxt}dreie</b> en aksel i <b>${m.short}</b> med <b>Ø ${fmt(s.D)} mm</b>. Verktøy: ${t.short} med neseradius ${fmt(s.re,1)} mm.` + (st.op === 'fin' ? ` Overflatekrav: <b>Ra ${fmt(s.raT,1)} µm</b>.` : '')
       : `Du skal <b>${opTxt}frese</b> i <b>${m.short}</b> med en <b>${t.short}, Ø ${fmt(s.D)} mm</b> og <b>${s.z} tenner</b>.`};
     $('tasktext').innerHTML = task.txt + ` Maskinen går opp til ${fmt(s.maxN)} o/min.`;
@@ -633,7 +755,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     score.tot++; if(ok) score.ok++;
     checked = true;
     const fb = $('fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'bad');
-    const fu = st.proc === 'dreiing' ? 'mm/omdr' : 'mm/tann';
+    const fu = st.proc !== 'fresing' ? 'mm/omdr' : 'mm/tann';
     const nAns = R.nLo > s.maxN ? `maks turtall, ${fmt(s.maxN)} o/min (anbefalt vc krever ${fmt(R.nLo)}–${fmt(R.nHi)} o/min)` : `${fmt(R.nLo)}–${fmt(Math.min(R.nHi, s.maxN))} o/min`;
     fb.innerHTML = `<span class="h">${ok ? 'Riktig!' : 'Ikke helt.'}</span>
       <span>Turtall: ${nOk ? '✓' : '✗'} du valgte ${fmt(s.n)} o/min. Riktig område er ${nAns}.</span>
@@ -653,8 +775,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     if(st.mode === 'oppgave') newTask(); else { checked = false; update(); }
   });
   document.querySelectorAll('#optabs button').forEach(b => b.onclick = () => { st.op = b.dataset.op; st.dreiing.raT = st.op === 'grov' ? 6.3 : 1.6; defaultsCut(); update(); });
-  $('mat').onchange = e => { S().mat = e.target.value; if(st.proc === 'fresing') defaultZ(); update(); };
-  $('tool').onchange = e => { const s = S(); s.tool = e.target.value; const t = tool(); if(st.proc === 'dreiing') s.re = t.re; s.D = clamp(s.D, t.Dmin, t.Dmax); if(t.kind === 'plan' && s.D < 40) s.D = 63; defaultZ(); defaultsCut(); update(); };
+  $('opentab').onclick = () => { $('tabdet').open = true; $('tabdet').scrollIntoView({behavior:'smooth', block:'start'}); };
   $('drange').oninput = e => { const s = S(); s.D = +e.target.value; if(tool().kind === 'plan') defaultZ(); s.ae = Math.min(s.ae, s.D); update(); };
   $('dtext').onchange = e => { const v = num(e.target.value), t = tool(); if(isFinite(v)) { S().D = clamp(v, t.Dmin, t.Dmax); S().ae = Math.min(S().ae, S().D); } $('dtext').blur(); update(); };
   $('z').onchange = e => { S().z = +e.target.value; update(); };
@@ -719,7 +840,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     const L = clamp(H*0.13, 26, 40), u = L/36, rad = d => d*Math.PI/180;
     const N = [0,0], A = [L*Math.cos(rad(87)), L*Math.sin(rad(87))], B = [L*Math.cos(rad(32)), L*Math.sin(rad(32))];
     const C = [A[0]+B[0], A[1]+B[1]], P = [N, B, C, A], M = [C[0]/2, C[1]/2];
-    ctx.save(); ctx.translate(x, y); ctx.scale(1, -1);
+    ctx.save(); ctx.translate(x, y); // y nedover: holderen står under emnet, mot operatøren (som i leksjonen)
     // holder: PDJNR, skrått hode og skaft vinkelrett på emnet (etter Håkons referansefigur)
     const sc = p => [p[0]*u, p[1]*u];
     const hold = [B, sc([81,50]), sc([81,400]), sc([16,400]), sc([16,93]), sc([6,90]), [A[0]-1*u, A[1]+2*u]];
@@ -730,7 +851,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.beginPath();
     ctx.moveTo(16*u, 86*u); ctx.lineTo(81*u, 86*u); ctx.moveTo(16*u, 93*u); ctx.lineTo(81*u, 93*u); ctx.stroke(); // overgang hode/skaft
     // spor for låsestiften
-    ctx.save(); ctx.translate(39.5*u, 50.5*u); ctx.rotate(rad(32));
+    ctx.save(); ctx.translate(39.5*u, 50.5*u); ctx.rotate(rad(-32));
     ctx.fillStyle = '#1f2428'; roundPoly([[-3.5*u,-6.5*u],[3.5*u,-6.5*u],[3.5*u,6.5*u],[-3.5*u,6.5*u]], [3.4*u,3.4*u,3.4*u,3.4*u]); ctx.fill();
     ctx.restore();
     // underlagsplate
@@ -749,7 +870,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     ctx.strokeStyle = 'rgba(80,60,10,.5)'; ctx.lineWidth = .8; ctx.stroke();
     // liten sponformer ved nesen
     const nb = [(B[0]+A[0])*.13, (B[1]+A[1])*.13];
-    ctx.fillStyle = '#d4b24c'; ctx.beginPath(); ctx.ellipse(nb[0], nb[1], 2.2*u, 1.4*u, rad(60), 0, 7); ctx.fill();
+    ctx.fillStyle = '#d4b24c'; ctx.beginPath(); ctx.ellipse(nb[0], nb[1], 2.2*u, 1.4*u, rad(-60), 0, 7); ctx.fill();
     // hull med vippearm
     ctx.fillStyle = '#b8962f'; ctx.beginPath(); ctx.arc(M[0], M[1], 6.6*u, 0, 7); ctx.fill();
     ctx.fillStyle = '#1b1f22'; ctx.beginPath(); ctx.arc(M[0], M[1], 5*u, 0, 7); ctx.fill();
@@ -760,7 +881,7 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
   function drawHSS(x, y, H){
     const L = clamp(H*0.13, 26, 40), u = L/36, w = 30*u, rad = d => d*Math.PI/180;
     const ax = 36*u*Math.cos(rad(87)), by = w*Math.tan(rad(32));
-    ctx.save(); ctx.translate(x, y); ctx.scale(1, -1);
+    ctx.save(); ctx.translate(x, y);
     const g = ctx.createLinearGradient(0, 0, w, 0);
     g.addColorStop(0, '#9aa0a5'); g.addColorStop(.35, '#e4e7ea'); g.addColorStop(1, '#a9afb4');
     ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(w, by); ctx.lineTo(w, 400); ctx.lineTo(ax, 400); ctx.lineTo(ax, 36*u); ctx.closePath(); ctx.fill();
@@ -769,18 +890,53 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(2*u, 3*u); ctx.lineTo(w-3*u, by+1*u); ctx.lineTo(w-3*u, by+14*u); ctx.lineTo(ax+3*u, 30*u); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
+  // Emnet sett fra enden (som i leksjonen): roterer med klokka, overflaten går NED mot skjæret, som ligger med skjærsiden opp
+  function drawEndView(x0, W, H){
+    const ink = tok('--ink'), muted = tok('--muted'), m = mat();
+    const cx = x0 + (W - x0)/2 - 8, cy = H*0.46, r = Math.min((W - x0)*0.27, H*0.16);
+    ctx.strokeStyle = tok('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, 12); ctx.lineTo(x0, H - 28); ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '600 13px Barlow, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('Sett fra enden', cx + 8, 10);
+    // emnet
+    const g = ctx.createRadialGradient(cx - r*.3, cy - r*.3, 2, cx, cy, r);
+    g.addColorStop(0, '#f1f3f5'); g.addColorStop(1, m.col);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1.5;
+    for(let k=0;k<4;k++){ const a = sim.phase + k*Math.PI/2; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a)*4, cy + Math.sin(a)*4); ctx.lineTo(cx + Math.cos(a)*(r-4), cy + Math.sin(a)*(r-4)); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 7); ctx.fill();
+    // skjæret i holderen, skjærsiden opp, spissen i kanten av emnet
+    const tx = cx + r, ty = cy, sw = Math.max(18, r*0.55);
+    ctx.fillStyle = '#3d4449'; ctx.fillRect(tx + 6, ty + 5, sw + 10, 12);
+    ctx.fillStyle = '#c9a640'; ctx.strokeStyle = '#6e5517'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + sw, ty); ctx.lineTo(tx + sw, ty + 6); ctx.lineTo(tx + 3, ty + 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // vc-pil: følger rotasjonen, ned mot skjæret
+    const rr = r + 10, a0 = -Math.PI*0.62, a1 = -Math.PI*0.1;
+    const blue = '#1c6fd1';
+    ctx.strokeStyle = blue; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, rr, a0, a1); ctx.stroke();
+    const ex = cx + Math.cos(a1)*rr, ey = cy + Math.sin(a1)*rr, tg = a1 + Math.PI/2;
+    ctx.fillStyle = blue; ctx.beginPath();
+    ctx.moveTo(ex + Math.cos(tg)*9, ey + Math.sin(tg)*9);
+    ctx.lineTo(ex + Math.cos(tg + 2.5)*8, ey + Math.sin(tg + 2.5)*8);
+    ctx.lineTo(ex + Math.cos(tg - 2.5)*8, ey + Math.sin(tg - 2.5)*8); ctx.closePath(); ctx.fill();
+    ctx.font = '700 15px Barlow, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText('vc', cx + Math.cos(-Math.PI*0.4)*(rr + 6), cy + Math.sin(-Math.PI*0.4)*(rr + 6));
+    ctx.fillStyle = ink; ctx.font = '600 13px Barlow, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('Ø ' + fmt(S().D) + ' mm', cx, cy + r + 8);
+    ctx.textAlign = 'left';
+  }
   function drawLathe(W, H, dt){
     const s = S(), c = sim.c, m = mat(), t = tool();
-    const ink = tok('--ink'), muted = tok('--muted');
-    const cy = H*0.5, x0 = 70, xE = W - 70;
-    const rpx = 12 + (s.D - 5)/195*(H*0.3 - 12), ppm = rpx/(s.D/2);
+    const side = clamp(W*0.24, 96, 170), WL = W - side;
+    const cy = H*0.4, x0 = 58, xE = WL - 40;
+    const rpx = 12 + (s.D - 5)/195*(H*0.28 - 12), ppm = rpx/(s.D/2);
     const apx = clamp(s.ap*ppm, 1.5, rpx*.6), rc = rpx - apx;
     const span = xE - x0 - 26;
     const tx = xE - sim.prog*span;
     // chuck
-    ctx.fillStyle = '#4a5157'; ctx.fillRect(8, cy - H*0.36, x0-8, H*0.72);
+    ctx.fillStyle = '#4a5157'; ctx.fillRect(8, cy - rpx - 26, x0-8, 2*rpx + 52);
     ctx.fillStyle = '#5f676e'; ctx.fillRect(x0-18, cy - rpx - 16, 18, 14); ctx.fillRect(x0-18, cy + rpx + 2, 18, 14);
-    // emne
+    // emne sett ovenfra. Stripene glir NED i bildet, mot dreiestålet: overflaten går ned mot skjæret.
     const cyl = (xa, xb, r) => {
       const g = ctx.createLinearGradient(0, cy-r, 0, cy+r);
       g.addColorStop(0, 'rgba(0,0,0,.25)'); g.addColorStop(.35, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(0,0,0,.35)');
@@ -796,20 +952,25 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     };
     cyl(x0, tx, rpx);
     cyl(tx, xE, rc);
-    // verktøy
-    const tipY = cy - rc;
-    const rv = c.vc / c.R.vcHi;
-    if(t.hm) drawDNMG(tx, tipY, H); else drawHSS(tx, tipY, H);
-    if(rv > 1.3){
-      ctx.fillStyle = `rgba(255,${t.hm?140:80},40,${t.hm?.45:.75})`;
-      ctx.beginPath(); ctx.arc(tx+4, tipY-4, t.hm ? 8 : 12, 0, 7); ctx.fill();
-    }
-    // overflate-ruhet på dreid del (vises som riller ved stor mating)
+    // overflate-riller på dreid del (vises ved stor mating)
     if(s.f*ppm > 2){
       ctx.strokeStyle = 'rgba(0,0,0,.25)';
       for(let x = tx + s.f*ppm; x < xE; x += s.f*ppm){ ctx.beginPath(); ctx.moveTo(x, cy-rc); ctx.lineTo(x, cy+rc); ctx.stroke(); }
     }
-    return {tipX: tx, tipY, dirX: 1, dirY: -1, ppm, span};
+    // rotasjonspil på emnet sett ovenfra
+    ctx.strokeStyle = '#1c6fd1'; ctx.fillStyle = '#1c6fd1'; ctx.lineWidth = 2.5;
+    const ax = x0 + 26; ctx.beginPath(); ctx.moveTo(ax, cy - rpx*0.55); ctx.lineTo(ax, cy + rpx*0.55 - 6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax - 6, cy + rpx*0.55 - 8); ctx.lineTo(ax + 6, cy + rpx*0.55 - 8); ctx.lineTo(ax, cy + rpx*0.55); ctx.closePath(); ctx.fill();
+    // verktøy under emnet (mot operatøren), skjærsiden opp
+    const tipY = cy + rc;
+    const rv = c.vc / c.R.vcHi;
+    if(t.hm) drawDNMG(tx, tipY, H); else drawHSS(tx, tipY, H);
+    if(rv > 1.3){
+      ctx.fillStyle = `rgba(255,${t.hm?140:80},40,${t.hm?.45:.75})`;
+      ctx.beginPath(); ctx.arc(tx+4, tipY+4, t.hm ? 8 : 12, 0, 7); ctx.fill();
+    }
+    drawEndView(WL, W, H);
+    return {tipX: tx, tipY, dirX: 1, dirY: 1, ppm, span};
   }
   function drawMill(W, H){
     const s = S(), m = mat(), t = tool(), c = sim.c;
@@ -846,6 +1007,56 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     ctx.restore();
     return {tipX: cx + rp*.7, tipY: cy - rp*.7, dirX: 1, dirY: -1, ppm, span, mill:true, cx, cy, rp, inWork: cx > xa && cx - rp < xb};
   }
+  // Boring sett fra siden, i snitt gjennom emnet. Boret roterer med klokka sett ovenfra (høyrebor)
+  function drawDrill(W, H){
+    const s = S(), m = mat(), t = tool(), c = sim.c;
+    const cx = W*0.45, top = H*0.5, bot = H*0.9, Tpx = bot - top - 14;
+    const rp = clamp(5 + s.D*2.1, 7, H*0.15), ppm = rp/(s.D/2);
+    const cone = rp/Math.tan((t.tip/2)*Math.PI/180);
+    const depth = sim.prog*Tpx, tipY = top - cone*0.6 + depth;
+    // emnet i snitt med skravur
+    const xa = W*0.08, xb = W*0.82;
+    ctx.fillStyle = m.col; ctx.fillRect(xa, top, xb-xa, bot-top);
+    ctx.save(); ctx.beginPath(); ctx.rect(xa, top, xb-xa, bot-top); ctx.clip();
+    ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 1;
+    for(let x = xa - (bot-top); x < xb; x += 9){ ctx.beginPath(); ctx.moveTo(x, bot); ctx.lineTo(x + (bot-top), top); ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.strokeRect(xa, top, xb-xa, bot-top);
+    // hullet
+    if(tipY > top){
+      ctx.fillStyle = tok('--bench'); ctx.beginPath();
+      ctx.moveTo(cx - rp, top); ctx.lineTo(cx - rp, Math.max(top, tipY - cone)); ctx.lineTo(cx, tipY); ctx.lineTo(cx + rp, Math.max(top, tipY - cone)); ctx.lineTo(cx + rp, top); ctx.closePath(); ctx.fill();
+    }
+    // boret
+    const yTop = 6, body = tipY - cone;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(cx - rp, yTop); ctx.lineTo(cx - rp, body); ctx.lineTo(cx, tipY); ctx.lineTo(cx + rp, body); ctx.lineTo(cx + rp, yTop); ctx.closePath();
+    const g = ctx.createLinearGradient(cx - rp, 0, cx + rp, 0);
+    if(t.hm){ g.addColorStop(0, '#5a6066'); g.addColorStop(.4, '#aab0b5'); g.addColorStop(1, '#4d5358'); }
+    else { g.addColorStop(0, '#7d848a'); g.addColorStop(.4, '#e6e9ec'); g.addColorStop(1, '#80878d'); }
+    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.clip();
+    // sponspor (skrulinjer) som glir når boret roterer
+    const pitch = rp*1.7, off = ((sim.phase/(2*Math.PI))*pitch) % pitch, fl = Math.min(body, H*0.42);
+    ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = Math.max(3, rp*0.35);
+    for(let y = fl + pitch; y > yTop + 30 - pitch; y -= pitch){
+      ctx.beginPath(); ctx.moveTo(cx - rp - off, y); ctx.lineTo(cx + rp - off + pitch, y - (2*rp + pitch)*0.75); ctx.stroke();
+    }
+    ctx.restore();
+    // skaft over sponsporene
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(cx - rp, yTop, 2*rp, 28);
+    // rotasjonspil rundt boret: med klokka sett ovenfra, så fremsiden går mot venstre
+    const ey = 30, ew = rp + 16, eh = 7;
+    ctx.strokeStyle = '#1c6fd1'; ctx.fillStyle = '#1c6fd1'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, ey, ew, eh, 0, 0.15, Math.PI - 0.25); ctx.stroke();
+    const ax = cx - ew*Math.cos(0.25), ay = ey + eh*Math.sin(0.25);
+    ctx.beginPath(); ctx.moveTo(ax - 9, ay - 2); ctx.lineTo(ax + 1, ay - 7); ctx.lineTo(ax + 1, ay + 4); ctx.closePath(); ctx.fill();
+    ctx.font = '600 13px Barlow, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillText('Med klokka sett ovenfra', cx + ew + 8, ey);
+    ctx.fillStyle = tok('--ink'); ctx.fillText('Ø ' + fmt(s.D, s.D%1?1:0) + ' mm · spissvinkel ' + t.tip + '°', cx + rp + 10, top - 16);
+    if(c.vc / c.R.vcHi > 1.3){ ctx.fillStyle = 'rgba(255,110,40,.4)'; ctx.beginPath(); ctx.arc(cx, Math.max(tipY, top) , rp + 6, 0, 7); ctx.fill(); }
+    if(sim.prog > .98) sim.prog = 0;
+    return {tipX: cx, tipY: top, ppm, span: Tpx/ppm*ppm, rp, drill:true};
+  }
   function frame(ts){
     const dt = Math.min(.05, (ts - (sim.last || ts))/1000); sim.last = ts;
     const still = reduce.matches;
@@ -859,18 +1070,19 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     const okN = s.n <= s.maxN;
     const omega = okN ? Math.min(s.n, 5000)/5000*14 : 0;
     if(!still) sim.phase += omega*dt;
-    const g = st.proc === 'dreiing' ? drawLathe(W, H, dt) : drawMill(W, H);
+    const g = st.proc === 'dreiing' ? drawLathe(W, H, dt) : st.proc === 'boring' ? drawDrill(W, H) : drawMill(W, H);
     if(!still && okN){
       sim.prog += c.vf/60*g.ppm*TIME*dt/g.span;
       if(sim.prog >= 1) sim.prog = 0;
       // spon
-      const working = st.proc === 'dreiing' || g.inWork;
+      const working = st.proc !== 'fresing' || g.inWork;
       if(working){
         sim.spawn += dt*clamp(c.vf/40, 4, 40);
         const col = chipColor(), m = mat();
         while(sim.spawn > 1){
           sim.spawn--;
-          let x = g.tipX, y = g.tipY, vx = 30 + Math.random()*70, vy = -60 - Math.random()*90;
+          let x = g.tipX, y = g.tipY, vx = 30 + Math.random()*70, vy = 20 + Math.random()*70;
+          if(g.drill){ x = g.tipX + (Math.random() < .5 ? -1 : 1)*g.rp*(1 + Math.random()*.3); vx = (x > g.tipX ? 1 : -1)*(40 + Math.random()*60); vy = -70 - Math.random()*60; }
           if(g.mill){ const a = Math.random()*Math.PI*2; x = g.cx + Math.cos(a)*g.rp; y = g.cy + Math.sin(a)*g.rp; vx = -Math.sin(a)*90 + 20; vy = Math.cos(a)*90; }
           sim.chips.push({x, y, vx, vy, life: 1.2, col, kind: m.chip, rot: Math.random()*6});
         }
@@ -880,21 +1092,15 @@ table.data .iso{width:22px;height:22px;font-size:13px;display:inline-grid}
     ctx.lineCap = 'round';
     sim.chips = sim.chips.filter(p => p.life > 0 && p.y < H + 20);
     sim.chips.forEach(p => {
-      if(!still){ p.life -= dt; p.x += p.vx*dt; p.y += p.vy*dt; if(st.proc === 'dreiing') p.vy += 260*dt; p.rot += dt*6; }
+      if(!still){ p.life -= dt; p.x += p.vx*dt; p.y += p.vy*dt; if(st.proc !== 'fresing') p.vy += 160*dt; p.rot += dt*6; }
       ctx.globalAlpha = clamp(p.life, 0, 1);
       if(p.kind === 'cast' || p.kind === 'brass'){ ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, 2.5, 2.5); }
       else if(p.col === '#ff6a1f' || p.col === '#ff7a2a'){ ctx.strokeStyle = p.col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx*.04, p.y - p.vy*.04); ctx.stroke(); }
       else { ctx.strokeStyle = p.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 4, p.rot, p.rot + 3.6); ctx.stroke(); }
     });
     ctx.globalAlpha = 1;
-    // tekst
-    ctx.fillStyle = tok('--ink'); ctx.font = '600 14px Barlow, sans-serif'; ctx.textBaseline = 'top';
-    const lbl = [`n = ${fmt(s.n)} o/min`, `vf = ${fmt(c.vf)} mm/min`];
-    const box = st.proc === 'dreiing' ? [W - 170, H - 48] : [12, 8];
-    if(true){ ctx.fillStyle = tok('--bench'); ctx.globalAlpha = .8; ctx.fillRect(box[0]-4, box[1]-2, 160, 40); ctx.globalAlpha = 1; ctx.fillStyle = tok('--ink'); }
-    lbl.forEach((l, i) => ctx.fillText(l, box[0], box[1] + i*18));
     ctx.fillStyle = tok('--muted'); ctx.font = '500 12px Barlow, sans-serif'; ctx.textBaseline = 'bottom';
-    ctx.fillText(okN ? (still ? 'Animasjon av (redusert bevegelse)' : 'Ikke i skala. Matingen går 4× fortere.') : 'Maskinen står: turtallet er over maks.', 12, H - 8);
+    ctx.textAlign = 'left'; ctx.fillText(okN ? (still ? 'Animasjon av (redusert bevegelse)' : st.proc === 'dreiing' ? 'Sett ovenfra. Ikke i skala. Matingen går 4× fortere.' : st.proc === 'boring' ? 'Snitt gjennom emnet. Ikke i skala. Matingen går 4× fortere.' : 'Ikke i skala. Matingen går 4× fortere.') : 'Maskinen står: turtallet er over maks.', 12, H - 8);
     requestAnimationFrame(frame);
   }
 
