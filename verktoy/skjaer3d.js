@@ -258,14 +258,14 @@ if (renderer) {
       const rp = p.plan ? 0.75 + (p.D - 40)/85*0.75 : 0.18 + p.D/25*0.55, ppm = rp/(p.D/2);
       const ap = Math.min(Math.max(p.ap*ppm, 0.05), 0.9), ae = Math.min(Math.max(p.ae*ppm, 0.05), 2*rp);
       const L = 3.6, Wd = 1.8, Hh = 1.4;                   // emnet: x ±L, z ±Wd, y fra -Hh til 0
-      const cx = -L - rp + p.prog*(2*L + 2*rp);
+      const cx = L + rp - p.prog*(2*L + 2*rp);              // mates fra høyre mot venstre: motfresing (fresen roterer med klokka)
       const xc = Math.min(Math.max(cx, -L), L);            // så langt sporet er frest
       const z0 = Wd - ae;                                   // sporet ligger mot forkanten (operatøren)
       const box = (m, x0, x1, y0, y1, za, zb) => { const w = Math.max(x1 - x0, 1e-3); m.visible = x1 - x0 > 1e-3; m.scale.set(w, y1 - y0, zb - za); m.position.set((x0 + x1)/2, (y0 + y1)/2, (za + zb)/2); };
       mMat.color.set(p.col);
       box(parts[0], -L, L, -Hh, -ap, -Wd, Wd);              // under sporet
       box(parts[1], -L, L, -ap, 0, -Wd, z0);                // ved siden av sporet
-      box(parts[2], xc, L, -ap, 0, z0, Wd);                 // ikke frest ennå
+      box(parts[2], -L, xc, -ap, 0, z0, Wd);                // ikke frest ennå
       parts[3].visible = false;
       if (!p.plan) {
         const key = [rp.toFixed(3), p.z, p.hm].join();

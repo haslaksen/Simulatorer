@@ -1022,7 +1022,7 @@ details.more:not([open]){padding-block:12px}
     const top = H*0.12, bot = H*0.88, cy = H*0.5;
     const rp = clamp(t.kind === 'plan' ? 10 + s.D*0.45 : 8 + s.D*1.3, 8, H*0.34), ppm = rp/(s.D/2);
     const xa = 30, xb = W - 30, span = xb - xa + 2*rp;
-    const cx = xa - rp + sim.prog*span;
+    const cx = xb + rp - sim.prog*span;               // motfresing: mates mot venstre, fresen roterer med klokka
     if(window.Sim3D && window.Sim3D.ok){
       const q = window.Sim3D.mill({W, H, D:s.D, plan:t.kind === 'plan', z:s.z, ap:s.ap, ae:s.ae, prog:sim.prog, phase:sim.phase, col:m.col, bench:tok('--bench'), hm:t.hm});
       if(c.vc / c.R.vcHi > 1.3){ ctx.fillStyle = 'rgba(255,110,40,.35)'; ctx.beginPath(); ctx.ellipse(q.cx, q.cy, q.rp + 6, (q.rp + 6)*0.6, 0, 0, 7); ctx.fill(); }
@@ -1033,11 +1033,11 @@ details.more:not([open]){padding-block:12px}
     // frest spor
     const w = t.kind === 'plan' ? Math.min(2*rp, s.ae*ppm) : Math.min(2*rp, s.ae*ppm);
     ctx.fillStyle = 'rgba(0,0,0,.22)';
-    const sx = Math.max(xa, xa), ex = clamp(cx, xa, xb);
+    const sx = clamp(cx, xa, xb), ex = xb;
     if(ex > sx) ctx.fillRect(sx, cy - w/2, ex - sx, w);
     if(ex > sx && s.f*ppm*s.z > 1.5){
       ctx.strokeStyle = 'rgba(0,0,0,.25)';
-      for(let x = ex - s.f*s.z*ppm; x > sx; x -= s.f*s.z*ppm){ ctx.beginPath(); ctx.arc(x, cy, rp, -0.9, 0.9); ctx.stroke(); }
+      for(let x = sx + s.f*s.z*ppm; x < ex; x += s.f*s.z*ppm){ ctx.beginPath(); ctx.arc(x, cy, rp, Math.PI - 0.9, Math.PI + 0.9); ctx.stroke(); }
     }
     // fres
     ctx.save(); ctx.translate(cx, cy);
@@ -1055,7 +1055,7 @@ details.more:not([open]){padding-block:12px}
     }
     if(c.vc / c.R.vcHi > 1.3){ ctx.fillStyle = 'rgba(255,110,40,.35)'; ctx.beginPath(); ctx.arc(0,0,rp+4,0,7); ctx.fill(); }
     ctx.restore();
-    return {tipX: cx + rp*.7, tipY: cy - rp*.7, dirX: 1, dirY: -1, ppm, span, mill:true, cx, cy, rp, inWork: cx > xa && cx - rp < xb};
+    return {tipX: cx - rp*.7, tipY: cy - rp*.7, dirX: 1, dirY: -1, ppm, span, mill:true, cx, cy, rp, inWork: cx + rp > xa && cx - rp < xb};
   }
   // Boring sett fra siden, i snitt gjennom emnet. Boret roterer med klokka sett ovenfra (høyrebor)
   function drawDrill(W, H){
@@ -1134,7 +1134,9 @@ details.more:not([open]){padding-block:12px}
     const s = S(), c = sim.c;
     const okN = s.n <= s.maxN;
     const omega = okN ? Math.min(s.n, 5000)/5000*14 : 0;
-    if(!still) sim.phase += omega*dt;
+    // Fresen: maks ca. 1/5 tanndeling per bilde, ellers ser den ut til å gå baklengs (vognhjuleffekt) på trege PC-er
+    const stepMax = st.proc === 'fresing' ? 2*Math.PI/Math.max(2, s.z)/5 : st.proc === 'boring' ? 0.5 : 9;
+    if(!still) sim.phase += Math.min(omega*dt, stepMax);
     const g = st.proc === 'dreiing' ? drawLathe(W, H, dt) : st.proc === 'boring' ? drawDrill(W, H) : drawMill(W, H);
     if(!still && okN){
       sim.prog += c.vf/60*g.ppm*TIME*dt/g.span;
@@ -1148,7 +1150,7 @@ details.more:not([open]){padding-block:12px}
           sim.spawn--;
           let x = g.tipX, y = g.tipY, vx = 30 + Math.random()*70, vy = 20 + Math.random()*70;
           if(g.drill){ x = g.tipX + (Math.random() < .5 ? -1 : 1)*g.rp*(1 + Math.random()*.3); vx = (x > g.tipX ? 1 : -1)*(40 + Math.random()*60); vy = -70 - Math.random()*60; }
-          if(g.mill){ const a = Math.random()*Math.PI*2; x = g.cx + Math.cos(a)*g.rp; y = g.cy + Math.sin(a)*g.rp; vx = -Math.sin(a)*90 + 20; vy = Math.cos(a)*90; }
+          if(g.mill){ const a = Math.PI*(1.1 + Math.random()*0.8); x = g.cx + Math.cos(a)*g.rp; y = g.cy + Math.sin(a)*g.rp*0.6; vx = -Math.sin(a)*90; vy = Math.cos(a)*90 - 30; }   // spon fra der fresen er i inngrep, slynges med rotasjonen
           sim.chips.push({x, y, vx, vy, life: 1.2, col, kind: m.chip, rot: Math.random()*6});
         }
       }
