@@ -137,6 +137,37 @@ if (renderer) {
   const place = (cm, pos, look, aspect) => { const k = Math.max(1, 1.5/aspect); cm.position.set(look[0] + (pos[0]-look[0])*k, look[1] + (pos[1]-look[1])*k, look[2] + (pos[2]-look[2])*k); cm.lookAt(look[0], look[1], look[2]); };
   const proj = (cm, x, y, z, W, H) => { const v = new THREE.Vector3(x, y, z).project(cm); return [(v.x + 1)/2*W, (1 - v.y)/2*H]; };
 
+  // Ekte skjærende verktøy: tverrsnitt med sponspor som vris rundt aksen (spiral). y = 0 er spissen/enden.
+  // o: {R, web, flutes, flute (vinkelbredde), cutLen, shankLen, pitch, tip (høyde på spissen, 0 = flat ende)}
+  function fluted(o){
+    const N = 96, pos = [], idx = [];
+    const prof = th => {                                    // radius i vinkel th
+      let r = o.R;
+      for (let k = 0; k < o.flutes; k++) {
+        let d = Math.abs(((th - k*2*Math.PI/o.flutes) % (2*Math.PI) + 3*Math.PI) % (2*Math.PI) - Math.PI);
+        if (d < o.flute) { const q = d/o.flute; r = Math.min(r, o.web + (o.R - o.web)*Math.pow(q, 1.6)); }
+      }
+      return r;
+    };
+    const ring = (y, sc, twist, plain) => { const base = pos.length/3; for (let i = 0; i < N; i++) { const th = i/N*2*Math.PI, r = (plain ? o.R : prof(th))*sc, a = th + twist; pos.push(Math.cos(a)*r, y, Math.sin(a)*r); } return base; };
+    const rings = [];
+    const tipSteps = o.tip > 0 ? 10 : 0, steps = 70;
+    if (o.tip > 0) for (let j = 0; j <= tipSteps; j++) { const y = o.tip*j/tipSteps; rings.push(ring(y, Math.max(0.02, j/tipSteps), y/o.pitch*2*Math.PI)); }
+    for (let j = o.tip > 0 ? 1 : 0; j <= steps; j++) { const y = o.tip + (o.cutLen - o.tip)*j/steps; rings.push(ring(y, 1, y/o.pitch*2*Math.PI)); }
+    rings.push(ring(o.cutLen + 0.08, 1, 0, true));          // overgang til skaftet
+    rings.push(ring(o.cutLen + o.shankLen, 1, 0, true));
+    for (let k = 0; k < rings.length - 1; k++) for (let i = 0; i < N; i++) {
+      const a = rings[k] + i, b = rings[k] + (i + 1)%N, c = rings[k+1] + i, d = rings[k+1] + (i + 1)%N;
+      idx.push(a, c, b, b, c, d);
+    }
+    // lokk i begge ender
+    const cap = (r0, y, flip) => { const ci = pos.length/3; pos.push(0, y, 0); for (let i = 0; i < N; i++) { const a = r0 + i, b = r0 + (i + 1)%N; flip ? idx.push(ci, a, b) : idx.push(ci, b, a); } };
+    cap(rings[0], 0, true); cap(rings[rings.length - 1], o.cutLen + o.shankLen, false);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+  const toolMat = hm => new THREE.MeshStandardMaterial({color: hm ? 0x9aa1a7 : 0xdfe3e6, metalness: .9, roughness: hm ? .32 : .22});
+
   // ---------- Boring: emne skåret gjennom hullet, bor i borekjoks ----------
   const sB = lightScene();
   const blkSide = new THREE.MeshStandardMaterial({color: 0x9aa3aa, metalness: .85, roughness: .35});
@@ -145,9 +176,8 @@ if (renderer) {
   const holeMat = new THREE.MeshStandardMaterial({color: 0x6d757c, metalness: .8, roughness: .45, side: THREE.BackSide});
   const holeWall = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48, 1, true, Math.PI/2, Math.PI), holeMat); sB.add(holeWall);
   const drill = new THREE.Group(); sB.add(drill);
-  const drillMat = new THREE.MeshStandardMaterial({color: 0xe2e6e9, metalness: .55, roughness: .3, map: fluteTex('#8a9197')});
-  const dBody = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), drillMat); dBody.castShadow = true; drill.add(dBody);
-  const dTip = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 48), new THREE.MeshStandardMaterial({color: 0xd5dade, metalness: .55, roughness: .3})); dTip.rotation.x = Math.PI; drill.add(dTip);
+  const drillMats = {false: toolMat(false), true: toolMat(true)};
+  let dMesh = null, dKey = '';
   const kMat = new THREE.MeshStandardMaterial({color: 0x5d656b, metalness: .75, roughness: .3});
   const kBody = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.1, 48), kMat), kCone = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.3, 0.45, 48), kMat);
   kBody.castShadow = kCone.castShadow = true; sB.add(kBody); sB.add(kCone);
@@ -178,8 +208,8 @@ if (renderer) {
   const mMat = new THREE.MeshStandardMaterial({color: 0x9aa3aa, metalness: .85, roughness: .32});
   const parts = [0,1,2,3].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(1,1,1), mMat); m.castShadow = m.receiveShadow = true; sM.add(m); return m; });
   const cutter = new THREE.Group(); sM.add(cutter);
-  const endMat = new THREE.MeshStandardMaterial({color: 0xd5dade, metalness: .55, roughness: .3, map: fluteTex('#7d858b')});
-  const endMill = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), endMat); endMill.castShadow = true; cutter.add(endMill);
+  const millMats = {false: toolMat(false), true: toolMat(true)};
+  let endMill = new THREE.Mesh(new THREE.BufferGeometry(), millMats.true), eKey = ''; cutter.add(endMill);
   const faceBody = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.8, 1, 64), new THREE.MeshStandardMaterial({color: 0x3b4247, metalness: .6, roughness: .4})); faceBody.castShadow = true; cutter.add(faceBody);
   const inserts = [];
   for (let k = 0; k < 10; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.22), gold); m.castShadow = true; inserts.push(m); cutter.add(m); }
@@ -208,9 +238,13 @@ if (renderer) {
       holeWall.visible = depth > cone*0.2;
       const wallH = Math.max(0.001, depth - cone); holeWall.scale.set(rp*0.999, wallH, rp*0.999); holeWall.position.set(0, -wallH/2, 0);
       const tipY = -depth, top = 2.9, bodyLen = top - (tipY + cone);
-      dBody.scale.set(rp, bodyLen, rp); dBody.position.y = tipY + cone + bodyLen/2;
-      drillMat.map.repeat.set(1, bodyLen/(rp*4.5));
-      dTip.scale.set(rp, cone, rp); dTip.position.y = tipY + cone/2;
+      const key = [rp.toFixed(3), cone.toFixed(3), p.hm].join();
+      if (key !== dKey) {                                   // spiralbor: 2 sponspor, ca. 30° spiralvinkel
+        dKey = key; if (dMesh) { drill.remove(dMesh); dMesh.geometry.dispose(); }
+        dMesh = new THREE.Mesh(fluted({R: rp, web: rp*0.22, flutes: 2, flute: 1.15, cutLen: 3.4, shankLen: 2, pitch: Math.PI*2*rp/Math.tan(30*Math.PI/180), tip: cone}), drillMats[!!p.hm]);
+        dMesh.castShadow = true; drill.add(dMesh);
+      }
+      dMesh.position.y = tipY;
       drill.rotation.y = -p.phase;                         // med klokka sett ovenfra
       kBody.position.y = top + 0.55; kCone.position.y = top - 0.2;
       place(camB, [2.6, 4.6, 9.5], [0.2, 0.2, 0], p.W/p.H);
@@ -233,19 +267,25 @@ if (renderer) {
       box(parts[1], -L, L, -ap, 0, -Wd, z0);                // ved siden av sporet
       box(parts[2], xc, L, -ap, 0, z0, Wd);                 // ikke frest ennå
       parts[3].visible = false;
+      if (!p.plan) {
+        const key = [rp.toFixed(3), p.z, p.hm].join();
+        if (key !== eKey) {                                 // endefres: z sponspor, ca. 30° spiralvinkel, flat ende
+          eKey = key; cutter.remove(endMill); endMill.geometry.dispose();
+          endMill = new THREE.Mesh(fluted({R: rp, web: rp*0.55, flutes: p.z, flute: Math.min(1.1, 2.6/p.z), cutLen: 1.9, shankLen: 1.0, pitch: Math.PI*2*rp/Math.tan(30*Math.PI/180), tip: 0}), millMats[!!p.hm]);
+          endMill.castShadow = true; cutter.add(endMill);
+        }
+      }
       endMill.visible = !p.plan; faceBody.visible = p.plan; inserts.forEach((m, k) => m.visible = p.plan && k < p.z);
       const zc = z0 + rp - (p.plan ? 0 : 0);                // fresens senter
       const zC = p.plan ? Wd - ae + rp : Wd - ae + rp;
       if (p.plan) {
         faceBody.scale.set(rp, 0.6, rp); faceBody.position.y = 0.3;
         inserts.forEach((m, k) => { const a = k*2*Math.PI/p.z; m.position.set(Math.cos(a)*(rp - 0.1), 0.06, Math.sin(a)*(rp - 0.1)); m.rotation.y = -a; });
-        endMat.map.repeat.set(1, 1);
       } else {
-        const len = ap + 1.6; endMill.scale.set(rp, len, rp); endMill.position.y = -ap + len/2;
-        endMat.map.repeat.set(Math.max(1, p.z/2), len/(rp*3.5));
+        endMill.position.y = -ap;
       }
       cutter.position.set(cx, 0, zC); cutter.rotation.y = -p.phase;
-      const aTop = p.plan ? 0.6 : 1.6 - ap; arbor.scale.set(p.plan ? rp*0.45 : rp*1.35, p.plan ? 1.4 : 0.9, p.plan ? rp*0.45 : rp*1.35); arbor.position.set(cx, aTop + (p.plan ? 0.7 : 0.45), zC);
+      const aTop = p.plan ? 0.6 : 2.9 - ap; arbor.scale.set(p.plan ? rp*0.45 : rp*1.35, p.plan ? 1.4 : 0.9, p.plan ? rp*0.45 : rp*1.35); arbor.position.set(cx, aTop + (p.plan ? 0.7 : 0.45), zC);
       place(camM, [2.2, 7.5, 10], [0, -0.6, 0.4], p.W/p.H);
       view(sM, camM, p.W, p.H);
       const [x, y] = proj(camM, cx, 0, zC, p.W, p.H), [x2] = proj(camM, cx + rp, 0, zC, p.W, p.H);
