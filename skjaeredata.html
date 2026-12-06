@@ -394,6 +394,7 @@ details.more:not([open]){padding-block:12px}
   </details>
 </div>
 
+<script type="module" src="verktoy/skjaer3d.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -946,6 +947,13 @@ details.more:not([open]){padding-block:12px}
     const apx = clamp(s.ap*ppm, 1.5, rpx*.6), rc = rpx - apx;
     const span = xE - x0 - 26;
     const tx = xE - sim.prog*span;
+    if(window.Sim3D && window.Sim3D.ok){
+      // ekte 3D (verktoy/skjaer3d.js); spon, glød og «sett fra enden» tegnes i 2D oppå
+      const tip = window.Sim3D.lathe({W, H, WL, D:s.D, ap:s.ap, prog:sim.prog, phase:sim.phase, col:m.col, bench:tok('--bench')});
+      if(c.vc / c.R.vcHi > 1.3){ ctx.fillStyle = `rgba(255,${t.hm?140:80},40,${t.hm?.45:.75})`; ctx.beginPath(); ctx.arc(tip.tipX, tip.tipY, t.hm ? 9 : 13, 0, 7); ctx.fill(); }
+      drawEndView(WL, W, H);
+      return {tipX: tip.tipX, tipY: tip.tipY, dirX: 1, dirY: 1, ppm, span};
+    }
     // chuck
     ctx.fillStyle = '#4a5157'; ctx.fillRect(8, cy - rpx - 26, x0-8, 2*rpx + 52);
     ctx.fillStyle = '#5f676e'; ctx.fillRect(x0-18, cy - rpx - 16, 18, 14); ctx.fillRect(x0-18, cy + rpx + 2, 18, 14);
@@ -1078,7 +1086,8 @@ details.more:not([open]){padding-block:12px}
     const r = cv.getBoundingClientRect(), W = r.width, H = r.height;
     if(!sim.c || !W){ requestAnimationFrame(frame); return; }
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle = tok('--bench'); ctx.fillRect(0,0,W,H);
+    const use3D = st.proc === 'dreiing' && window.Sim3D && window.Sim3D.ok;
+    if(!use3D){ ctx.fillStyle = tok('--bench'); ctx.fillRect(0,0,W,H); if(window.Sim3D) window.Sim3D.hide(); }
     const s = S(), c = sim.c;
     const okN = s.n <= s.maxN;
     const omega = okN ? Math.min(s.n, 5000)/5000*14 : 0;
@@ -1112,8 +1121,10 @@ details.more:not([open]){padding-block:12px}
       else { ctx.strokeStyle = p.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 4, p.rot, p.rot + 3.6); ctx.stroke(); }
     });
     ctx.globalAlpha = 1;
-    ctx.fillStyle = tok('--muted'); ctx.font = '500 12px Barlow, sans-serif'; ctx.textBaseline = 'bottom';
-    ctx.textAlign = 'left'; ctx.fillText(okN ? (still ? 'Animasjon av (redusert bevegelse)' : st.proc === 'dreiing' ? 'Sett ovenfra. Ikke i skala. Matingen går 4× fortere.' : st.proc === 'boring' ? 'Snitt gjennom emnet. Ikke i skala. Matingen går 4× fortere.' : 'Ikke i skala. Matingen går 4× fortere.') : 'Maskinen står: turtallet er over maks.', 12, H - 8);
+    ctx.font = '500 12px Barlow, sans-serif'; ctx.textBaseline = 'bottom';
+    if(use3D){ ctx.fillStyle = tok('--panel'); ctx.globalAlpha = .85; ctx.fillRect(6, H - 24, ctx.measureText('Ikke i skala. Matingen går 4× fortere.').width + 12, 20); ctx.globalAlpha = 1; }
+    ctx.fillStyle = tok('--muted');
+    ctx.textAlign = 'left'; ctx.fillText(okN ? (still ? 'Animasjon av (redusert bevegelse)' : st.proc === 'dreiing' ? (use3D ? 'Ikke i skala. Matingen går 4× fortere.' : 'Sett ovenfra. Ikke i skala. Matingen går 4× fortere.') : st.proc === 'boring' ? 'Snitt gjennom emnet. Ikke i skala. Matingen går 4× fortere.' : 'Ikke i skala. Matingen går 4× fortere.') : 'Maskinen står: turtallet er over maks.', 12, H - 8);
     requestAnimationFrame(frame);
   }
 
