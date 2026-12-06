@@ -900,6 +900,13 @@ details.more:not([open]){padding-block:12px}
     // emnet
     const g = ctx.createRadialGradient(cx - r*.3, cy - r*.3, 2, cx, cy, r);
     g.addColorStop(0, '#f1f3f5'); g.addColorStop(1, m.col);
+    // sylinderen bakover (3D)
+    const dz = Math.max(8, r*0.35);
+    ctx.fillStyle = m.col; ctx.beginPath(); ctx.arc(cx - dz, cy - dz*0.5, r, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx - dz + r*Math.cos(-2.03), cy - dz*0.5 + r*Math.sin(-2.03)); ctx.lineTo(cx + r*Math.cos(-2.03), cy + r*Math.sin(-2.03));
+    ctx.lineTo(cx + r*Math.cos(1.11), cy + r*Math.sin(1.11)); ctx.lineTo(cx - dz + r*Math.cos(1.11), cy - dz*0.5 + r*Math.sin(1.11)); ctx.closePath();
+    ctx.fillStyle = m.col; ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fill();
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1.5;
@@ -925,6 +932,17 @@ details.more:not([open]){padding-block:12px}
     ctx.fillText('Ø ' + fmt(S().D) + ' mm', cx, cy + r + 8);
     ctx.textAlign = 'left';
   }
+  // 3D-hjelpere: blank metallflate (sylinder) og myk skygge
+  function metal(x0, y0, x1, y1, base, dark){
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, dark || 'rgba(0,0,0,.45)'); g.addColorStop(.18, 'rgba(0,0,0,.08)');
+    g.addColorStop(.32, 'rgba(255,255,255,.75)'); g.addColorStop(.42, 'rgba(255,255,255,.25)');
+    g.addColorStop(.75, 'rgba(0,0,0,.18)'); g.addColorStop(1, 'rgba(0,0,0,.55)');
+    return g;
+  }
+  function shadow(fn, blur, oy){
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = blur || 14; ctx.shadowOffsetY = oy || 8; fn(); ctx.restore();
+  }
   function drawLathe(W, H, dt){
     const s = S(), c = sim.c, m = mat(), t = tool();
     const side = clamp(W*0.24, 96, 170), WL = W - side;
@@ -933,16 +951,25 @@ details.more:not([open]){padding-block:12px}
     const apx = clamp(s.ap*ppm, 1.5, rpx*.6), rc = rpx - apx;
     const span = xE - x0 - 26;
     const tx = xE - sim.prog*span;
-    // chuck
-    ctx.fillStyle = '#4a5157'; ctx.fillRect(8, cy - rpx - 26, x0-8, 2*rpx + 52);
-    ctx.fillStyle = '#5f676e'; ctx.fillRect(x0-18, cy - rpx - 16, 18, 14); ctx.fillRect(x0-18, cy + rpx + 2, 18, 14);
-    // emne sett ovenfra. Stripene glir NED i bildet, mot dreiestålet: overflaten går ned mot skjæret.
+    const ew = (r) => Math.max(3, r*0.22); // endeflatene sett litt fra siden (ellipser)
+    // chuck: sylinder med endeflate og tre bakker
+    const cr = rpx + 30, cxk = x0 - 22;
+    shadow(() => { ctx.fillStyle = '#41484e'; ctx.fillRect(4, cy - cr, cxk - 4, 2*cr); });
+    ctx.fillStyle = metal(0, cy - cr, 0, cy + cr, '', 'rgba(0,0,0,.6)'); ctx.fillRect(4, cy - cr, cxk - 4, 2*cr);
+    ctx.fillStyle = '#596168'; ctx.beginPath(); ctx.ellipse(cxk, cy, ew(cr), cr, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1; ctx.stroke();
+    for(const sg of [-1, 1]){
+      const jy = cy + sg*(rpx + 13), jh = 24;
+      ctx.fillStyle = '#6c757c'; ctx.fillRect(cxk - 2, jy - jh/2, 22, jh);
+      ctx.fillStyle = metal(0, jy - jh/2, 0, jy + jh/2); ctx.fillRect(cxk - 2, jy - jh/2, 22, jh);
+      ctx.fillStyle = '#4f575d'; ctx.beginPath(); ctx.ellipse(cxk + 20, jy, 3, jh/2, 0, 0, 7); ctx.fill();
+    }
+    // emne sett ovenfra (litt fra siden). Stripene glir NED i bildet, mot dreiestålet: overflaten går ned mot skjæret.
+    shadow(() => { ctx.fillStyle = m.col; ctx.fillRect(x0, cy - rpx, xE - x0, 2*rpx); }, 18, 12);
     const cyl = (xa, xb, r) => {
-      const g = ctx.createLinearGradient(0, cy-r, 0, cy+r);
-      g.addColorStop(0, 'rgba(0,0,0,.25)'); g.addColorStop(.35, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(0,0,0,.35)');
       ctx.fillStyle = m.col; ctx.fillRect(xa, cy-r, xb-xa, 2*r);
-      ctx.fillStyle = g; ctx.fillRect(xa, cy-r, xb-xa, 2*r);
-      ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1;
+      ctx.fillStyle = metal(0, cy-r, 0, cy+r); ctx.fillRect(xa, cy-r, xb-xa, 2*r);
+      ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.lineWidth = 1;
       for(let k=0;k<6;k++){
         const a = sim.phase + k*Math.PI/3;
         if(Math.sin(a) <= 0) continue;
@@ -950,8 +977,19 @@ details.more:not([open]){padding-block:12px}
         ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb, y); ctx.stroke();
       }
     };
+    const face = (x, r) => {
+      const g = ctx.createRadialGradient(x - ew(r)*.3, cy - r*.3, 1, x, cy, r);
+      g.addColorStop(0, '#f4f6f8'); g.addColorStop(1, m.col);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, cy, ew(r), r, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; ctx.stroke();
+      // dreiespor på endeflaten
+      ctx.strokeStyle = 'rgba(0,0,0,.12)';
+      for(let q = .3; q < 1; q += .25){ ctx.beginPath(); ctx.ellipse(x, cy, ew(r)*q, r*q, 0, 0, 7); ctx.stroke(); }
+    };
     cyl(x0, tx, rpx);
+    face(tx, rpx);            // skulderen der stålet har dreid
     cyl(tx, xE, rc);
+    face(xE, rc);             // enden av emnet
     // overflate-riller på dreid del (vises ved stor mating)
     if(s.f*ppm > 2){
       ctx.strokeStyle = 'rgba(0,0,0,.25)';
@@ -978,13 +1016,16 @@ details.more:not([open]){padding-block:12px}
     const rp = clamp(t.kind === 'plan' ? 10 + s.D*0.45 : 8 + s.D*1.3, 8, H*0.34), ppm = rp/(s.D/2);
     const xa = 30, xb = W - 30, span = xb - xa + 2*rp;
     const cx = xa - rp + sim.prog*span;
-    ctx.fillStyle = m.col; ctx.fillRect(xa, top, xb-xa, bot-top);
-    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(xa, top, xb-xa, 4);
+    shadow(() => { ctx.fillStyle = m.col; ctx.fillRect(xa, top, xb-xa, bot-top); }, 18, 10);
+    { const g = ctx.createLinearGradient(xa, top, xb, bot); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(0,0,0,.12)'); ctx.fillStyle = g; ctx.fillRect(xa, top, xb-xa, bot-top); }
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(xa, bot, xb-xa, 8);
     // frest spor
     const w = t.kind === 'plan' ? Math.min(2*rp, s.ae*ppm) : Math.min(2*rp, s.ae*ppm);
     ctx.fillStyle = 'rgba(0,0,0,.22)';
     const sx = Math.max(xa, xa), ex = clamp(cx, xa, xb);
-    if(ex > sx) ctx.fillRect(sx, cy - w/2, ex - sx, w);
+    if(ex > sx){ ctx.fillRect(sx, cy - w/2, ex - sx, w);
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(sx, cy - w/2, ex - sx, 4);          // skygge fra kanten: sporet ligger lavere
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(sx, cy + w/2 - 2, ex - sx, 2); }
     if(ex > sx && s.f*ppm*s.z > 1.5){
       ctx.strokeStyle = 'rgba(0,0,0,.25)';
       for(let x = ex - s.f*s.z*ppm; x > sx; x -= s.f*s.z*ppm){ ctx.beginPath(); ctx.arc(x, cy, rp, -0.9, 0.9); ctx.stroke(); }
@@ -992,7 +1033,8 @@ details.more:not([open]){padding-block:12px}
     // fres
     ctx.save(); ctx.translate(cx, cy);
     ctx.fillStyle = t.kind === 'plan' ? '#3b4247' : t.hm ? '#6a7075' : '#c7cbcf';
-    ctx.beginPath(); ctx.arc(0,0,rp,0,7); ctx.fill();
+    shadow(() => { ctx.beginPath(); ctx.arc(0,0,rp,0,7); ctx.fill(); }, 12, 8);
+    { const g = ctx.createRadialGradient(-rp*.35, -rp*.35, 1, 0, 0, rp); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0,0,rp,0,7); ctx.fill(); }
     ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 1.5; ctx.stroke();
     for(let k=0;k<s.z;k++){
       const a = sim.phase + k*2*Math.PI/s.z;
@@ -1014,26 +1056,33 @@ details.more:not([open]){padding-block:12px}
     const rp = clamp(5 + s.D*2.1, 7, H*0.15), ppm = rp/(s.D/2);
     const cone = rp/Math.tan((t.tip/2)*Math.PI/180);
     const depth = sim.prog*Tpx, tipY = top - cone*0.6 + depth;
-    // emnet i snitt med skravur
-    const xa = W*0.08, xb = W*0.82;
+    // emnet: kloss skåret gjennom midt i hullet (3D), snittflaten skravert
+    const xa = W*0.08, xb = W*0.78, dx = W*0.1, dy = H*0.11;
+    shadow(() => { ctx.fillStyle = m.col; ctx.fillRect(xa, top, xb-xa, bot-top); }, 18, 10);
+    ctx.fillStyle = m.col; ctx.beginPath(); ctx.moveTo(xa, top); ctx.lineTo(xa + dx, top - dy); ctx.lineTo(xb + dx, top - dy); ctx.lineTo(xb, top); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = m.col; ctx.beginPath(); ctx.moveTo(xb, top); ctx.lineTo(xb + dx, top - dy); ctx.lineTo(xb + dx, bot - dy); ctx.lineTo(xb, bot); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill(); ctx.stroke();
     ctx.fillStyle = m.col; ctx.fillRect(xa, top, xb-xa, bot-top);
     ctx.save(); ctx.beginPath(); ctx.rect(xa, top, xb-xa, bot-top); ctx.clip();
     ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 1;
     for(let x = xa - (bot-top); x < xb; x += 9){ ctx.beginPath(); ctx.moveTo(x, bot); ctx.lineTo(x + (bot-top), top); ctx.stroke(); }
     ctx.restore();
     ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.strokeRect(xa, top, xb-xa, bot-top);
-    // hullet
+    // hullet: bakre halvdel av hullkanten på oversiden + hullet i snittet
+    const hy = Math.min(dy*0.55, rp*0.6);
     if(tipY > top){
-      ctx.fillStyle = tok('--bench'); ctx.beginPath();
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(cx + dx*0.0, top, rp, hy, 0, Math.PI, 2*Math.PI); ctx.fill();
+      const hg = ctx.createLinearGradient(cx - rp, 0, cx + rp, 0);
+      hg.addColorStop(0, '#3a3f44'); hg.addColorStop(.5, '#8a9298'); hg.addColorStop(1, '#2f3438');
+      ctx.fillStyle = hg; ctx.beginPath();
       ctx.moveTo(cx - rp, top); ctx.lineTo(cx - rp, Math.max(top, tipY - cone)); ctx.lineTo(cx, tipY); ctx.lineTo(cx + rp, Math.max(top, tipY - cone)); ctx.lineTo(cx + rp, top); ctx.closePath(); ctx.fill();
     }
     // boret
     const yTop = 6, body = tipY - cone;
     ctx.save(); ctx.beginPath(); ctx.moveTo(cx - rp, yTop); ctx.lineTo(cx - rp, body); ctx.lineTo(cx, tipY); ctx.lineTo(cx + rp, body); ctx.lineTo(cx + rp, yTop); ctx.closePath();
-    const g = ctx.createLinearGradient(cx - rp, 0, cx + rp, 0);
-    if(t.hm){ g.addColorStop(0, '#5a6066'); g.addColorStop(.4, '#aab0b5'); g.addColorStop(1, '#4d5358'); }
-    else { g.addColorStop(0, '#7d848a'); g.addColorStop(.4, '#e6e9ec'); g.addColorStop(1, '#80878d'); }
-    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = t.hm ? '#8c9399' : '#c3c8cc'; ctx.fill();
+    ctx.fillStyle = metal(cx - rp, 0, cx + rp, 0); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 1; ctx.stroke();
     ctx.clip();
     // sponspor (skrulinjer) som glir når boret roterer
     const pitch = rp*1.7, off = ((sim.phase/(2*Math.PI))*pitch) % pitch, fl = Math.min(body, H*0.42);
@@ -1042,10 +1091,14 @@ details.more:not([open]){padding-block:12px}
       ctx.beginPath(); ctx.moveTo(cx - rp - off, y); ctx.lineTo(cx + rp - off + pitch, y - (2*rp + pitch)*0.75); ctx.stroke();
     }
     ctx.restore();
-    // skaft over sponsporene
-    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(cx - rp, yTop, 2*rp, 28);
+    // borekjoks øverst (sylinder med skygge)
+    const kr = rp + 14, ky = yTop - 4, kh = 22;
+    shadow(() => { ctx.fillStyle = '#4d555b'; ctx.fillRect(cx - kr, ky, 2*kr, kh); }, 10, 6);
+    ctx.fillStyle = '#5d656b'; ctx.fillRect(cx - kr, ky, 2*kr, kh);
+    ctx.fillStyle = metal(cx - kr, 0, cx + kr, 0); ctx.fillRect(cx - kr, ky, 2*kr, kh);
+    ctx.fillStyle = '#4a5157'; ctx.beginPath(); ctx.ellipse(cx, ky + kh, kr, 5, 0, 0, Math.PI); ctx.fill();
     // rotasjonspil rundt boret: med klokka sett ovenfra, så fremsiden går mot venstre
-    const ey = 30, ew = rp + 16, eh = 7;
+    const ey = 42, ew = rp + 16, eh = 7;
     ctx.strokeStyle = '#1c6fd1'; ctx.fillStyle = '#1c6fd1'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.ellipse(cx, ey, ew, eh, 0, 0.15, Math.PI - 0.25); ctx.stroke();
     const ax = cx - ew*Math.cos(0.25), ay = ey + eh*Math.sin(0.25);
