@@ -24,6 +24,17 @@
 .lk-steps li::before{content:counter(lk);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--lk-orange);color:#fff}
 .lk-hb{display:inline-block;margin-top:10px;font-size:14px;color:var(--lk-blue)}
 .lk-rot{zoom:var(--lk-scale);scroll-margin-top:56px}
+/* Kompakt topp: tittel på én linje, «Slik gjør du» ligger i Mer-fanen */
+.lk-intro{padding:10px 16px 0}
+.lk-in{grid-template-columns:1fr;max-width:1366px}
+.lk-in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.lk-in .lk-kicker{margin:0;font-size:12px;order:2}
+.lk-intro h1{font-size:26px;margin:0;order:1}
+.lk-in .lk-lead{font-size:15px;order:3;flex-basis:100%}
+@media (min-width:1100px){.lk-in>div{flex-wrap:nowrap}.lk-in .lk-lead{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-in .lk-kicker{white-space:nowrap}.lk-intro h1{white-space:nowrap}}
+.howto .mer-slik .lk-steps{padding:0;display:block}
+.mer-slik .lk-steps li{margin:4px 0}
+.mer-slik{border:0;padding:0;background:none}
 .lk-intro{zoom:var(--lk-scale)}
 @media (max-width:800px){.lk-in{grid-template-columns:1fr}.lk-intro h1{font-size:30px}.lk-top .lk-nav{display:none}}
 .lk-big .lk-intro,.lk-big .lk-top .lk-nav,.lk-big #lkSize{display:none}
@@ -45,13 +56,13 @@ body .wrap>*{grid-column:1/-1}
 body .wrap>header{grid-column:1;grid-row:1}
 body .wrap>.venstre{grid-column:1;grid-row:2;display:grid;gap:10px;min-width:0}
 body .wrap>.grid,body .wrap>#mer{grid-column:2;grid-row:1/span 2}
-body .wrap>.grid{grid-template-columns:1fr;gap:10px}
-body .wrap>#mer{max-height:calc(100vh - 72px);overflow:auto;padding:12px 16px;gap:8px}
+body .wrap>.grid{grid-template-columns:1fr;gap:10px;max-height:calc(100vh - 118px);overflow:auto;align-content:start}
+body .wrap>#mer{max-height:calc(100vh - 118px);overflow:auto;padding:12px 16px;gap:8px}
 body .wrap>.grid .card{grid-template-columns:minmax(0,1fr);padding:12px 14px;gap:8px}
 body .wrap>.grid select{width:100%;padding:5px 8px;font-size:15px}
 body .notes{padding:6px 14px;min-height:38px}
 body .note{font-size:14px}
-body #bench{max-height:calc(100vh - 200px)}
+body #bench{max-height:calc(100vh - 238px)}
 /* Oppkoblingen: ledetekst til venstre, knappene til høyre, så panelet blir lavt */
 body #ctrlcard .field{grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px}
 body #ctrlcard .field>span{font-size:13px;line-height:1.2}
@@ -81,7 +92,7 @@ body #taskcard .fb{padding:4px 8px;font-size:13px}
 </style></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Multimeter</span></a>
-  <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
+  <nav class="lk-nav"><a href="#mer" id="lkSlikLink">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
   <div class="lk-tools"><button class="lk-btn lk-zoom" id="lkMinus" type="button" title="Mindre">A−</button><button class="lk-btn lk-zoom" id="lkPlus" type="button" title="Større">A+</button><button class="lk-btn" id="lkBig" type="button" title="Fyll hele skjermen (for fremviser). Esc avslutter.">⛶ Storskjerm</button><button class="lk-btn" id="lkSize" type="button" title="Større tekst for fremviser">A+</button><button class="lk-btn" id="lkTheme" type="button" title="Lys/mørk">☾</button></div>
 </div>
 <section class="lk-intro" id="lk-intro">
@@ -90,11 +101,6 @@ body #taskcard .fb{padding:4px 8px;font-size:13px}
       <div class="lk-kicker">Vg2 industriteknologi · Elektro</div>
       <h1>Multimeter</h1>
       <p class="lk-lead">Mål spenning, strøm og motstand med et digitalt multimeter. Velg riktig funksjon, område og kontakt.</p>
-    </div>
-    <div class="lk-card">
-      <h2>Slik gjør du</h2>
-      <ol class="lk-steps"><li><span>Svart ledning i <b>COM</b>. Rød ledning i <b>VΩmA</b> (eller <b>10A</b> for store strømmer).</span></li><li><span>Velg funksjon: DCV, ACV, Ω eller DCA.</span></li><li><span>Start på et høyt område, og skru ned til du får flest mulig sifre.</span></li><li><span>Spenning måles parallelt, over komponenten. Strøm måles i serie.</span></li></ol>
-      <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#el9-maling" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 9.15 Måling med multimeter ↗</a>
     </div>
   </div>
 </section>
@@ -265,6 +271,11 @@ table.ranges th{color:var(--muted);font-weight:600}
 
   <section class="card howto" id="mer" hidden>
       <span class="label">Mer</span>
+      <div class="lk-card mer-slik">
+        <h2>Slik gjør du</h2>
+        <ol class="lk-steps"><li><span>Svart ledning i <b>COM</b>. Rød ledning i <b>VΩmA</b> (eller <b>10A</b> for store strømmer).</span></li><li><span>Velg funksjon: DCV, ACV, Ω eller DCA.</span></li><li><span>Start på et høyt område, og skru ned til du får flest mulig sifre.</span></li><li><span>Spenning måles parallelt, over komponenten. Strøm måles i serie.</span></li></ol>
+        <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#el9-maling" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 9.15 Måling med multimeter ↗</a>
+      </div>
       <h3>Hva viser instrumentet?</h3>
       <label class="chk" id="showwrap"><input type="checkbox" id="vis" checked> Vis avlesningen</label>
       <div class="readout" id="readout">
@@ -1122,6 +1133,7 @@ table.ranges th{color:var(--muted);font-weight:600}
     $('mer').hidden = !on;
     document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected', String(on ? b.id==='merbtn' : b.dataset.mode===mode)));
   }
+  $('lkSlikLink').addEventListener('click', e=>{ e.preventDefault(); setMer(true); document.querySelector('.wrap').scrollIntoView(); });
   document.querySelector('.modes').addEventListener('click', e=>{
     if(e.target.closest('#merbtn')){ setMer(!$('mer').hidden ? false : true); return; }
     const b = e.target.closest('[data-mode]'); if(!b) return;
