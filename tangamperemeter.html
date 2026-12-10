@@ -68,6 +68,15 @@ select,.answer input{font:600 16px var(--body);padding:8px 10px;border:1px solid
 .btn:hover{border-color:var(--muted)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .venstre{display:grid;gap:16px;min-width:0}
+.bunn{display:flex;border-top:1px solid var(--line)}
+.bunn .notes{flex:1;border-top:0;min-width:0}
+.avl{display:grid;align-content:center;gap:0;padding:6px 16px;border-left:3px solid var(--accent);min-width:190px;font-variant-numeric:tabular-nums}
+.avl span:first-child{font-size:13px;color:var(--muted)}
+#r-val{font:700 26px/1.15 var(--mono);white-space:nowrap}
+@media (max-width:760px){.bunn{flex-direction:column}.avl{border-left:0;border-top:3px solid var(--accent)}}
+.wrap.mer-on>.grid{display:none}
+#mer h3{margin:6px 0 0;font:600 18px var(--display)}
+#mer p{margin:0}
 .readout{display:grid;gap:6px;font-variant-numeric:tabular-nums}
 .readout .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-block:4px;font-size:15px}
 .readout .r span:first-child{color:var(--muted)}
@@ -116,6 +125,17 @@ select,.answer input{font:600 16px var(--body);padding:8px 10px;border:1px solid
 .lk-hb{display:inline-block;margin-top:10px;font-size:14px;color:var(--lk-blue)}
 .lk-rot{zoom:var(--lk-scale);scroll-margin-top:56px}
 .lk-intro{zoom:var(--lk-scale)}
+/* Kompakt topp: tittel på én linje, «Slik gjør du» ligger i Forklaring-fanen */
+.lk-intro{padding:10px 16px 0}
+.lk-in{grid-template-columns:1fr;max-width:1360px}
+.lk-in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.lk-in .lk-kicker{margin:0;font-size:12px;order:2}
+.lk-intro h1{font-size:26px;margin:0;order:1}
+.lk-in .lk-lead{font-size:15px;order:3;flex-basis:100%}
+@media (min-width:1100px){.lk-in>div{flex-wrap:nowrap}.lk-in .lk-lead{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-in .lk-kicker{white-space:nowrap}.lk-intro h1{white-space:nowrap}}
+.mer-slik{border:0;padding:0;background:none}
+.howto .mer-slik .lk-steps{padding:0;display:block}
+.mer-slik .lk-steps li{margin:4px 0}
 @media (max-width:800px){.lk-in{grid-template-columns:1fr}.lk-intro h1{font-size:30px}.lk-top .lk-nav{display:none}}
 .lk-big .lk-intro,.lk-big .lk-top .lk-nav,.lk-big #lkSize{display:none}
 .lk-big .lk-top{height:44px}
@@ -131,30 +151,35 @@ select,.answer input{font:600 16px var(--body);padding:8px 10px;border:1px solid
 </style><!--lk:head-slutt--><style id="skjerm-pc">
 /* PC-skjerm (1366×768 og større): figuren til venstre, innstillingene i en kolonne til høyre. Mobil er som før. */
 @media (min-width:1100px){
-body .wrap{max-width:1360px;padding-block:8px 40px;gap:10px;grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+body .wrap{max-width:1360px;padding-block:8px;gap:10px;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto 1fr;align-items:start}
 body .wrap>*{grid-column:1/-1}
-body .wrap>.venstre{grid-column:1;display:grid;gap:10px;min-width:0}
-body .wrap>.grid{grid-column:2;grid-template-columns:1fr;gap:10px}
+body .wrap>header{grid-column:1;grid-row:1}
+body .wrap>.venstre{grid-column:1;grid-row:2;display:grid;gap:10px;min-width:0}
+body .wrap>.grid,body .wrap>#mer{grid-column:2;grid-row:1/span 2}
+body .wrap>.grid{grid-template-columns:1fr;gap:10px;max-height:calc(100vh - 118px);overflow:auto;align-content:start}
+body .wrap>#mer{max-height:calc(100vh - 118px);overflow:auto;padding:12px 16px;gap:8px}
 body .wrap>.grid .card{padding:12px 14px;gap:8px}
-body .stage-head{padding:6px 14px}
 body .notes{padding:6px 14px;min-height:38px}
-body #bench{max-height:calc(100vh - 325px)}
+body .note{font-size:14px}
+body #bench{max-height:calc(100vh - 238px)}
 body #taskcard .task{font-size:20px}
 body #taskcard .fb{padding:6px 10px;font-size:14px}
-/* Avlesningen på én rad under arbeidsbenken */
-body #readcard{grid-template-columns:150px minmax(0,1fr);align-items:center;gap:6px 16px;padding:8px 14px}
-body #readcard .readout{grid-template-columns:1fr 1fr 1fr 1.4fr;gap:14px}
-body #readcard .readout .r{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0;border:0;padding:0;font-size:17px;font-weight:600}
-body #readcard .readout .r span:first-child{font-size:13px;font-weight:400;font-family:var(--body);color:var(--muted)}
-body #readcard .readout .sum span:first-child{align-self:flex-start}
-body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px solid var(--accent);padding-left:12px}
+}
+/* Lave skjermer (f.eks. bærbar med 150 % skalering) */
+@media (min-width:1100px) and (max-height:700px){
+body .wrap>.grid .card{padding:8px 12px;gap:5px}
+body .wrap>.grid .tabs button{padding:4px 9px}
+body .wrap>.grid select{padding:4px 8px}
+body #taskcard .task{font-size:17px}
+body #taskcard .answer input{font-size:17px;padding:3px 8px}
+body #taskcard .btn{padding:5px 10px}
 }
 </style>
 </head>
 <body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Tangamperemeter</span></a>
-  <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
+  <nav class="lk-nav"><a href="#mer" id="lkSlikLink">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
   <div class="lk-tools"><button class="lk-btn lk-zoom" id="lkMinus" type="button" title="Mindre">A−</button><button class="lk-btn lk-zoom" id="lkPlus" type="button" title="Større">A+</button><button class="lk-btn" id="lkBig" type="button" title="Fyll hele skjermen (for fremviser). Esc avslutter.">⛶ Storskjerm</button><button class="lk-btn" id="lkSize" type="button" title="Større tekst for fremviser">A+</button><button class="lk-btn" id="lkTheme" type="button" title="Lys/mørk">☾</button></div>
 </div>
 <section class="lk-intro" id="lk-intro">
@@ -163,11 +188,6 @@ body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px sol
       <div class="lk-kicker">Vg2 industriteknologi · Elektro</div>
       <h1>Tangamperemeter</h1>
       <p class="lk-lead">Mål strøm uten å bryte kretsen. Legg tanga rundt én leder, og se hvorfor den viser 0 rundt hele kabelen.</p>
-    </div>
-    <div class="lk-card">
-      <h2>Slik gjør du</h2>
-      <ol class="lk-steps"><li><span>Velg <b>A~</b> på bryteren. Vet du ikke hvor stor strømmen er, start på <b>400 A</b>.</span></li><li><span>Legg tanga rundt <b>én</b> leder.</span></li><li><span>Viser displayet <b>OL</b>, velg et høyere område. Få sifre? Velg et lavere.</span></li><li><span>Prøv tanga rundt hele kabelen. Den viser 0, fordi strømmen fram og tilbake opphever hverandre.</span></li></ol>
-      <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#el9-maling" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 9.15 Måling med multimeter ↗</a>
     </div>
   </div>
 </section>
@@ -178,28 +198,21 @@ body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px sol
       <h1>Tangamperemeter</h1>
       <p class="sub">Mål strøm uten å bryte kretsen. Legg tanga rundt én leder.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Modus">
+    <div class="tabs modes" role="tablist" aria-label="Modus">
       <button role="tab" aria-selected="true" data-mode="utforsk">Utforsk</button>
       <button role="tab" aria-selected="false" data-mode="oppgave">Oppgave</button>
+      <button role="tab" aria-selected="false" id="merbtn" type="button" title="Forklaringer og tilleggsinformasjon">Forklaring</button>
     </div>
   </header>
 
   <div class="venstre">
   <section class="stage" aria-label="Arbeidsbenk">
-    <div class="stage-head"><span class="label">Arbeidsbenk</span><span>Trykk på kabelen eller på en leder for å sette tanga rundt. Trykk på bryteren for å velge område.</span></div>
     <svg id="bench" viewBox="0 0 960 480" role="img" aria-label="Tangamperemeter og kabel til en last"></svg>
-    <div class="notes" id="notes" aria-live="polite"></div>
+    <div class="bunn">
+      <div class="notes" id="notes" aria-live="polite"></div>
+      <div class="avl"><span>Avlesning</span><span id="r-val"></span></div>
+    </div>
   </section>
-
-    <section class="card" id="readcard">
-      <span class="label">Hva viser tanga?</span>
-      <div class="readout">
-        <div class="r"><span>Tanga er rundt</span><span id="r-tgt"></span></div>
-        <div class="r"><span>Bryter</span><span id="r-rng"></span></div>
-        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
-        <div class="r sum"><span>Avlesning</span><span id="r-val"></span></div>
-      </div>
-    </section>
   </div>
 
   <div class="grid">
@@ -224,8 +237,24 @@ body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px sol
     </section>
 
 
-    <section class="card howto">
-      <span class="label">Slik måler du</span>
+  </div>
+
+  <section class="card howto" id="mer" hidden>
+      <span class="label">Forklaring</span>
+      <div class="lk-card mer-slik">
+        <h2>Slik gjør du</h2>
+        <ol class="lk-steps"><li><span>Velg <b>A~</b> på bryteren. Vet du ikke hvor stor strømmen er, start på <b>400 A</b>.</span></li><li><span>Legg tanga rundt <b>én</b> leder.</span></li><li><span>Viser displayet <b>OL</b>, velg et høyere område. Få sifre? Velg et lavere.</span></li><li><span>Prøv tanga rundt hele kabelen. Den viser 0, fordi strømmen fram og tilbake opphever hverandre.</span></li></ol>
+        <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#el9-maling" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 9.15 Måling med multimeter ↗</a>
+      </div>
+      <h3>Hva viser tanga?</h3>
+      <div class="readout" id="readout">
+        <div class="r"><span>Tanga er rundt</span><span id="r-tgt"></span></div>
+        <div class="r"><span>Bryter</span><span id="r-rng"></span></div>
+        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
+      </div>
+      <h3>Arbeidsbenken</h3>
+      <p>Trykk på kabelen eller på en leder for å sette tanga rundt. Trykk på bryteren for å velge område.</p>
+      <h3>Slik måler du</h3>
       <ol>
         <li>Velg <b>A~</b>. Vet du ikke hvor stor strømmen er, start på <b>400 A</b>.</li>
         <li>Trykk på hendelen, åpne tanga og legg den rundt <b>én</b> leder.</li>
@@ -234,7 +263,6 @@ body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px sol
       </ol>
       <p>Tanga måler magnetfeltet rundt lederen. Du trenger ikke skru løs noe, og du kommer ikke borti strømførende deler.</p>
     </section>
-  </div>
 </div>
 
 <script>
@@ -503,7 +531,17 @@ body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px sol
   };
   function fb(cls, head, why){ const f = $('fb'); f.hidden = false; f.className = 'fb ' + cls; f.innerHTML = head + (why ? `<span class="why">${why}</span>` : ''); }
 
+  // «Forklaring»: forklaringer og tilleggsinformasjon i stedet for oppkoblingen, arbeidsbenken står
+  function setMer(on){
+    document.querySelector('.wrap').classList.toggle('mer-on', on);
+    $('mer').hidden = !on;
+    document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected', String(on ? b.id==='merbtn' : b.dataset.mode===st.mode)));
+  }
+  $('merbtn').onclick = () => setMer($('mer').hidden);
+  $('lkSlikLink').addEventListener('click', e=>{ e.preventDefault(); setMer(true); document.querySelector('.wrap').scrollIntoView(); });
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+    const wasMer = !$('mer').hidden; setMer(false);
+    if(wasMer && b.dataset.mode === st.mode) return;
     st.mode = b.dataset.mode;
     document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-selected', x === b));
     $('taskcard').hidden = st.mode !== 'oppgave';
