@@ -40,13 +40,37 @@
 </style><!--lk:head-slutt--><style id="skjerm-pc">
 /* PC-skjerm (1366×768 og større): arbeidsbenken til venstre, oppkoblingen i en kolonne til høyre, og multimeteret tilpasset høyden så alt synes uten å scrolle. Mobil er som før. */
 @media (min-width:1100px){
-body .wrap{max-width:1366px;padding-block:12px 40px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+body .wrap{max-width:1366px;padding-block:8px 40px;gap:10px;grid-template-columns:minmax(0,1fr) 400px;align-items:start}
 body .wrap>*{grid-column:1/-1}
-body .wrap>.stage{grid-column:1}
-body .wrap>.grid{grid-column:2;grid-template-columns:1fr}
-body .wrap>.grid .card{grid-template-columns:minmax(0,1fr)}
-body .wrap>.grid select{width:100%}
-body #bench{max-height:calc(100vh - 250px)}
+body .wrap>.venstre{grid-column:1;display:grid;gap:10px;min-width:0}
+body .wrap>.grid{grid-column:2;grid-template-columns:1fr;gap:10px}
+body .wrap>.grid .card{grid-template-columns:minmax(0,1fr);padding:12px 14px;gap:8px}
+body .wrap>.grid select{width:100%;padding:5px 8px;font-size:15px}
+body .stage-head{padding:6px 14px;flex-wrap:nowrap}
+body #draghint{font-size:12px;text-align:right}
+body .notes{padding:6px 14px;min-height:38px}
+body #bench{max-height:calc(100vh - 325px)}
+/* Oppkoblingen: ledetekst til venstre, knappene til høyre, så panelet blir lavt */
+body #ctrlcard .field{grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px}
+body #ctrlcard .field>span{font-size:13px;line-height:1.2}
+body #ctrlcard .tabs{padding:3px}
+body #ctrlcard .tabs button{padding:5px 9px;font-size:14px}
+body #ctrlcard .btn{padding:6px 10px;font-size:14px}
+/* Oppgaven kompakt */
+body #taskcard .task{font-size:20px}
+body #taskcard .answer input{font-size:19px;padding:5px 8px}
+body #taskcard .btn{padding:7px 10px}
+body .wrap>.grid #taskcard select{width:auto}
+body #taskcard .fb{padding:6px 10px;font-size:14px}
+/* Avlesningen på én rad under arbeidsbenken */
+body #readcard{grid-template-columns:150px minmax(0,1fr);align-items:center;gap:6px 16px;padding:8px 14px}
+body #readcard .readhead{display:grid;gap:4px}
+body #readcard .readhead .chk{font-size:14px}
+body #readcard .readout{grid-template-columns:1fr 1fr 1fr 1.4fr;gap:14px}
+body #readcard .readout .r{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0;border:0;padding:0;font-size:17px;font-weight:600}
+body #readcard .readout .r span:first-child{font-size:13px;font-weight:400;font-family:var(--body);color:var(--muted)}
+body #readcard .readout .sum span:first-child{align-self:flex-start}
+body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px solid var(--accent);padding-left:12px}
 }
 </style></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
@@ -135,6 +159,8 @@ select,.answer input{font:600 16px var(--body);padding:8px 10px;border:1px solid
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.danger{border-color:var(--bad);color:var(--bad)}
 .btn:disabled,select:disabled,.tabs button:disabled{opacity:.45;cursor:not-allowed}
+.venstre{display:grid;gap:16px;min-width:0}
+.readhead{display:grid;gap:12px}
 .readout{display:grid;gap:6px;font-variant-numeric:tabular-nums}
 .readout .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-block:4px;font-size:15px}
 .readout .r span:first-child{color:var(--muted)}
@@ -176,11 +202,24 @@ table.ranges th{color:var(--muted);font-weight:600}
     </div>
   </header>
 
+  <div class="venstre">
   <section class="stage" aria-label="Arbeidsbenk">
     <div class="stage-head"><span class="label">Arbeidsbenk</span><span id="draghint">Dra målespissene til punktene på måleobjektet. Trykk rundt bryteren for å velge område, og på en kontakt for å plugge inn ledningen.</span></div>
     <svg id="bench" role="img" aria-label="Multimeter koblet til måleobjektet"></svg>
     <div class="notes" id="notes" aria-live="polite"></div>
   </section>
+
+  <section class="card" id="readcard">
+      <div class="readhead"><span class="label">Hva viser instrumentet?</span>
+      <label class="chk" id="showwrap"><input type="checkbox" id="vis" checked> Vis forklaringen</label></div>
+      <div class="readout" id="readout">
+        <div class="r"><span>Funksjon</span><span id="r-fn"></span></div>
+        <div class="r"><span>Område</span><span id="r-rng"></span></div>
+        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
+        <div class="r sum"><span>Avlesning</span><span id="r-val"></span></div>
+      </div>
+    </section>
+  </div>
 
   <div class="grid">
     <section class="card" id="ctrlcard">
@@ -214,16 +253,6 @@ table.ranges th{color:var(--muted);font-weight:600}
       <div class="score" id="score">0 av 0 riktige</div>
     </section>
 
-    <section class="card">
-      <span class="label">Hva viser instrumentet?</span>
-      <label class="chk" id="showwrap"><input type="checkbox" id="vis" checked> Vis forklaringen</label>
-      <div class="readout" id="readout">
-        <div class="r"><span>Funksjon</span><span id="r-fn"></span></div>
-        <div class="r"><span>Område</span><span id="r-rng"></span></div>
-        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
-        <div class="r sum"><span>Avlesning</span><span id="r-val"></span></div>
-      </div>
-    </section>
 
     <section class="card howto">
       <span class="label">Slik måler du</span>

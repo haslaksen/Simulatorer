@@ -67,6 +67,7 @@ select,.answer input{font:600 16px var(--body);padding:8px 10px;border:1px solid
 .btn{font:600 15px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;border-radius:8px;cursor:pointer}
 .btn:hover{border-color:var(--muted)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.venstre{display:grid;gap:16px;min-width:0}
 .readout{display:grid;gap:6px;font-variant-numeric:tabular-nums}
 .readout .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-block:4px;font-size:15px}
 .readout .r span:first-child{color:var(--muted)}
@@ -130,10 +131,23 @@ select,.answer input{font:600 16px var(--body);padding:8px 10px;border:1px solid
 </style><!--lk:head-slutt--><style id="skjerm-pc">
 /* PC-skjerm (1366×768 og større): figuren til venstre, innstillingene i en kolonne til høyre. Mobil er som før. */
 @media (min-width:1100px){
-body .wrap{max-width:1360px;padding-block:12px 40px;grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+body .wrap{max-width:1360px;padding-block:8px 40px;gap:10px;grid-template-columns:minmax(0,1fr) 420px;align-items:start}
 body .wrap>*{grid-column:1/-1}
-body .wrap>.stage{grid-column:1}
-body .wrap>.grid{grid-column:2;grid-template-columns:1fr}
+body .wrap>.venstre{grid-column:1;display:grid;gap:10px;min-width:0}
+body .wrap>.grid{grid-column:2;grid-template-columns:1fr;gap:10px}
+body .wrap>.grid .card{padding:12px 14px;gap:8px}
+body .stage-head{padding:6px 14px}
+body .notes{padding:6px 14px;min-height:38px}
+body #bench{max-height:calc(100vh - 325px)}
+body #taskcard .task{font-size:20px}
+body #taskcard .fb{padding:6px 10px;font-size:14px}
+/* Avlesningen på én rad under arbeidsbenken */
+body #readcard{grid-template-columns:150px minmax(0,1fr);align-items:center;gap:6px 16px;padding:8px 14px}
+body #readcard .readout{grid-template-columns:1fr 1fr 1fr 1.4fr;gap:14px}
+body #readcard .readout .r{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0;border:0;padding:0;font-size:17px;font-weight:600}
+body #readcard .readout .r span:first-child{font-size:13px;font-weight:400;font-family:var(--body);color:var(--muted)}
+body #readcard .readout .sum span:first-child{align-self:flex-start}
+body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px solid var(--accent);padding-left:12px}
 }
 </style>
 </head>
@@ -170,11 +184,23 @@ body .wrap>.grid{grid-column:2;grid-template-columns:1fr}
     </div>
   </header>
 
+  <div class="venstre">
   <section class="stage" aria-label="Arbeidsbenk">
     <div class="stage-head"><span class="label">Arbeidsbenk</span><span>Trykk på kabelen eller på en leder for å sette tanga rundt. Trykk på bryteren for å velge område.</span></div>
     <svg id="bench" viewBox="0 0 960 480" role="img" aria-label="Tangamperemeter og kabel til en last"></svg>
     <div class="notes" id="notes" aria-live="polite"></div>
   </section>
+
+    <section class="card" id="readcard">
+      <span class="label">Hva viser tanga?</span>
+      <div class="readout">
+        <div class="r"><span>Tanga er rundt</span><span id="r-tgt"></span></div>
+        <div class="r"><span>Bryter</span><span id="r-rng"></span></div>
+        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
+        <div class="r sum"><span>Avlesning</span><span id="r-val"></span></div>
+      </div>
+    </section>
+  </div>
 
   <div class="grid">
     <section class="card">
@@ -197,15 +223,6 @@ body .wrap>.grid{grid-column:2;grid-template-columns:1fr}
       <div class="score" id="score">0 av 0 riktige</div>
     </section>
 
-    <section class="card">
-      <span class="label">Hva viser tanga?</span>
-      <div class="readout">
-        <div class="r"><span>Tanga er rundt</span><span id="r-tgt"></span></div>
-        <div class="r"><span>Bryter</span><span id="r-rng"></span></div>
-        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
-        <div class="r sum"><span>Avlesning</span><span id="r-val"></span></div>
-      </div>
-    </section>
 
     <section class="card howto">
       <span class="label">Slik måler du</span>
