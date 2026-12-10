@@ -40,16 +40,18 @@
 </style><!--lk:head-slutt--><style id="skjerm-pc">
 /* PC-skjerm (1366×768 og større): arbeidsbenken til venstre, oppkoblingen i en kolonne til høyre, og multimeteret tilpasset høyden så alt synes uten å scrolle. Mobil er som før. */
 @media (min-width:1100px){
-body .wrap{max-width:1366px;padding-block:8px 40px;gap:10px;grid-template-columns:minmax(0,1fr) 400px;align-items:start}
+body .wrap{max-width:1366px;padding-block:8px;gap:10px;grid-template-columns:minmax(0,1fr) 400px;align-items:start}
 body .wrap>*{grid-column:1/-1}
-body .wrap>.venstre{grid-column:1;display:grid;gap:10px;min-width:0}
-body .wrap>.grid{grid-column:2;grid-template-columns:1fr;gap:10px}
+body .wrap>header{grid-column:1;grid-row:1}
+body .wrap>.venstre{grid-column:1;grid-row:2;display:grid;gap:10px;min-width:0}
+body .wrap>.grid,body .wrap>#mer{grid-column:2;grid-row:1/span 2}
+body .wrap>.grid{grid-template-columns:1fr;gap:10px}
+body .wrap>#mer{max-height:calc(100vh - 72px);overflow:auto;padding:12px 16px;gap:8px}
 body .wrap>.grid .card{grid-template-columns:minmax(0,1fr);padding:12px 14px;gap:8px}
 body .wrap>.grid select{width:100%;padding:5px 8px;font-size:15px}
-body .stage-head{padding:6px 14px;flex-wrap:nowrap}
-body #draghint{font-size:12px;text-align:right}
 body .notes{padding:6px 14px;min-height:38px}
-body #bench{max-height:calc(100vh - 325px)}
+body .note{font-size:14px}
+body #bench{max-height:calc(100vh - 200px)}
 /* Oppkoblingen: ledetekst til venstre, knappene til høyre, så panelet blir lavt */
 body #ctrlcard .field{grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px}
 body #ctrlcard .field>span{font-size:13px;line-height:1.2}
@@ -62,15 +64,19 @@ body #taskcard .answer input{font-size:19px;padding:5px 8px}
 body #taskcard .btn{padding:7px 10px}
 body .wrap>.grid #taskcard select{width:auto}
 body #taskcard .fb{padding:6px 10px;font-size:14px}
-/* Avlesningen på én rad under arbeidsbenken */
-body #readcard{grid-template-columns:150px minmax(0,1fr);align-items:center;gap:6px 16px;padding:8px 14px}
-body #readcard .readhead{display:grid;gap:4px}
-body #readcard .readhead .chk{font-size:14px}
-body #readcard .readout{grid-template-columns:1fr 1fr 1fr 1.4fr;gap:14px}
-body #readcard .readout .r{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0;border:0;padding:0;font-size:17px;font-weight:600}
-body #readcard .readout .r span:first-child{font-size:13px;font-weight:400;font-family:var(--body);color:var(--muted)}
-body #readcard .readout .sum span:first-child{align-self:flex-start}
-body #readcard .readout .sum{font-size:24px;line-height:1.15;border-left:3px solid var(--accent);padding-left:12px}
+}
+/* Lave skjermer (f.eks. bærbar med 150 % skalering) */
+@media (min-width:1100px) and (max-height:700px){
+body .wrap>.grid .card{padding:8px 12px;gap:5px}
+body #ctrlcard .field{gap:6px}
+body #ctrlcard .tabs{padding:2px}
+body #ctrlcard .tabs button{padding:3px 8px}
+body .wrap>.grid select{padding:3px 8px}
+body #ctrlcard .btn{padding:4px 10px}
+body #taskcard .task{font-size:17px}
+body #taskcard .answer input{font-size:17px;padding:3px 8px}
+body #taskcard .btn{padding:5px 10px}
+body #taskcard .fb{padding:4px 8px;font-size:13px}
 }
 </style></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
@@ -160,7 +166,16 @@ select,.answer input{font:600 16px var(--body);padding:8px 10px;border:1px solid
 .btn.danger{border-color:var(--bad);color:var(--bad)}
 .btn:disabled,select:disabled,.tabs button:disabled{opacity:.45;cursor:not-allowed}
 .venstre{display:grid;gap:16px;min-width:0}
-.readhead{display:grid;gap:12px}
+.bunn{display:flex;border-top:1px solid var(--line)}
+.bunn .notes{flex:1;border-top:0;min-width:0}
+.avl{display:grid;align-content:center;gap:0;padding:6px 16px;border-left:3px solid var(--accent);min-width:190px;font-variant-numeric:tabular-nums}
+.avl span:first-child{font-size:13px;color:var(--muted)}
+#r-val{font:700 26px/1.15 var(--mono);white-space:nowrap}
+@media (max-width:760px){.bunn{flex-direction:column}.avl{border-left:0;border-top:3px solid var(--accent)}}
+.wrap.mer-on>.grid{display:none}
+#mer h3{margin:6px 0 0;font:600 18px var(--display)}
+#mer p{margin:0}
+#mer .where{color:var(--ink)}
 .readout{display:grid;gap:6px;font-variant-numeric:tabular-nums}
 .readout .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-block:4px;font-size:15px}
 .readout .r span:first-child{color:var(--muted)}
@@ -199,26 +214,18 @@ table.ranges th{color:var(--muted);font-weight:600}
       <button role="tab" aria-selected="true" data-mode="utforsk">Utforsk</button>
       <button role="tab" aria-selected="false" data-mode="lesav">Les av</button>
       <button role="tab" aria-selected="false" data-mode="stillinn">Still inn</button>
+      <button role="tab" aria-selected="false" id="merbtn" type="button" title="Forklaringer og tilleggsinformasjon">Mer</button>
     </div>
   </header>
 
   <div class="venstre">
   <section class="stage" aria-label="Arbeidsbenk">
-    <div class="stage-head"><span class="label">Arbeidsbenk</span><span id="draghint">Dra målespissene til punktene på måleobjektet. Trykk rundt bryteren for å velge område, og på en kontakt for å plugge inn ledningen.</span></div>
     <svg id="bench" role="img" aria-label="Multimeter koblet til måleobjektet"></svg>
-    <div class="notes" id="notes" aria-live="polite"></div>
+    <div class="bunn">
+      <div class="notes" id="notes" aria-live="polite"></div>
+      <div class="avl"><span>Avlesning</span><span id="r-val"></span></div>
+    </div>
   </section>
-
-  <section class="card" id="readcard">
-      <div class="readhead"><span class="label">Hva viser instrumentet?</span>
-      <label class="chk" id="showwrap"><input type="checkbox" id="vis" checked> Vis forklaringen</label></div>
-      <div class="readout" id="readout">
-        <div class="r"><span>Funksjon</span><span id="r-fn"></span></div>
-        <div class="r"><span>Område</span><span id="r-rng"></span></div>
-        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
-        <div class="r sum"><span>Avlesning</span><span id="r-val"></span></div>
-      </div>
-    </section>
   </div>
 
   <div class="grid">
@@ -254,8 +261,21 @@ table.ranges th{color:var(--muted);font-weight:600}
     </section>
 
 
-    <section class="card howto">
-      <span class="label">Slik måler du</span>
+  </div>
+
+  <section class="card howto" id="mer" hidden>
+      <span class="label">Mer</span>
+      <h3>Hva viser instrumentet?</h3>
+      <label class="chk" id="showwrap"><input type="checkbox" id="vis" checked> Vis avlesningen</label>
+      <div class="readout" id="readout">
+        <div class="r"><span>Funksjon</span><span id="r-fn"></span></div>
+        <div class="r"><span>Område</span><span id="r-rng"></span></div>
+        <div class="r"><span>Displayet viser</span><span id="r-disp"></span></div>
+      </div>
+      <p class="where" id="where"></p>
+      <h3>Arbeidsbenken</h3>
+      <p><span id="draghint">Dra målespissene til punktene på måleobjektet. Trykk rundt bryteren for å velge område, og på en kontakt for å plugge inn ledningen.</span></p>
+      <h3>Slik måler du</h3>
       <ol>
         <li>Svart ledning står alltid i <b>COM</b>.</li>
         <li>Rød ledning står i <b>VΩmA</b> for spenning, motstand og små strømmer. Over 200 mA flytter du den til <b>10A</b>.</li>
@@ -278,7 +298,6 @@ table.ranges th{color:var(--muted);font-weight:600}
         </table>
       </div>
     </section>
-  </div>
 </div>
 
 <script>
@@ -843,7 +862,7 @@ table.ranges th{color:var(--muted);font-weight:600}
     if(mode==='lesav' && !answered){ notes.length = 0; notes.push(['info', 'Les av displayet. Se på bryteren for å finne enheten.']); }
     else if(!notes.length && r.kind!=='blank') notes.push(['ok', 'Displayet viser ' + (r.kind==='ol' ? '1 (over området).' : dispString(r) + '. Bryteren står på ' + posName(r.p) + ', så avlesningen er ' + shownText(r) + '.')]);
     if(r.kind==='blank' && !notes.length) notes.push(['info', 'Instrumentet er av. Drei bryteren til en funksjon.']);
-    if(!(mode==='lesav' && !answered)) notes.unshift(['info', whereText()]);
+    $('where').textContent = (mode==='lesav' && !answered) ? '' : whereText();
     $('notes').innerHTML = '';
     notes.forEach(([c,t])=>{ const d = document.createElement('div'); d.className = 'note '+c; d.textContent = t; $('notes').append(d); });
     $('fusebtn').hidden = st.fuse;
@@ -854,7 +873,7 @@ table.ranges th{color:var(--muted);font-weight:600}
     $('r-disp').textContent = r.kind==='blank' ? '–' : dispString(r);
     $('r-val').textContent = shownText(r);
     const hide = !$('vis').checked || (mode==='lesav' && !answered);
-    $('readout').querySelectorAll('.r span:last-child').forEach(e=>e.classList.toggle('hidden-val', hide));
+    [...$('readout').querySelectorAll('.r span:last-child'), $('r-val')].forEach(e=>e.classList.toggle('hidden-val', hide));
     syncControls();
   }
 
@@ -1097,7 +1116,18 @@ table.ranges th{color:var(--muted);font-weight:600}
     if(m==='utforsk'){ $('vis').checked = true; st.fuse = true; fuseMsg=''; update(); }
     else newTask();
   }
-  document.querySelector('.modes').addEventListener('click', e=>{ const b = e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode); });
+  // «Mer»: forklaringer og tilleggsinformasjon i stedet for oppkoblingen, arbeidsbenken står
+  function setMer(on){
+    document.querySelector('.wrap').classList.toggle('mer-on', on);
+    $('mer').hidden = !on;
+    document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected', String(on ? b.id==='merbtn' : b.dataset.mode===mode)));
+  }
+  document.querySelector('.modes').addEventListener('click', e=>{
+    if(e.target.closest('#merbtn')){ setMer(!$('mer').hidden ? false : true); return; }
+    const b = e.target.closest('[data-mode]'); if(!b) return;
+    const wasMer = !$('mer').hidden; setMer(false);
+    if(!(wasMer && b.dataset.mode===mode)) setMode(b.dataset.mode);
+  });
 
   // ---------- Oppstart ----------
   buildControls();
