@@ -481,7 +481,8 @@ const RAPID=30000, JOGF=1000, SPMAX=4000;
 const RAP=[['R0',0.5],['R1',1],['2',2],['10',10],['25',25],['50',50],['100',100]];
 const AXSEL=['OFF','X','Z','C','W','Y'];
 const Z0=-80,Z1=1,R0=30,RES=0.1,N=Math.round((Z1-Z0)/RES)+1;
-const TOOLS={1:{n:'T01 GROV 80°',w:0,L:7,k:0.21},2:{n:'T02 FIN 35°',w:0,L:10,k:0.3},3:{n:'T03 STIKK 3 mm',w:3}};
+// T01: DNMG 55° i PDJNR (93°), T02: VBMT 35° i SVJNR (93°). k = stigningen på bakre egg (tan 32° og tan 52°), L = lengden den rekker bakover.
+const TOOLS={1:{n:'T01 GROV DNMG 55°',w:0,L:13,k:0.62},2:{n:'T02 FIN VBMT 35°',w:0,L:10,k:1.28},3:{n:'T03 STIKK 3 mm',w:3}};
 const DEFAULT_PROG=`O1000 (AKSEL - STAAL O60)
 (T01 GROVSTAAL, T02 FINSTAAL)
 N10 G28 U0
@@ -984,10 +985,18 @@ function draw(){
   ctx.stroke();
   // chuck
   const rect=(z0,z1,r0,r1,f)=>{ctx.fillStyle=f;ctx.fillRect(X(z0),Y(r1),(z1-z0)*s,(r1-r0)*s);};
-  rect(-150,-100,-105,105,'#5f656d');rect(-100,-80,30,70,'#7b8189');rect(-100,-80,-70,-30,'#7b8189');
+  // trebakkechuck: chuckhus og trinnbakker som griper emnet (Ø60) på det fremste trinnet
+  const vg=(r0,r1,c0,c1)=>{const g=ctx.createLinearGradient(0,Y(r1),0,Y(r0));g.addColorStop(0,c0);g.addColorStop(.5,c1);g.addColorStop(1,c0);return g;};
+  const pl=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach(([z,r],i)=>i?ctx.lineTo(X(z),Y(r)):ctx.moveTo(X(z),Y(r)));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();};
+  pl([[-150,-105],[-100,-105],[-100,105],[-150,105]],vg(-105,105,'#3f474e','#7b858d'),'#2f363b');
+  ctx.strokeStyle='rgba(255,255,255,.15)';ctx.beginPath();ctx.moveTo(X(-106),Y(100));ctx.lineTo(X(-106),Y(-100));ctx.stroke();
   // råemne
   const prof=(sign,fill)=>{ctx.beginPath();ctx.moveTo(X(Z0),Y(0));for(let i=0;i<N;i++)ctx.lineTo(X(Z0+i*RES),Y(sign*stock[i]));ctx.lineTo(X(Z1),Y(0));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#4b5563';ctx.lineWidth=1;ctx.stroke();};
   prof(-1,'#d6dce3');prof(1,'#b8c1cb');
+  // emnet fortsetter inn i bakkene (samme stykke)
+  ctx.fillStyle='#b8c1cb';ctx.fillRect(X(-100),Y(R0),X(-78)-X(-100),R0*s);ctx.fillStyle='#d6dce3';ctx.fillRect(X(-100),Y(0),X(-78)-X(-100),R0*s);
+  ctx.strokeStyle='#4b5563';ctx.beginPath();ctx.moveTo(X(-100),Y(R0));ctx.lineTo(X(-78),Y(R0));ctx.moveTo(X(-100),Y(-R0));ctx.lineTo(X(-78),Y(-R0));ctx.stroke();
+  for(const sg of [1,-1])pl([[-100,sg*30],[-80,sg*30],[-80,sg*44],[-87,sg*44],[-87,sg*57],[-94,sg*57],[-94,sg*70],[-100,sg*70]],vg(sg*30,sg*70,'#5d666e','#9aa3aa'),'#2f363b');
   // senterlinje
   ctx.setLineDash([8,4,2,4]);ctx.strokeStyle='#7a869c';ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.stroke();ctx.setLineDash([]);
   // banesjekk
@@ -1002,9 +1011,28 @@ function draw(){
   // verktøy
   const z=w('Z'),r=w('X')/2,P=(dz,dr)=>[X(z+dz),Y(r+dr)];
   const poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();};
-  if(S.tool===1){poly([[2,5],[16,5],[16,40],[2,40]],'#4a4f57','#2a2d31');poly([[0,0],[7,1.5],[9,8],[1.5,6]],'#d9a31b','#6b4d00');}
-  else if(S.tool===2){poly([[4,4],[16,4],[16,40],[4,40]],'#4a4f57','#2a2d31');poly([[0,0],[10,3],[11,6],[3,5]],'#d9a31b','#6b4d00');}
-  else{poly([[-3,9],[1,9],[1,40],[-3,40]],'#4a4f57','#2a2d31');poly([[-3,0],[0,0],[0,9],[-3,9]],'#d9a31b','#6b4d00');}
+  // Holder og skjær som i leksjonene: skaftet rett opp fra emnet (vinkelrett på senterlinja), skrått hode, bare skjærspissen mot materialet
+  const gr=(z0,z1,stops)=>{const a=P(z0,0),b=P(z1,0),g=ctx.createLinearGradient(a[0],0,b[0],0);stops.forEach(([o,c])=>g.addColorStop(o,c));return g;};
+  const steel=gr(6.9,34.8,[[0,'#2f353a'],[.3,'#4f575e'],[1,'#353c42']]);
+  const circ=(dz,dr,rad,fill,stroke)=>{const q=P(dz,dr);ctx.beginPath();ctx.arc(q[0],q[1],rad*s,0,7);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}};
+  if(S.tool===1||S.tool===2){
+    const e=S.tool===1?15.5:16.6,b=S.tool===1?32:52,rad=d=>d*Math.PI/180;
+    const A=[e*Math.cos(rad(87)),e*Math.sin(rad(87))],B=[e*Math.cos(rad(b)),e*Math.sin(rad(b))],C=[A[0]+B[0],A[1]+B[1]],M=[C[0]/2,C[1]/2];
+    const sk=f=>[[0,0],B,C,A].map(q=>[M[0]+(q[0]-M[0])*f,M[1]+(q[1]-M[1])*f]);
+    const top=Math.max(C[1],A[1])+6;
+    poly([B,[34.8,Math.max(B[1]+5,top-4)],[34.8,175],[6.9,175],[6.9,top],[2.6,top-1],[A[0]-0.4,A[1]+0.9]],steel,'#1f2428');
+    const hl=P(6.9,top+3),hr=P(34.8,top+3);ctx.strokeStyle='rgba(255,255,255,.2)';ctx.beginPath();ctx.moveTo(hl[0],hl[1]);ctx.lineTo(hr[0],hr[1]);ctx.stroke(); // overgang hode/skaft
+    poly(sk(1.12),'#8b9298','#6d747a'); // underlagsplate
+    circ(6.4,top-0.5,3,'#1f2428'); // låseskrue
+    const ins=(()=>{const a=P(0,0),c=P(C[0],C[1]),g=ctx.createLinearGradient(a[0],a[1],c[0],c[1]);g.addColorStop(0,'#e2c25a');g.addColorStop(.55,'#c9a640');g.addColorStop(1,'#a8862c');return g;})();
+    poly([[0,0],B,C,A],ins,'#6e5517');
+    poly(sk(.8),'#8f7225','#8f7225'); // sponbryter
+    poly(sk(.62),'#d4b24c','rgba(80,60,10,.5)');
+    circ(M[0],M[1],2.8,'#b8962f');circ(M[0],M[1],2.1,'#1b1f22');
+  }
+  else{ // stikkstål: blad med 3 mm skjær ytterst
+    poly([[-3,9],[1,9],[1,175],[-3,175]],gr(-3,1,[[0,'#2f353a'],[.4,'#58616a'],[1,'#353c42']]),'#1f2428');
+    poly([[-3,0],[0,0],[0.3,9],[-3.3,9]],'#c9a640','#6e5517');}
   if(S.cool){ctx.fillStyle='#3f8fe0';for(let i=0;i<10;i++){const a=Math.random(),q=P(3+a*10,4+Math.random()*14);ctx.beginPath();ctx.arc(q[0],q[1],1.6,0,7);ctx.fill();}}
   ctx.strokeStyle='#c0261d';ctx.lineWidth=1;const tp=P(0,0);ctx.beginPath();ctx.moveTo(tp[0]-5,tp[1]);ctx.lineTo(tp[0]+5,tp[1]);ctx.moveTo(tp[0],tp[1]-5);ctx.lineTo(tp[0],tp[1]+5);ctx.stroke();
   // akseretning
