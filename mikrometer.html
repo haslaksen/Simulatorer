@@ -24,6 +24,17 @@
 .lk-steps li::before{content:counter(lk);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--lk-orange);color:#fff}
 .lk-hb{display:inline-block;margin-top:10px;font-size:14px;color:var(--lk-blue)}
 .lk-rot{zoom:var(--lk-scale);scroll-margin-top:56px}
+/* Kompakt topp: tittel på én linje, «Slik gjør du» ligger i Forklaring-fanen */
+.lk-intro{padding:10px 16px 0}
+.lk-in{grid-template-columns:1fr;max-width:1366px}
+.lk-in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.lk-in .lk-kicker{margin:0;font-size:12px;order:2}
+.lk-intro h1{font-size:26px;margin:0;order:1}
+.lk-in .lk-lead{font-size:15px;order:3;flex-basis:100%}
+@media (min-width:1100px){.lk-in>div{flex-wrap:nowrap}.lk-in .lk-lead{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-in .lk-kicker{white-space:nowrap}.lk-intro h1{white-space:nowrap}}
+.mer-slik .lk-steps{padding:0;display:block}
+.mer-slik .lk-steps li{margin:4px 0}
+.mer-slik{border:0;padding:0;background:none}
 .lk-intro{zoom:var(--lk-scale)}
 @media (max-width:800px){.lk-in{grid-template-columns:1fr}.lk-intro h1{font-size:30px}.lk-top .lk-nav{display:none}}
 .lk-big .lk-intro,.lk-big .lk-top .lk-nav,.lk-big #lkSize{display:none}
@@ -40,7 +51,7 @@
 </style><!--lk:head-slutt--></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Mikrometer</span></a>
-  <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
+  <nav class="lk-nav"><a href="#mer" id="lkSlikLink">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
   <div class="lk-tools"><button class="lk-btn lk-zoom" id="lkMinus" type="button" title="Mindre">A−</button><button class="lk-btn lk-zoom" id="lkPlus" type="button" title="Større">A+</button><button class="lk-btn" id="lkBig" type="button" title="Fyll hele skjermen (for fremviser). Esc avslutter.">⛶ Storskjerm</button><button class="lk-btn" id="lkSize" type="button" title="Større tekst for fremviser">A+</button><button class="lk-btn" id="lkTheme" type="button" title="Lys/mørk">☾</button></div>
 </div>
 <section class="lk-intro" id="lk-intro">
@@ -49,11 +60,6 @@
       <div class="lk-kicker">Vg2 industriteknologi · Måleteknikk</div>
       <h1>Mikrometer</h1>
       <p class="lk-lead">Les av et utvendig mikrometer. Hver strek på trommelen er 0,01 mm.</p>
-    </div>
-    <div class="lk-card">
-      <h2>Slik gjør du</h2>
-      <ol class="lk-steps"><li><span>Les hele millimeter på den øvre skalaen på hylsen.</span></li><li><span>Ser du en strek på den nedre skalaen etter den? Legg til 0,50 mm.</span></li><li><span>Les trommelstreken som står på linje med lengdestreken. Hver strek er 0,01 mm.</span></li><li><span>Legg sammen. Øv i <b>Les av</b> og <b>Still inn</b>.</span></li></ol>
-      
     </div>
   </div>
 </section>
@@ -142,6 +148,30 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .wrap>.grid>#taskcard{order:-1}
   #lupe{height:clamp(170px,calc(100vh - 560px),300px)}
 }
+.howto h3{margin:6px 0 0;font:600 18px var(--display)}
+.wrap.mer-on>.grid{display:none}
+/* PC-skjerm (1366×768 og ned til 1280×600): mikrometeret til venstre, knapper, avlesning og oppgave i en kolonne til høyre, helt uten rulling. Mobil er som før. */
+@media (min-width:1100px){
+  body .wrap{max-width:1366px;padding-block:8px;gap:10px;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr}
+  body .wrap>header{grid-column:1;grid-row:1}
+  body .wrap>.stage{grid-column:1;grid-row:2}
+  body .wrap>.grid,body .wrap>#mer{grid-column:2;grid-row:1/span 2;max-height:calc(100vh - 112px);overflow:auto}
+  body .wrap>.grid{grid-template-columns:1fr;gap:10px;align-content:start}
+  body .wrap>#mer{padding:12px 16px;gap:8px}
+  body .tabs button{padding:6px 12px}
+  body .stage-head{padding:6px 14px}
+  body .card{padding:12px 14px;gap:8px}
+  body .btn{padding:7px 10px}
+  body .task{font-size:22px}
+  body #lupe{height:clamp(130px,calc(100vh - 440px),320px)}
+}
+@media (min-width:1100px) and (max-height:700px){
+  body .card{padding:8px 12px;gap:6px}
+  body .readout .r{padding-block:2px;font-size:14px}
+  body .readout .sum{font-size:24px;padding-top:2px}
+  body .btn{padding:5px 9px}
+  body .task{font-size:19px}
+}
 </style>
 
 <div class="wrap">
@@ -159,6 +189,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         <button role="tab" id="tab-utforsk" aria-selected="true" data-mode="utforsk">Utforsk</button>
         <button role="tab" id="tab-lesav" aria-selected="false" data-mode="lesav">Les av</button>
         <button role="tab" id="tab-stillinn" aria-selected="false" data-mode="stillinn">Still inn</button>
+        <button role="tab" id="merbtn" aria-selected="false" type="button" title="Forklaringer og tilleggsinformasjon">Forklaring</button>
       </div>
     </div>
   </header>
@@ -204,8 +235,15 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <div class="score" id="score">0 av 0 riktige</div>
     </section>
 
-    <section class="card howto">
-      <span class="label">Slik leser du av</span>
+  </div>
+
+  <section class="card howto" id="mer" hidden>
+      <span class="label">Forklaring</span>
+      <div class="lk-card mer-slik">
+      <h2>Slik gjør du</h2>
+      <ol class="lk-steps"><li><span>Les hele millimeter på den øvre skalaen på hylsen.</span></li><li><span>Ser du en strek på den nedre skalaen etter den? Legg til 0,50 mm.</span></li><li><span>Les trommelstreken som står på linje med lengdestreken. Hver strek er 0,01 mm.</span></li><li><span>Legg sammen. Øv i <b>Les av</b> og <b>Still inn</b>.</span></li></ol>
+      </div>
+      <h3>Slik leser du av</h3>
       <ol>
         <li>Les hele millimeter på hylsens <b>øvre</b> skala: siste synlige strek til venstre for trommelkanten.</li>
         <li>Se om en strek på hylsens <b>nedre</b> skala er synlig etter den. Da legger du til 0,50 mm.</li>
@@ -214,8 +252,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </ol>
       <p>Én hel omdreining av trommelen flytter spindelen 0,5 mm. Derfor trenger du den nedre skalaen for å vite om du er i første eller andre halvdel av millimeteren.</p>
       <p id="rangenote" hidden>På et 25–50 mm mikrometer starter hylseskalaen på 25. Når trommelen står på null og streken 25 er synlig, er avstanden mellom ambolt og spindel 25,00 mm. Mikrometeret kontrolleres mot en 25 mm innstillingsbit.</p>
-    </section>
-  </div>
+  </section>
 </div>
 
 <script>
@@ -272,15 +309,34 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     ctx.fillStyle = lo || 'rgba(0,0,0,.10)'; ctx.fillRect(x, y0 + h*0.78, w, h*0.22);
   }
   const mono = 'JetBrains Mono, ui-monospace, monospace';
+  // Sylindriske deler tegnes med skygge på tvers, slik blankt stål ser ut
+  const P = {
+    krom:  ['#9aa0a5','#f4f6f7','#dfe3e5','#c3c8cb','#8e9499'],   // hylse, spindel, ambolt, skralle
+    band:  ['#a2a8ac','#f1f3f4','#dde0e2','#c5c9cc','#979da1'],   // gradert bånd på trommelen
+    skra:  ['#8c9297','#d9dde0','#c6cacd','#aeb3b7','#80868b'],   // skråkant
+    kropp: ['#5f6468','#b4b9bc','#979c9f','#7b8084','#565b5f'],   // trommelkropp
+    rifl:  ['#666b6f','#a9aeb1','#8f9497','#767b7f','#5a5f63'],   // riflet hylse
+    bøyle: ['#8a9299','#7a838a','#6c757c','#5f676e','#566066']    // lakkert bøyle
+  };
+  function grad(ctx, y0, y1, pal){
+    const g = ctx.createLinearGradient(0, y0, 0, y1), st = [0,.22,.5,.8,1];
+    pal.forEach((c,i)=>g.addColorStop(st[i], c)); return g;
+  }
+  function cyl(ctx, x, y0, w, h, pal){
+    ctx.fillStyle = grad(ctx, y0, y0+h, pal); ctx.fillRect(x, y0, w, h);
+    ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y0+.5); ctx.lineTo(x+w, y0+.5); ctx.moveTo(x, y0+h-.5); ctx.lineTo(x+w, y0+h-.5); ctx.stroke();
+  }
 
   // ---------- Lupe ----------
   let L = {}, OV = {R:50};
   function drawLupe(){
     const {W,H} = fit(lupe, lc);
     const v = anim/100, off = RANGES[rng].off;
-    const ppm = H/21;
+    // Lupen forstørrer nok til at skalaene er lette å lese, også i et bredt vindu
+    const ppm = Math.max(H/21, Math.min(W/40, H/18));
     const cy = H*0.5;
-    const xe = Math.round(W - Math.max(9.5*ppm, W*0.36));   // trommelkant
+    const xe = Math.round(Math.min(W - 11*ppm, W*0.56));   // trommelkant
     const R = G.thR*ppm, sr = G.slR*ppm;
     L = {R};
     lc.clearRect(0,0,W,H);
@@ -288,11 +344,15 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     const xz = xe - v*ppm;                  // nullstrek
     const xh = xz - G.zero*ppm;             // slutt på lagerhuset
     if(xh > 0){
-      const top = Math.max(0, cy + G.hubTop*ppm), bot = Math.min(H, cy + G.hubBot*ppm);
-      lc.fillStyle = K.frame; lc.fillRect(0, top, xh, bot-top);
+      // bøylen (lagerhuset) med avfaset nese der hylsen kommer ut
+      const top = cy + G.hubTop*ppm, bot = cy + G.hubBot*ppm, ch = 1.2*ppm;
+      lc.fillStyle = grad(lc, top, bot, P.bøyle);
+      lc.beginPath(); lc.moveTo(-2, top); lc.lineTo(xh-ch, top); lc.lineTo(xh, top+ch); lc.lineTo(xh, bot-ch); lc.lineTo(xh-ch, bot); lc.lineTo(-2, bot); lc.closePath(); lc.fill();
+      lc.strokeStyle = 'rgba(0,0,0,.45)'; lc.lineWidth = 1.2; lc.stroke();
+      lc.strokeStyle = 'rgba(255,255,255,.25)'; lc.beginPath(); lc.moveTo(xh-ch, top+1); lc.lineTo(xh-ch, bot-1); lc.stroke();
     }
     const sx0 = Math.max(0, xh);
-    flat(lc, sx0, cy-sr, xe+4-sx0, sr*2, K.sleeve, 'rgba(0,0,0,.07)');
+    cyl(lc, sx0, cy-sr, xe+4-sx0, sr*2, P.krom);
     lc.strokeStyle = K.ink; lc.lineWidth = 1.4;
     lc.beginPath(); lc.moveTo(Math.max(sx0, xz-0.4*ppm), cy); lc.lineTo(xe, cy); lc.stroke();
     lc.fillStyle = K.ink; lc.textAlign='center'; lc.textBaseline='bottom';
@@ -312,10 +372,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     }
     // trommel: skråkant, lyst gradert bånd, mørkere kropp
     const xb = xe + G.bevel*ppm, xband = xe + G.band*ppm;
-    lc.fillStyle = K.band;
+    lc.fillStyle = grad(lc, cy-R, cy+R, P.band);
     lc.beginPath(); lc.moveTo(xe,cy-G.edgeR*ppm); lc.lineTo(xb,cy-R); lc.lineTo(xband,cy-R); lc.lineTo(xband,cy+R); lc.lineTo(xb,cy+R); lc.lineTo(xe,cy+G.edgeR*ppm); lc.closePath(); lc.fill();
-    lc.fillStyle = 'rgba(0,0,0,.07)'; lc.fillRect(xe, cy+R*0.56, xband-xe, R*0.44);
-    if(xband < W){ flat(lc, xband, cy-R, W-xband, 2*R, K.body, K.bodyLo); }
+    lc.strokeStyle = 'rgba(0,0,0,.35)'; lc.lineWidth = 1; lc.stroke();
+    if(xband < W){ cyl(lc, xband, cy-R, W-xband+2, 2*R, P.kropp); }
     lc.strokeStyle = K.steelEdge; lc.lineWidth = 1;
     lc.beginPath(); lc.moveTo(xb,cy-R); lc.lineTo(xb,cy+R); lc.stroke();
     const t = anim % 50;
@@ -353,7 +413,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     const big = geom(1), cur = geom(rng);
     const topPad = 44, botPad = 10;
     // Liten PC: begrens høyden så hele mikrometeret får plass i vinduet
-    const maxH = window.innerWidth >= 1000 ? Math.max(200, window.innerHeight - 450) : 1e9;
+    const pc = window.innerWidth >= 1100 && !document.documentElement.classList.contains('lk-big');
+    const maxH = pc ? Math.max(150, window.innerHeight - (over.getBoundingClientRect().top + window.scrollY) - 22)
+               : window.innerWidth >= 1000 ? Math.max(200, window.innerHeight - 450) : 1e9;
     const p = Math.min((W-32)/(big.xmax-big.xmin), 5, (maxH-topPad-botPad)/(big.ymax-big.ymin));
     const Hc = Math.round((big.ymax - big.ymin)*p + topPad + botPad);
     const {H} = fit(over, oc, Hc);
@@ -368,7 +430,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     // bøyle: venstre arm + lagerhus + nedre halvsirkel, minus U-åpning
     const O = R0.outer, I = R0.inner;
     const hubR = Math.min(O.cx + O.r + 3.5, hubE);
-    oc.fillStyle = K.frame;
+    oc.fillStyle = grad(oc, Y(G.hubTop), Y(O.cy+O.r), P.bøyle);
     oc.beginPath();
     oc.moveTo(X(ARM.x0), Y(O.cy - 9));
     oc.lineTo(X(ARM.x0), Y(ARM.top+1.2)); oc.quadraticCurveTo(X(ARM.x0), Y(ARM.top), X(ARM.x0+1.2), Y(ARM.top));
@@ -381,10 +443,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     // liten innsving ved venstre arm, som i malen
     oc.quadraticCurveTo(X(O.cx-O.r), Y(O.cy-6), X(ARM.x0), Y(O.cy - 9));
     oc.closePath(); oc.fill();
-    oc.strokeStyle = K.frameEdge; oc.lineWidth = 1; oc.stroke();
+    oc.strokeStyle = '#4b5359'; oc.lineWidth = 1.2; oc.stroke();
     // tekst på bøylen
     const fsz = Math.max(8, 2.6*p);
-    oc.fillStyle = K.text; oc.font = `500 ${fsz}px Barlow, sans-serif`; oc.textAlign='center'; oc.textBaseline='middle';
+    oc.fillStyle = '#eef1f3'; oc.font = `500 ${fsz}px Barlow, sans-serif`; oc.textAlign='center'; oc.textBaseline='middle';
     oc.fillText(`${R0.name}  0,01 mm`, X(O.cx), Y((I.cy+I.r + O.cy+O.r)/2));
 
     // arbeidsstykke
@@ -393,10 +455,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       oc.fillStyle = C.work; oc.fillRect(X(0), Y(-7), gap*p, 14*p);
     }
     // ambolt og spindel
-    oc.strokeStyle = K.steelEdge; oc.lineWidth = 1;
-    oc.fillStyle = K.steel;
-    oc.fillRect(X(-G.anLen), Y(-G.anR), G.anLen*p, 2*G.anR*p); oc.strokeRect(X(-G.anLen), Y(-G.anR), G.anLen*p, 2*G.anR*p);
-    oc.fillRect(X(gap), Y(-G.spR), (hubL-gap)*p, 2*G.spR*p); oc.strokeRect(X(gap), Y(-G.spR), (hubL-gap)*p, 2*G.spR*p);
+    cyl(oc, X(-G.anLen), Y(-G.anR), G.anLen*p, 2*G.anR*p, P.krom);
+    cyl(oc, X(gap), Y(-G.spR), (hubL-gap)*p, 2*G.spR*p, P.krom);
+    oc.strokeStyle = 'rgba(0,0,0,.4)'; oc.lineWidth = 1;
+    oc.beginPath(); oc.moveTo(X(0), Y(-G.anR)); oc.lineTo(X(0), Y(G.anR)); oc.moveTo(X(gap), Y(-G.spR)); oc.lineTo(X(gap), Y(G.spR)); oc.stroke();
     // lås: skrue med spor og liten spak
     const lx = hubL + G.hubLen*0.53, lr = 4.6;
     oc.fillStyle = '#5a5c5e';
@@ -409,8 +471,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     oc.beginPath(); oc.moveTo(X(lx-2.3), Y(2.3)); oc.lineTo(X(lx+2.3), Y(-2.3)); oc.stroke();
     // hylse med skala
     const te = hubE + G.zero + v;
-    oc.fillStyle = K.sleeve; oc.fillRect(X(hubE), Y(-G.slR), (te-hubE+1)*p, 2*G.slR*p);
-    oc.fillStyle = 'rgba(0,0,0,.07)'; oc.fillRect(X(hubE), Y(G.slR*0.56), (te-hubE+1)*p, G.slR*0.44*p);
+    cyl(oc, X(hubE), Y(-G.slR), (te-hubE+1)*p, 2*G.slR*p, P.krom);
     oc.strokeStyle = K.ink; oc.lineWidth = 1;
     oc.beginPath(); oc.moveTo(X(hubE+G.zero-0.5), Y(0)); oc.lineTo(X(te), Y(0)); oc.stroke();
     if(p >= 2.2){
@@ -424,10 +485,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     }
     // trommel: skråkant + lyst gradert bånd
     const xb = te + G.bevel, xband = te + G.band;
-    oc.fillStyle = K.band;
+    oc.fillStyle = grad(oc, Y(-G.thR), Y(G.thR), P.band);
     oc.beginPath(); oc.moveTo(X(te),Y(-G.edgeR)); oc.lineTo(X(xb),Y(-G.thR)); oc.lineTo(X(xband),Y(-G.thR));
     oc.lineTo(X(xband),Y(G.thR)); oc.lineTo(X(xb),Y(G.thR)); oc.lineTo(X(te),Y(G.edgeR)); oc.closePath(); oc.fill();
-    oc.fillStyle = 'rgba(0,0,0,.08)'; oc.fillRect(X(te), Y(G.thR*0.56), G.band*p, G.thR*0.44*p);
+    oc.strokeStyle = 'rgba(0,0,0,.35)'; oc.lineWidth = 1; oc.stroke();
     oc.strokeStyle = K.steelEdge; oc.beginPath(); oc.moveTo(X(xb),Y(-G.thR)); oc.lineTo(X(xb),Y(G.thR)); oc.stroke();
     if(p >= 2.2){
       const t = anim % 50;
@@ -446,17 +507,17 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     }
     // trommelkropp
     const xk = xband + G.body;
-    flat(oc, X(xband), Y(-G.thR), G.body*p, 2*G.thR*p, K.body, K.bodyLo);
+    cyl(oc, X(xband), Y(-G.thR), G.body*p, 2*G.thR*p, P.kropp);
     // riflet hylse (litt større)
-    flat(oc, X(xk), Y(-G.knR), G.knurl*p, 2*G.knR*p, K.knurl, 'rgba(0,0,0,.12)');
-    oc.strokeStyle = K.knLine; oc.lineWidth = 1;
+    cyl(oc, X(xk), Y(-G.knR), G.knurl*p, 2*G.knR*p, P.rifl);
+    oc.strokeStyle = 'rgba(0,0,0,.28)'; oc.lineWidth = 1;
     for(let x = xk+0.8; x < xk+G.knurl; x += 1.1){ oc.beginPath(); oc.moveTo(X(x), Y(-G.knR+0.6)); oc.lineTo(X(x), Y(G.knR-0.6)); oc.stroke(); }
     oc.strokeStyle = K.bodyLo; oc.strokeRect(X(xk), Y(-G.knR), G.knurl*p, 2*G.knR*p);
     // skralle
     const xc = xk + G.knurl;
-    flat(oc, X(xc), Y(-G.neckR), G.neckLen*p, 2*G.neckR*p, K.ratchet);
+    cyl(oc, X(xc), Y(-G.neckR), G.neckLen*p, 2*G.neckR*p, P.krom);
     const xr = xc + G.neckLen;
-    flat(oc, X(xr), Y(-G.raR), G.raLen*p, 2*G.raR*p, K.ratchet);
+    cyl(oc, X(xr), Y(-G.raR), G.raLen*p, 2*G.raR*p, P.rifl);
     oc.strokeStyle = 'rgba(0,0,0,.18)';
     for(let x = xr+1; x < xr+G.raLen; x += 1.3){ oc.beginPath(); oc.moveTo(X(x), Y(-G.raR+0.5)); oc.lineTo(X(x), Y(G.raR-0.5)); oc.stroke(); }
     // lupe-markering
@@ -563,8 +624,17 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     lupe.style.cursor = over.style.cursor = lock ? 'default' : 'ns-resize';
     if(m!=='utforsk') newTask(); else { $('vis').checked = true; updateReadout(); kick(); }
   }
+  // Forklaring: «Slik gjør du» og forklaringer i stedet for knappene, mikrometeret står
+  function setMer(on){
+    document.querySelector('.wrap').classList.toggle('mer-on', on);
+    $('mer').hidden = !on;
+    document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected', String(on ? b.id==='merbtn' : b.dataset.mode===mode)));
+  }
+  $('lkSlikLink').addEventListener('click', e=>{ e.preventDefault(); setMer(true); document.querySelector('.wrap').scrollIntoView(); });
   document.querySelector('.modes').addEventListener('click', e=>{
-    const b = e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode);
+    if(e.target.closest('#merbtn')){ setMer($('mer').hidden); return; }
+    const b = e.target.closest('[data-mode]'); if(!b) return;
+    setMer(false); setMode(b.dataset.mode);
   });
   function rnd(){ return Math.floor(Math.random()*2350)+50; }
   function newTask(){
