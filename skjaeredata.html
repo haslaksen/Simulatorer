@@ -37,10 +37,19 @@
 :root{--lk-w:1080px}
 :root[data-theme]{--bg:var(--lk-bg);--panel:var(--lk-panel);--ink:var(--lk-ink);--muted:var(--lk-muted);--line:var(--lk-line);--accent:var(--lk-orange);--accent-ink:var(--lk-on-accent);--ok:var(--lk-green);--bad:var(--lk-red);--bench:var(--lk-steel-soft);--bench-line:var(--lk-line);--display:var(--lk-font);--body:var(--lk-font);--mono:var(--lk-mono);}
 .wrap > header > div:first-child{display:none!important}
+/* Kompakt topp: tittel på én linje, «Slik gjør du» ligger i Forklaring-fanen */
+.lk-intro{padding:10px 16px 0}
+.lk-in{grid-template-columns:1fr;max-width:1360px}
+.lk-in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.lk-in .lk-kicker{margin:0;font-size:12px;order:2}
+.lk-intro h1{font-size:26px;margin:0;order:1}
+.lk-in .lk-lead{font-size:15px;order:3;flex-basis:100%}
+@media (min-width:1100px){.lk-in>div{flex-wrap:nowrap}.lk-in .lk-lead{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-in .lk-kicker{white-space:nowrap}.lk-intro h1{white-space:nowrap}}
+.mer-slik .lk-steps li{margin:4px 0}
 </style><!--lk:head-slutt--></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Skjæredata</span></a>
-  <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
+  <nav class="lk-nav"><a href="#mer" id="lkSlikLink">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
   <div class="lk-tools"><button class="lk-btn lk-zoom" id="lkMinus" type="button" title="Mindre">A−</button><button class="lk-btn lk-zoom" id="lkPlus" type="button" title="Større">A+</button><button class="lk-btn" id="lkBig" type="button" title="Fyll hele skjermen (for fremviser). Esc avslutter.">⛶ Storskjerm</button><button class="lk-btn" id="lkSize" type="button" title="Større tekst for fremviser">A+</button><button class="lk-btn" id="lkTheme" type="button" title="Lys/mørk">☾</button></div>
 </div>
 <section class="lk-intro" id="lk-intro">
@@ -49,11 +58,6 @@
       <div class="lk-kicker">Vg2 industriteknologi · Maskinering</div>
       <h1>Skjæredata</h1>
       <p class="lk-lead">Velg turtall og mating for dreiing, fresing og boring ut fra materiale, verktøy og diameter.</p>
-    </div>
-    <div class="lk-card">
-      <h2>Slik gjør du</h2>
-      <ol class="lk-steps"><li><span>Velg materiale og verktøy.</span></li><li><span>Finn skjærehastigheten v<sub>c</sub> i tabellen.</span></li><li><span>Regn ut turtallet: n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span>π · D</span></span></span></li><li><span>Still inn turtall og mating, og se resultatet. Prøv deretter <b>Oppgave</b>.</span></li></ol>
-      <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#m3-valg" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 3.1 Valg av skjæredata ↗</a>
     </div>
   </div>
 </section>
@@ -228,11 +232,18 @@ details.more:not([open]){padding-block:12px}
 @media (max-width:900px){.moregrid{grid-template-columns:1fr}}
 @media (max-width:620px){.tfx{position:static;order:9;font-size:13px}}
 @media (max-width:520px){.chips.mats{grid-template-columns:1fr 1fr}.tile b{font-size:24px}}
-/* PC-skjerm (1366×768 og større): maskin og resultat til venstre, trinnene til høyre, alt synlig uten å scrolle */
-@media (min-width:1000px){
-.wrap{max-width:1320px}
-.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
-#cv{height:clamp(220px,calc(100vh - 430px),340px)}
+#mer{display:grid;gap:10px;align-content:start;min-width:0}
+.main.mer-on>#stepcard{display:none}
+/* PC-skjerm (1366×768 og større): hele siden er én skjerm uten rulling. Maskin og resultat til venstre,
+   trinnene (eller Forklaring) til høyre og ruller inni seg selv om det blir trangt. Mobil er som før. */
+@media (min-width:1100px){
+body{height:100vh;display:flex;flex-direction:column}
+.wrap{flex:1;min-height:0;width:100%;max-width:1360px;padding-block:8px;gap:10px;grid-template-rows:auto minmax(0,1fr)}
+.main{min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+.main>.stage{align-self:start}
+.main>#stepcard,.main>#mer{min-height:0;max-height:100%;overflow:auto}
+.main>#mer{grid-column:2;grid-row:1;padding-right:2px}
+#cv{height:clamp(150px,calc(100vh - 392px),440px)}
 }
 @media (min-width:1000px) and (max-height:900px){
 .wrap{padding-block:10px 40px;gap:10px}
@@ -269,6 +280,7 @@ details.more:not([open]){padding-block:12px}
       <div class="tabs" role="tablist" aria-label="Modus" id="modetabs">
         <button role="tab" aria-selected="true" data-mode="utforsk">Utforsk</button>
         <button role="tab" aria-selected="false" data-mode="oppgave">Oppgave</button>
+        <button role="tab" aria-selected="false" id="merbtn" type="button" title="Forklaringer, tabell og flere tall">Forklaring</button>
       </div>
     </div>
   </header>
@@ -343,8 +355,13 @@ details.more:not([open]){padding-block:12px}
         <div class="gauge" id="gf"><div class="z"></div><div class="m"></div></div>
         <div class="gl"><span id="gfl">Mating</span><span id="gfr"></span></div></div>
     </section>
-  </div>
 
+  <div id="mer" hidden>
+    <div class="lk-card mer-slik">
+      <h2>Slik gjør du</h2>
+      <ol class="lk-steps"><li><span>Velg materiale og verktøy.</span></li><li><span>Finn skjærehastigheten v<sub>c</sub> i tabellen.</span></li><li><span>Regn ut turtallet: n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span>π · D</span></span></span></li><li><span>Still inn turtall og mating, og se resultatet. Prøv deretter <b>Oppgave</b>.</span></li></ol>
+      <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#m3-valg" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 3.1 Valg av skjæredata ↗</a>
+    </div>
   <details class="card more" id="tabdet">
     <summary><span class="label" id="tablelabel">Tabell: veiledende skjæredata</span></summary>
     <div class="tw"><table class="data" id="table"></table></div>
@@ -415,6 +432,8 @@ details.more:not([open]){padding-block:12px}
     </ol>
     <p>Tallene i tabellen er veiledende utgangsverdier. Les alltid anbefalingene fra verktøyleverandøren, og juster etter lyd, spon og overflate. Gode spon fra stål er brune til gylne. Blå spon betyr at det er varmt, og glødende spon eller gnister betyr at skjærehastigheten er for høy.</p>
   </details>
+  </div>
+  </div>
 </div>
 
 <script type="module" src="verktoy/skjaer3d.js"></script>
@@ -578,7 +597,7 @@ details.more:not([open]){padding-block:12px}
   function syncControls(){
     const s = S(), t = tool(), m = mat(), R = rec(), locked = st.mode === 'oppgave';
     document.querySelectorAll('#proctabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.proc === st.proc)));
-    document.querySelectorAll('#modetabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === st.mode)));
+    { const mer = !$('mer').hidden; document.querySelectorAll('#modetabs button').forEach(b => b.setAttribute('aria-selected', String(mer ? b.id === 'merbtn' : b.dataset.mode === st.mode))); }
     document.querySelectorAll('#optabs button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.op === st.op)); b.disabled = locked; });
     $('stagelabel').textContent = {dreiing:'Dreiebenk', fresing:'Fresemaskin', boring:'Søyleboremaskin'}[st.proc];
     $('optabs').hidden = st.proc === 'boring';
@@ -807,13 +826,22 @@ details.more:not([open]){padding-block:12px}
     st.proc = b.dataset.proc; fillTools();
     if(st.mode === 'oppgave') newTask(); else update();
   });
-  document.querySelectorAll('#modetabs button').forEach(b => b.onclick = () => {
+  // «Forklaring»: Slik gjør du, tabellen og flere tall i stedet for trinnene. Maskinen blir stående.
+  function setMer(on){
+    document.querySelector('.main').classList.toggle('mer-on', on); $('mer').hidden = !on;
+    document.querySelectorAll('#modetabs button').forEach(b => b.setAttribute('aria-selected', String(on ? b.id === 'merbtn' : b.dataset.mode === st.mode)));
+    if(on) $('mer').scrollTop = 0;
+  }
+  $('merbtn').onclick = () => setMer($('mer').hidden);
+  $('lkSlikLink').addEventListener('click', e => { e.preventDefault(); setMer(true); document.querySelector('.wrap').scrollIntoView(); });
+  document.querySelectorAll('#modetabs button[data-mode]').forEach(b => b.onclick = () => {
+    const was = !$('mer').hidden; setMer(false); if(was && b.dataset.mode === st.mode) return;
     st.mode = b.dataset.mode; $('taskcard').hidden = st.mode !== 'oppgave';
     if(st.mode === 'oppgave') newTask(); else { checked = false; update(); }
   });
   document.querySelectorAll('#optabs button').forEach(b => b.onclick = () => { st.op = b.dataset.op; st.dreiing.raT = st.op === 'grov' ? 6.3 : 1.6; defaultsCut(); update(); });
   document.addEventListener('click', e => { const d = $('isoinfo'); if(d.open && !d.contains(e.target)) d.open = false; });
-  $('opentab').onclick = () => { $('tabdet').open = true; $('tabdet').scrollIntoView({behavior:'smooth', block:'start'}); };
+  $('opentab').onclick = () => { setMer(true); $('tabdet').open = true; $('tabdet').scrollIntoView({behavior:'smooth', block:'start'}); };
   $('drange').oninput = e => { const s = S(); s.D = +e.target.value; if(tool().kind === 'plan') defaultZ(); s.ae = Math.min(s.ae, s.D); update(); };
   $('dtext').onchange = e => { const v = num(e.target.value), t = tool(); if(isFinite(v)) { S().D = clamp(v, t.Dmin, t.Dmax); S().ae = Math.min(S().ae, S().D); } $('dtext').blur(); update(); };
   $('z').onchange = e => { S().z = +e.target.value; update(); };

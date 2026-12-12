@@ -25,6 +25,14 @@
 .lk-hb{display:inline-block;margin-top:10px;font-size:14px;color:var(--lk-blue)}
 .lk-rot{zoom:var(--lk-scale);scroll-margin-top:56px}
 .lk-intro{zoom:var(--lk-scale)}
+/* Kompakt topp: tittel på én linje, «Slik gjør du» ligger under FORKLARING */
+.lk-intro{padding:10px 16px 0}
+.lk-in{grid-template-columns:1fr;max-width:1400px}
+.lk-in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.lk-in .lk-kicker{margin:0;font-size:12px;order:2}
+.lk-intro h1{font-size:26px;margin:0;order:1}
+.lk-in .lk-lead{font-size:15px;order:3;flex-basis:100%}
+@media (min-width:1100px){.lk-in>div{flex-wrap:nowrap}.lk-in .lk-lead{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-in .lk-kicker{white-space:nowrap}.lk-intro h1{white-space:nowrap}}
 @media (max-width:800px){.lk-in{grid-template-columns:1fr}.lk-intro h1{font-size:30px}.lk-top .lk-nav{display:none}}
 .lk-big .lk-intro,.lk-big .lk-top .lk-nav,.lk-big #lkSize{display:none}
 .lk-big .lk-top{height:44px}
@@ -38,7 +46,7 @@
 html,body{background:var(--lk-bg)!important}</style><!--lk:head-slutt--></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>CNC-dreiebenk</span></a>
-  <nav class="lk-nav"><a href="#lk-intro">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
+  <nav class="lk-nav"><a href="#mer" id="lkSlikLink">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
   <div class="lk-tools"><button class="lk-btn lk-zoom" id="lkMinus" type="button" title="Mindre">A−</button><button class="lk-btn lk-zoom" id="lkPlus" type="button" title="Større">A+</button><button class="lk-btn" id="lkBig" type="button" title="Fyll hele skjermen (for fremviser). Esc avslutter.">⛶ Storskjerm</button><button class="lk-btn" id="lkSize" type="button" title="Større tekst for fremviser">A+</button><button class="lk-btn" id="lkTheme" type="button" title="Lys/mørk">☾</button></div>
 </div>
 <section class="lk-intro" id="lk-intro">
@@ -47,11 +55,6 @@ html,body{background:var(--lk-bg)!important}</style><!--lk:head-slutt--></head><
       <div class="lk-kicker">Vg2 industriteknologi · Maskinering · CNC</div>
       <h1>CNC-dreiebenk</h1>
       <p class="lk-lead">Øv på betjeningspanelet til en Mazak QT Nexus 250. Oppgavene står på skjermen til venstre.</p>
-    </div>
-    <div class="lk-card">
-      <h2>Slik gjør du</h2>
-      <ol class="lk-steps"><li><span>Slipp nødstoppen og trykk <b>RESET</b>.</span></li><li><span>Velg <b>HOME</b> og nullpunktkjør X og Z.</span></li><li><span>Velg <b>MDI</b>, skriv G97 S800 M3, lukk døren og trykk <b>CYCLE START</b>.</span></li><li><span>Følg resten av oppgavene på skjermen.</span></li></ol>
-      <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#m3-cnc" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 3.15 CNC-koder ↗</a>
     </div>
   </div>
 </section>
@@ -249,6 +252,29 @@ footer p{margin:0;max-width:75ch}
 }
 @media (min-width:1200px) and (max-height:900px){.screen canvas#cv{height:220px}.tasks{gap:4px}.tasks .t:not(.cur):not(.open){padding:3px 6px}.bezel .brand{margin-bottom:4px}.plist,#prog{max-height:200px;height:auto}#prog{height:200px}.mz{max-height:190px}.mzintro{margin-bottom:4px}}
 .tasks .t:not(.cur):not(.open) p{display:none}
+.mer{background:var(--plate);border:1px solid #121315;border-radius:8px;padding:14px 16px;display:grid;gap:8px;align-content:start;color:var(--ground-ink);font-size:15px;line-height:1.5;min-width:0}
+.mer h2{font:700 18px var(--f-body);margin:0 0 4px;color:#fff}
+.mer h3{font:600 16px var(--f-body);margin:8px 0 0;color:#fff}
+.mer p{margin:0;color:var(--plate-ink)}
+.mer .lk-steps li{margin:5px 0}
+.mer .lk-hb{color:#7fb2ff}
+.wrap.mer-on>.panel{display:none}
+.ctrl .plain[aria-pressed="true"]{color:var(--yellow);border-color:var(--yellow)}
+/* PC-skjerm: hele siden er én skjerm uten rulling. Skjermen til venstre fyller høyden (grafikken tar resten),
+   betjeningen til høyre ruller inni seg selv om det blir trangt. Mobil er som før. */
+@media (min-width:1200px){
+body{height:100vh;display:flex;flex-direction:column}
+.wrap{flex:1;min-height:0;width:100%;padding-block:8px;gap:10px 14px;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+.wrap>.col:first-child{grid-row:1/span 2;min-height:0;display:flex}
+.bezel{flex:1;min-height:0;display:flex;flex-direction:column}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column}
+.screen>.page{flex:none;max-height:58%;overflow:auto}
+.cvwrap{flex:1;min-height:110px}
+.screen canvas#cv,.screen canvas#cv{height:100%!important}
+.wrap>.panel,.wrap>.mer{grid-column:2;grid-row:1;min-height:0;overflow:auto}
+footer{grid-column:2;grid-row:2}
+}
+@media (min-width:1200px) and (max-height:700px){.screen>.page{max-height:42%}.cvwrap{min-height:90px}.redbar{padding-top:5px}.bezel{padding-bottom:6px}.softkeys button{padding-block:3px}}
 .tasks .t{cursor:pointer}
 .tasks .t.cur{border-color:var(--title1);box-shadow:inset 3px 0 0 var(--title1)}
 </style>
@@ -426,13 +452,23 @@ footer p{margin:0;max-width:75ch}
     </div>
   </div>
 
+  <section class="mer" id="mer" hidden>
+    <div class="plate-h">FORKLARING</div>
+    <div class="mer-slik">
+      <h2>Slik gjør du</h2>
+      <ol class="lk-steps"><li><span>Slipp nødstoppen og trykk <b>RESET</b>.</span></li><li><span>Velg <b>HOME</b> og nullpunktkjør X og Z.</span></li><li><span>Velg <b>MDI</b>, skriv G97 S800 M3, lukk døren og trykk <b>CYCLE START</b>.</span></li><li><span>Følg resten av oppgavene på skjermen.</span></li></ol>
+      <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#m3-cnc" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 3.15 CNC-koder ↗</a>
+    </div>
+    <h3>Om simulatoren</h3>
+    <p>Råemnet er Ø60 stål, 80 mm utstikk fra chucken, med arbeidsstykkenullpunkt (WPC) på planflaten. Vandringslengder, hurtiggang (30 m/min) og maks turtall (4000 min⁻¹) er omtrentlige. Simulatoren viser prinsippene i betjeningen og er et uoffisielt undervisningsverktøy, ikke tilknyttet Yamazaki Mazak. Følg alltid maskinens egen bruksanvisning og verkstedets rutiner.</p>
+  </section>
   <footer>
     <div class="ctrl">
       <span>Simuleringsfart</span>
       <span class="seg" id="simSeg"><button data-s="1" class="on">×1</button><button data-s="5">×5</button><button data-s="20">×20</button></span>
       <button class="plain" id="btnStock">NYTT RÅEMNE Ø60</button>
+      <button class="plain" id="merbtn" type="button" aria-pressed="false" title="Slik gjør du og om simulatoren">FORKLARING</button>
     </div>
-    <p>Råemnet er Ø60 stål, 80 mm utstikk fra chucken, med arbeidsstykkenullpunkt (WPC) på planflaten. Vandringslengder, hurtiggang (30 m/min) og maks turtall (4000 min⁻¹) er omtrentlige. Simulatoren viser prinsippene i betjeningen og er et uoffisielt undervisningsverktøy, ikke tilknyttet Yamazaki Mazak. Følg alltid maskinens egen bruksanvisning og verkstedets rutiner.</p>
   </footer>
 </div>
 
@@ -1025,6 +1061,10 @@ $('prog').addEventListener('input',()=>{progText=$('prog').value;saveProg();});
 $('btnDefault').onclick=()=>{if(S.run)return;progText=DEFAULT_PROG;$('prog').value=progText;saveProg();renderProg(true);say('Eksempelprogram O1000 lastet');};
 $('btnMdiClr').onclick=()=>{$('mdi').value='';$('mdi').focus();};
 document.querySelectorAll('#simSeg button').forEach(b=>b.onclick=()=>{S.sim=+b.dataset.s;document.querySelectorAll('#simSeg button').forEach(x=>x.classList.toggle('on',x===b));});
+// FORKLARING: Slik gjør du og om simulatoren i stedet for betjeningsplatene. Skjermen blir stående.
+function setMer(on){document.querySelector('.wrap').classList.toggle('mer-on',on);$('mer').hidden=!on;$('merbtn').setAttribute('aria-pressed',String(on));}
+$('merbtn').onclick=()=>setMer($('mer').hidden);
+$('lkSlikLink').addEventListener('click',e=>{e.preventDefault();setMer(true);document.querySelector('.wrap').scrollIntoView();});
 $('btnStock').onclick=()=>{if(S.run||S.sp.rpm>0){say('Stopp spindel og program før du bytter råemne');return;}if(w('Z')<5&&w('X')/2<R0+2){say('Kjør verktøyet unna før du setter inn nytt råemne');return;}stock.fill(R0);S.trace=[];say('Nytt råemne Ø60 satt inn');};
 
 /* ---------- MAZATROL dialogprogrammering ---------- */
