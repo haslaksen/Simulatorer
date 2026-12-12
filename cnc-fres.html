@@ -1,0 +1,1178 @@
+<!doctype html><html lang="nb"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!--lk:head--><script>document.documentElement.dataset.theme="light";</script><style id="leksjonstema">
+:root{--lk-bg:#f5f7fa;--lk-panel:#ffffff;--lk-ink:#14181d;--lk-muted:#56606c;--lk-line:#d9dfe6;--lk-blue:#1c6fd1;--lk-blue-soft:#e4eefc;--lk-orange:#e8590c;--lk-orange-soft:#fff0e5;--lk-green:#2b8a3e;--lk-green-soft:#e7f5ea;--lk-red:#c92a2a;--lk-red-soft:#fdeaea;--lk-steel-soft:#eceff3;--lk-on-accent:#ffffff;--lk-scale:1;--lk-font:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;--lk-mono:"Cascadia Mono", Consolas, "JetBrains Mono", ui-monospace, monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{--lk-bg:#12161b;--lk-panel:#1b2128;--lk-ink:#eef1f5;--lk-muted:#a3adb9;--lk-line:#2f3843;--lk-blue:#5aa2f5;--lk-blue-soft:#1b2c42;--lk-orange:#ff8a3d;--lk-orange-soft:#3a2516;--lk-green:#51cf66;--lk-green-soft:#183020;--lk-red:#ff6b6b;--lk-red-soft:#3a1c1c;--lk-steel-soft:#262e37;--lk-on-accent:#ffffff;color-scheme:dark}
+.lk-top{margin:0;max-width:none;width:auto;flex-direction:row;justify-content:flex-start;text-align:left;box-shadow:none;position:sticky;top:0;z-index:1000;background:var(--lk-panel);border-bottom:1px solid var(--lk-line);display:flex;align-items:center;gap:12px;padding:0 16px;height:56px;font-family:var(--lk-font);color:var(--lk-ink);line-height:1.5}
+.lk-top .lk-brand{font-weight:700;white-space:nowrap;font-size:15px;color:inherit;text-decoration:none}
+.lk-top .lk-brand span{color:var(--lk-orange)}
+.lk-top .lk-nav{margin:0;padding:0;background:none;border:0;display:flex;gap:5px;overflow-x:auto;flex:1;scrollbar-width:none}
+.lk-top .lk-nav::-webkit-scrollbar{display:none}
+.lk-top .lk-nav a{white-space:nowrap;text-decoration:none;color:var(--lk-muted);font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid transparent}
+.lk-top .lk-nav a:hover{color:var(--lk-blue);border-color:var(--lk-blue);background:var(--lk-blue-soft)}
+.lk-tools{display:flex;gap:5px}
+.lk-btn{font:inherit;font-size:12px;cursor:pointer;border:1px solid var(--lk-line);background:var(--lk-panel);color:var(--lk-ink);border-radius:10px;padding:5px 10px}
+.lk-btn:hover{border-color:var(--lk-blue)}
+.lk-intro{font-family:var(--lk-font);color:var(--lk-ink);padding:28px 16px 12px;line-height:1.5;scroll-margin-top:56px}
+.lk-in{max-width:var(--lk-w);margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+.lk-kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lk-orange);margin-bottom:6px}
+.lk-intro h1{font-family:var(--lk-font);font-size:40px;line-height:1.1;font-weight:700;letter-spacing:0;text-transform:none;margin:0 0 12px;color:var(--lk-ink)}
+.lk-lead{font-size:18px;color:var(--lk-muted);margin:0;max-width:60ch}
+.lk-card{background:var(--lk-panel);border:1px solid var(--lk-line);border-radius:14px;padding:16px 18px}
+.lk-card h2{font-family:var(--lk-font);font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;margin:0 0 8px;color:var(--lk-ink)}
+.lk-steps{counter-reset:lk;list-style:none;padding:0;margin:0}
+.lk-steps li{counter-increment:lk;display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:15px;line-height:1.4}
+.lk-steps li::before{content:counter(lk);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--lk-orange);color:#fff}
+.lk-hb{display:inline-block;margin-top:10px;font-size:14px;color:var(--lk-blue)}
+.lk-rot{zoom:var(--lk-scale);scroll-margin-top:56px}
+.lk-intro{zoom:var(--lk-scale)}
+/* Kompakt topp: tittel på én linje, «Slik gjør du» ligger under FORKLARING */
+.lk-intro{padding:10px 16px 0}
+.lk-in{grid-template-columns:1fr;max-width:1400px}
+.lk-in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.lk-in .lk-kicker{margin:0;font-size:12px;order:2}
+.lk-intro h1{font-size:26px;margin:0;order:1}
+.lk-in .lk-lead{font-size:15px;order:3;flex-basis:100%}
+@media (min-width:1100px){.lk-in>div{flex-wrap:nowrap}.lk-in .lk-lead{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-in .lk-kicker{white-space:nowrap}.lk-intro h1{white-space:nowrap}}
+@media (max-width:800px){.lk-in{grid-template-columns:1fr}.lk-intro h1{font-size:30px}.lk-top .lk-nav{display:none}}
+.lk-big .lk-intro,.lk-big .lk-top .lk-nav,.lk-big #lkSize{display:none}
+.lk-big .lk-top{height:44px}
+.lk-big .lk-tools{margin-left:auto}
+.lk-zoom{display:none}
+.lk-big .lk-zoom{display:inline-block;min-width:36px;font-weight:700}
+.lk-big .lk-rot{scroll-margin-top:44px}
+#lkBig{font-weight:700}
+.lk-big #lkBig{background:var(--lk-orange);border-color:var(--lk-orange);color:#fff}
+:root{--lk-w:1200px}
+html,body{background:var(--lk-bg)!important}</style><!--lk:head-slutt--></head><body><!--lk:start-->
+<div class="lk-top" role="banner">
+  <a class="lk-brand" href="index.html">Simulator · <span>CNC-fres</span></a>
+  <nav class="lk-nav"><a href="#mer" id="lkSlikLink">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
+  <div class="lk-tools"><button class="lk-btn lk-zoom" id="lkMinus" type="button" title="Mindre">A−</button><button class="lk-btn lk-zoom" id="lkPlus" type="button" title="Større">A+</button><button class="lk-btn" id="lkBig" type="button" title="Fyll hele skjermen (for fremviser). Esc avslutter.">⛶ Storskjerm</button><button class="lk-btn" id="lkSize" type="button" title="Større tekst for fremviser">A+</button><button class="lk-btn" id="lkTheme" type="button" title="Lys/mørk">☾</button></div>
+</div>
+<section class="lk-intro" id="lk-intro">
+  <div class="lk-in">
+    <div>
+      <div class="lk-kicker">Vg2 industriteknologi · Maskinering · CNC</div>
+      <h1>CNC-fres</h1>
+      <p class="lk-lead">Øv på Mazak VCN-430A med Smooth-styring. Kjør verktøyet, bytt verktøy og kjør G-kode. Oppgavene står på skjermen.</p>
+    </div>
+  </div>
+</section>
+<!--lk:slutt-->
+<title>CNC-fres Mazak VCN-430A – simulator</title>
+<style>
+/* CNC-fres: arbeidsrommet til venstre, Smooth-skjermen i midten, betjeningspanelet til høyre. Maskinens egne farger. */
+:root{
+  --ground:#16181a; --ground-ink:#d9dad6; --ground-dim:#8d9196;
+  --frame:#1d1f22; --accent:#f26a21;
+  --plate:#25282a; --plate-ink:#a3a8ad;
+  --key:#3b4046; --key-lo:#272b2f; --key-edge:#0d0e10; --key-ink:#f1f3f5;
+  --led:#46d86f; --led-off:#3a453d;
+  --scr:#141619; --scr-2:#1d2125; --scr-3:#272c31; --scr-ink:#eceff2; --scr-dim:#8b949d; --scr-line:#353b42; --or:#f47b20;
+  --go:#1f9c4d; --stop:#c8261d; --yellow:#f2c300; --alarm:#ff6b5a; --ok:#51cf66;
+  --f-label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ground-ink);font-family:var(--f-body);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.knob:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding:12px 16px 24px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.box{background:var(--frame);border-radius:10px;padding:8px 10px 10px;min-width:0;display:flex;flex-direction:column;border:1px solid #000}
+.brand{font-family:var(--f-label);font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--accent);display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;white-space:nowrap;overflow:hidden}
+.brand span:last-child{overflow:hidden;text-overflow:ellipsis}
+.brand span:last-child{color:var(--ground-dim);font-weight:600}
+/* Arbeidsrom */
+.rom{border-left:5px solid #2b2d30}
+#cv{display:block;width:100%;height:560px;border-radius:3px;background:#f4f6f9}
+.forkl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ground-dim);margin-top:6px}
+.forkl i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+/* Smooth-skjermen */
+.smooth{border-left:5px solid var(--accent);border-right:5px solid var(--accent)}
+.screen{background:var(--scr);color:var(--scr-ink);border:2px solid #000;border-radius:3px;display:flex;flex-direction:column;min-height:0;flex:1;font-family:var(--f-mono);font-size:12px;overflow:hidden}
+.shead{display:flex;align-items:center;gap:10px;background:#0c0d0f;border-bottom:2px solid var(--or);padding:4px 8px;font-family:var(--f-label);font-weight:600;letter-spacing:.06em;font-size:13px}
+.shead .pt{color:#fff}
+.shead .pr{color:var(--scr-dim)}
+.shead .md{margin-left:auto;background:var(--or);color:#111;border-radius:3px;padding:1px 9px}
+.shead .ck{color:var(--scr-dim);font-family:var(--f-mono);font-size:11px;font-weight:400}
+.dro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--scr-line);border-bottom:1px solid var(--scr-line)}
+.ax{background:var(--scr-2);padding:3px 8px 4px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+.ax .l{font-family:var(--f-label);font-weight:700;font-size:22px;color:var(--or);line-height:1}
+.ax .l .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5a2a22;margin-left:3px;vertical-align:4px}
+.ax .l .dot.on{background:var(--ok)}
+.ax .v{font-size:21px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.ax .m{grid-column:1/-1;display:flex;justify-content:space-between;font-size:10.5px;color:var(--scr-dim)}
+.line2{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1px;background:var(--scr-line);border-bottom:1px solid var(--scr-line)}
+.line2>div{background:var(--scr-2);padding:2px 8px;display:flex;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden}
+.line2 .k{color:var(--scr-dim);font-size:10.5px}
+.line2 b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.page{padding:7px 8px;flex:1;min-height:0;overflow:auto}
+.page h4{font-family:var(--f-label);font-weight:600;letter-spacing:.08em;color:var(--or);font-size:12px;margin:0 0 4px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.kv div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--scr-line);padding:1px 0;min-width:0}
+.kv .w{grid-column:1/-1}
+.kv .k{color:var(--scr-dim);font-size:10.5px;flex:none}
+.kv span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.loads{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;margin-top:6px}
+.lb{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--scr-dim)}
+.lb i{flex:1;height:7px;background:var(--scr-3);position:relative}
+.lb i b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2f9e44 0 60%,#f2c300 60% 85%,#e03131 85%);width:0}
+.plist{border:1px solid var(--scr-line);background:#0e1012;max-height:100%;overflow:auto}
+.plist div{padding:1px 6px;white-space:pre;font-size:12px}
+.plist div.cur{background:var(--or);color:#111}
+.plist div.c{color:#7fa8d8}
+.ptools{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:5px;flex-wrap:wrap}
+.mini{background:var(--scr-3);border:1px solid #4a525a;border-radius:3px;padding:3px 10px;font-family:var(--f-label);font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--scr-ink)}
+.mini:hover{border-color:var(--or)}
+textarea.code{width:100%;font-family:var(--f-mono);font-size:12px;color:var(--scr-ink);background:#0e1012;border:1px solid var(--scr-line);padding:6px;resize:vertical}
+#prog{height:260px}
+#mdi{height:84px}
+.note{color:var(--scr-dim);font-family:var(--f-body);font-size:12px;line-height:1.45;margin:6px 0 0}
+.note code{font-family:var(--f-mono);font-size:11px;color:var(--scr-ink)}
+table.tt{border-collapse:collapse;width:100%}
+.tt th{font-weight:500;color:var(--scr-dim);font-size:10.5px;text-align:left;border-bottom:1px solid var(--scr-line);padding:2px 5px}
+.tt td{padding:3px 5px;border-bottom:1px solid var(--scr-line);white-space:nowrap}
+.tt tr.on td{background:#3a2a1c;color:#fff}
+.tt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.alist div{padding:3px 6px;border-bottom:1px solid var(--scr-line);display:flex;gap:8px}
+.alist b{color:var(--alarm);flex:none}
+.alist .old b{color:var(--scr-dim)}
+.alist time{margin-left:auto;color:var(--scr-dim);flex:none}
+.tasks{font-family:var(--f-body);font-size:13px;display:grid;gap:4px}
+.tasks .t{display:grid;grid-template-columns:26px 1fr;gap:6px;padding:3px 6px;border:1px solid var(--scr-line);background:var(--scr-2);cursor:pointer}
+.tasks .t.done{background:#17301f;border-color:#2b6b3f}
+.tasks .t.cur{border-color:var(--or);box-shadow:inset 3px 0 0 var(--or);padding:6px}
+.tasks .n{width:22px;height:22px;border-radius:50%;border:2px solid var(--scr-dim);display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--scr-dim)}
+.tasks .done .n{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.tasks h4{margin:0 0 2px;font-family:var(--f-body);font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--scr-ink)}
+.tasks p{margin:0;color:#b8c0c8;line-height:1.4}
+.tasks .t:not(.cur):not(.open) p{display:none}
+.tasks .prog{font-family:var(--f-label);font-weight:600;letter-spacing:.06em;color:var(--scr-dim)}
+.msg{min-height:22px;padding:3px 8px;font-size:11.5px;border-top:1px solid var(--scr-line);background:#0c0d0f;color:#d0d6dc}
+.msg.al{background:#3b1512;color:#ffb3a8;font-weight:600}
+.softkeys{display:flex;gap:3px;padding:4px;background:#0c0d0f}
+.softkeys button{background:linear-gradient(#30353b,#22262a);border:1px solid #454c54;border-top:3px solid #454c54;border-radius:2px;font-family:var(--f-label);font-weight:600;font-size:11.5px;letter-spacing:0;padding:5px 3px;flex:1 1 auto;color:var(--scr-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.softkeys button.on{border-top-color:var(--or);color:#fff;background:linear-gradient(#4a3424,#2a2019)}
+/* Betjeningspanel */
+.panel{display:grid;gap:10px;align-content:start;min-width:0}
+.plate{background:var(--plate);border-radius:8px;padding:10px;display:grid;gap:8px;border:1px solid #121315}
+.plate-h{font-family:var(--f-label);font-weight:600;letter-spacing:.14em;font-size:12px;color:var(--plate-ink)}
+.keygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.key{font-family:var(--f-label);font-weight:600;font-size:13px;letter-spacing:.04em;background:linear-gradient(var(--key),var(--key-lo));color:var(--key-ink);border:1px solid var(--key-edge);border-bottom-width:3px;border-radius:5px;min-height:36px;padding:3px 4px;line-height:1.05;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key:active,.key.held{transform:translateY(1px);border-bottom-width:2px}
+.key .led{display:block;width:16px;height:3px;border-radius:2px;background:var(--led-off);margin:0 auto 3px}
+.key.on .led{background:var(--led);box-shadow:0 0 6px var(--led)}
+.key.reset{background:linear-gradient(#5b6168,#3b4046)}
+.key.sm{min-height:32px;min-width:32px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.kn{display:grid;justify-items:center;gap:4px}
+.kvl{font-family:var(--f-label);font-weight:600;font-size:11.5px;letter-spacing:.04em;color:var(--plate-ink);text-align:center}
+.kvl b{color:var(--ground-ink);font-size:14px;margin-left:3px}
+.knob{width:48px;height:48px;border-radius:50%;position:relative;cursor:pointer;touch-action:manipulation;background:radial-gradient(circle at 40% 32%,#e3e5e6,#9a9ea1 55%,#5b5f62);box-shadow:0 0 0 4px #1b1d1f,0 3px 6px rgba(0,0,0,.5);user-select:none}
+.knob .ptr{position:absolute;left:calc(50% - 3.5px);top:4px;width:6px;height:20px;border-radius:4px;background:var(--yellow);transform-origin:50% 20px;transform:rotate(var(--a,0deg));box-shadow:0 0 0 1px #6b5600;transition:transform .12s}
+.spbtns{display:flex;align-items:center;gap:3px}
+.spbtns b{font-family:var(--f-mono);min-width:36px;font-size:12px;text-align:center;color:var(--ground-ink)}
+.jog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.jog .key{font-size:15px}
+.spin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.spin .key.on{box-shadow:inset 0 0 0 2px var(--led)}
+.cycle{display:flex;justify-content:space-around;align-items:center;gap:10px}
+.big{width:58px;height:58px;border-radius:50%;border:4px solid #111;font-family:var(--f-label);font-size:24px;font-weight:700;color:#fff;box-shadow:0 3px 0 #000;touch-action:manipulation}
+.big:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.big.hold{background:radial-gradient(circle at 40% 35%,#ef5148,var(--stop))}
+.big.start{background:radial-gradient(circle at 40% 35%,#3fd474,var(--go))}
+.big.lit{box-shadow:0 0 12px var(--led),0 3px 0 #000}
+.cyc{display:grid;justify-items:center;gap:4px;font-family:var(--f-label);font-weight:600;font-size:11px;letter-spacing:.1em;color:var(--plate-ink)}
+.estop{width:76px;height:76px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;border:none;padding:0;box-shadow:0 0 0 3px #1a1a1a}
+.estop i{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ff5a4a,#b3140c 70%);box-shadow:0 5px 0 #6d0b06,0 7px 9px rgba(0,0,0,.5);transition:transform .1s,box-shadow .1s;display:grid;place-items:center;color:#fff;font-family:var(--f-label);font-weight:700;font-size:11px;letter-spacing:.08em;font-style:normal}
+.estop.down i{transform:translateY(4px);box-shadow:0 1px 0 #6d0b06}
+.door{display:grid;gap:4px;justify-items:center}
+.door .state{font-family:var(--f-mono);font-size:13px}
+.door .state.open{color:#ff8f7a}
+.door .state.closed{color:var(--led)}
+footer{display:grid;gap:8px;color:var(--ground-dim);font-size:13px}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctrl .seg{display:inline-flex;border:1px solid #444a50;border-radius:6px;overflow:hidden}
+.ctrl .seg button{background:#22262a;border:0;padding:6px 8px;font-family:var(--f-label);font-weight:600;letter-spacing:.06em;color:var(--ground-ink)}
+.ctrl .seg button.on{background:#3a4148;color:var(--yellow)}
+.ctrl .plain{background:#22262a;border:1px solid #444a50;border-radius:6px;padding:6px 8px;font-family:var(--f-label);font-weight:600;letter-spacing:.06em;color:var(--ground-ink)}
+.ctrl .plain[aria-pressed="true"]{color:var(--yellow);border-color:var(--yellow)}
+.mer{background:var(--plate);border:1px solid #121315;border-radius:8px;padding:12px 14px;display:grid;gap:8px;align-content:start;color:var(--ground-ink);font-size:14.5px;line-height:1.5;min-width:0}
+.mer h2{font:700 18px var(--f-body);margin:0 0 2px;color:#fff}
+.mer h3{font:600 15.5px var(--f-body);margin:6px 0 0;color:#fff}
+.mer p{margin:0;color:var(--plate-ink)}
+.mer .lk-steps li{margin:4px 0;font-size:14px}
+.mer .lk-hb{color:#7fb2ff}
+.mer code{font-family:var(--f-mono);font-size:12.5px;color:#fff}
+.mer ul{margin:0;padding-left:18px;color:var(--plate-ink)}
+.wrap.mer-on>.panel{display:none}
+@media (max-width:600px){.ax{padding:3px 5px}.ax .v{font-size:15px}.ax .l{font-size:16px}.ax .m{font-size:9.5px;flex-direction:column}.softkeys button{font-size:10px;padding:5px 1px}.line2{grid-template-columns:1fr}#cv{height:520px}}
+@media (prefers-reduced-motion:reduce){.knob .ptr,.estop i{transition:none}}
+/* PC-skjerm: én skjerm uten rulling. Arbeidsrom | Smooth-skjerm | betjening (ruller internt ved behov). */
+@media (min-width:1200px){
+body{height:100vh;display:flex;flex-direction:column}
+.wrap{flex:1;min-height:0;width:100%;padding-block:8px;gap:10px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) 336px;grid-template-rows:minmax(0,1fr) auto}
+.rom{grid-column:1;grid-row:1/span 2;min-height:0}
+#cv{flex:1;height:auto;min-height:0}
+.smooth{grid-column:2;grid-row:1/span 2;min-height:0}
+.panel,.mer{grid-column:3;grid-row:1;min-height:0;overflow:auto}
+footer{grid-column:3;grid-row:2}
+#prog{height:100%;min-height:150px}
+#pg-prog:not([hidden]){display:flex;flex-direction:column}
+#pg-prog .plist{flex:1;min-height:0}
+#pg-prog textarea{flex:1}
+}
+@media (min-width:1200px) and (max-height:700px){.plate{padding:7px;gap:5px}.key{min-height:32px}.knob{width:48px;height:48px}.knob .ptr{height:19px;transform-origin:50% 19px}.big{width:48px;height:48px;font-size:20px}.estop{width:68px;height:68px}.estop i{width:48px;height:48px}.ax .v{font-size:17px}.ax .l{font-size:18px}.panel{gap:6px}}
+</style>
+
+<div class="wrap" id="simulator">
+  <section class="box rom" aria-label="Arbeidsrommet">
+    <div class="brand"><span>ARBEIDSROM · VCN-430A</span><span>FORFRA OG OVENFRA</span></div>
+    <canvas id="cv" aria-label="Arbeidsrommet: emnet i skrustikka, sett forfra (X–Z) og ovenfra (X–Y), med verktøyet i spindelen"></canvas>
+    <div class="forkl"><span><i style="border-color:#e03131;border-top-style:dashed"></i>hurtiggang G0</span><span><i style="border-color:#1c6fd1"></i>mating G1, G2, G3</span><span><i style="border-color:#3d454c;border-top-style:dashed"></i>skjult kant</span><span>W = nullpunktet (G54)</span></div>
+  </section>
+
+  <section class="box smooth" aria-label="Skjerm">
+    <div class="brand"><span>SMOOTH-STYRING · VCN-430A</span><span>OPPLÆRINGSSIMULATOR</span></div>
+    <div class="screen">
+      <div class="shead"><span class="pt" id="pageTitle">OPPGAVER</span><span class="pr" id="progTitle">O2000</span><span class="md" id="modeTitle">JOG</span><span class="ck" id="sClock"></span></div>
+      <div class="dro" id="dro"></div>
+      <div class="line2">
+        <div><span class="k">VERKTØY</span><b id="iTool"></b></div>
+        <div><span class="k">S</span><b id="iRpm"></b></div>
+        <div><span class="k">F</span><b id="iFeed"></b></div>
+      </div>
+
+      <div class="page" id="pg-pos" hidden>
+        <h4>POSISJON · DETALJER</h4>
+        <div class="kv">
+          <div><span class="k">PROGRAM</span><span id="iProg">O2000</span></div>
+          <div><span class="k">BLOKK</span><span id="iBlk">–</span></div>
+          <div class="w"><span class="k">AKTIV</span><span id="iCur">–</span></div>
+          <div class="w"><span class="k">NESTE</span><span id="iNext">–</span></div>
+          <div class="w"><span class="k">MODAL</span><span id="iModal"></span></div>
+          <div><span class="k">LENGDEKOMP.</span><span id="iH"></span></div>
+          <div><span class="k">KJØLEVÆSKE</span><span id="iCool"></span></div>
+          <div><span class="k">S PROGRAMMERT</span><span id="iS"></span></div>
+          <div><span class="k">OVERSTYRING</span><span id="iOv"></span></div>
+        </div>
+        <div class="loads"><div class="lb">S<i><b id="lS"></b></i></div><div class="lb">X<i><b id="lX"></b></i></div><div class="lb">Y<i><b id="lY"></b></i></div><div class="lb">Z<i><b id="lZ"></b></i></div></div>
+        <p class="note">Store tall: posisjonen i arbeidsstykkets koordinatsystem (fra W). MASKIN: fra maskinens nullpunkt. REST: hvor langt det er igjen av blokken.</p>
+      </div>
+
+      <div class="page" id="pg-prog" hidden>
+        <div class="ptools"><span>PROGRAM O2000 · EIA/ISO</span><span style="display:flex;gap:6px"><button class="mini" id="btnEdit">REDIGER</button><button class="mini" id="btnDefault">EKSEMPEL</button></span></div>
+        <div class="plist" id="plist"></div>
+        <textarea class="code" id="prog" spellcheck="false" hidden aria-label="Programtekst"></textarea>
+      </div>
+
+      <div class="page" id="pg-mdi" hidden>
+        <div class="ptools"><span>MDI · MANUELL DATAINNGANG</span><button class="mini" id="btnMdiClr">TØM</button></div>
+        <textarea class="code" id="mdi" spellcheck="false" aria-label="MDI-blokker">T2 M6</textarea>
+        <p class="note">Skriv én eller flere blokker. Velg MDI-modus, lukk døren og trykk CYCLE START. Støttet: <code>G0 G1 G2 G3</code> (R eller I J), <code>G17 G21 G40 G43 H G49 G54 G80 G81 G90 G91 G94 G98 G99</code>, <code>G28</code>, <code>M0 M1 M3 M4 M5 M6 M8 M9 M30</code>, <code>T1–T3</code>.</p>
+      </div>
+
+      <div class="page" id="pg-tool" hidden>
+        <h4>VERKTØYDATA · MAGASIN</h4>
+        <table class="tt"><thead><tr><th>T</th><th>VERKTØY</th><th>Ø mm</th><th>LENGDE H mm</th><th>MAKS a<sub>p</sub></th></tr></thead><tbody id="ttb"></tbody></table>
+        <p class="note">Lengden er målt fra spindelnesen til verktøyspissen. Med <code>G43 H2</code> bruker styringen lengden til T2, så Z-tallene i programmet gjelder spissen av verktøyet. Uten G43 gjelder Z spindelnesen, og verktøyet går for langt ned.</p>
+      </div>
+
+      <div class="page" id="pg-wpc" hidden>
+        <h4>NULLPUNKT · ARBEIDSKOORDINATER</h4>
+        <table class="tt"><thead><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody><tr class="on"><td>G54</td><td class="n" id="g54x"></td><td class="n" id="g54y"></td><td class="n" id="g54z"></td></tr></tbody></table>
+        <p class="note">W ligger i det venstre, fremre hjørnet av emnet, på den ferdige overflaten. G54 er avstanden fra maskinens nullpunkt til W. Styringen regner: posisjon fra W = maskinposisjon − G54. Råemnet er 100 × 60 mm og står 1 mm over W, så planfresen har 1 mm å ta.</p>
+      </div>
+
+      <div class="page" id="pg-alarm" hidden>
+        <div class="alist" id="alist"></div>
+        <p class="note">Rett årsaken, og trykk RESET for å kvittere alarmen.</p>
+      </div>
+
+      <div class="page" id="pg-task">
+        <div class="tasks" id="tasks"></div>
+      </div>
+
+      <div class="msg" id="msg">–</div>
+      <div class="softkeys" id="softkeys">
+        <button data-page="pos" title="Posisjon">POS</button>
+        <button data-page="prog" title="Program">PROG</button>
+        <button data-page="mdi">MDI</button>
+        <button data-page="tool">VERKTØY</button>
+        <button data-page="wpc" title="Nullpunkt (G54)">NULLPKT</button>
+        <button data-page="alarm">ALARM</button>
+        <button data-page="task" class="on">OPPGAVER</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel">
+    <section class="plate" aria-label="Moduser">
+      <div class="plate-h">MODUS</div>
+      <div class="keygrid">
+        <button class="key reset" id="kReset">RESET</button>
+        <button class="key mode" data-mode="MEM"><i class="led"></i>MEMORY</button>
+        <button class="key mode" data-mode="MDI"><i class="led"></i>MDI</button>
+        <button class="key" id="kSingle"><i class="led"></i>SINGLE</button>
+        <button class="key mode" data-mode="HOME"><i class="led"></i>HOME</button>
+        <button class="key mode" data-mode="RAPID"><i class="led"></i>RAPID</button>
+        <button class="key mode" data-mode="JOG"><i class="led"></i>JOG</button>
+        <span></span>
+        <button class="key mode" data-mode="INC" data-inc="1"><i class="led"></i>×1 mm</button>
+        <button class="key mode" data-mode="INC" data-inc="0.1"><i class="led"></i>×0,1</button>
+        <button class="key mode" data-mode="INC" data-inc="0.01"><i class="led"></i>×0,01</button>
+        <button class="key mode" data-mode="INC" data-inc="0.001"><i class="led"></i>×0,001</button>
+      </div>
+    </section>
+    <section class="plate" aria-label="Overstyring">
+      <div class="row">
+        <div class="kn"><div class="knob" id="knRapid" tabindex="0" role="slider" aria-label="Hurtiggang-overstyring"><i class="ptr"></i></div><div class="kvl">HURTIG<b id="vRapid"></b></div></div>
+        <div class="kn"><div class="knob" id="knFeed" tabindex="0" role="slider" aria-label="Mating-overstyring"><i class="ptr"></i></div><div class="kvl">MATING<b id="vFeed"></b></div></div>
+        <div class="kn"><div class="spbtns"><button class="key sm" id="spDn" aria-label="Spindeloverstyring ned">−</button><b id="vSpOv">100%</b><button class="key sm" id="spUp" aria-label="Spindeloverstyring opp">+</button></div><div class="kvl">SPINDEL</div></div>
+      </div>
+    </section>
+    <section class="plate" aria-label="Akser og spindel">
+      <div class="plate-h">AKSER · hold inne for å kjøre</div>
+      <div class="jog">
+        <button class="key j" data-jog="Z+">Z+</button><button class="key j" data-jog="Y+">Y+</button><button class="key j" data-jog="Z-">Z−</button>
+        <button class="key j" data-jog="X-">X−</button><button class="key j" data-jog="Y-">Y−</button><button class="key j" data-jog="X+">X+</button>
+      </div>
+      <div class="spin">
+        <button class="key" id="spF">CW ↻<br><small>M3</small></button>
+        <button class="key" id="spStop">STOPP</button>
+        <button class="key" id="spR">CCW ↺<br><small>M4</small></button>
+        <button class="key" id="kCool">KJØLE-<br>VÆSKE</button>
+      </div>
+    </section>
+    <section class="plate" aria-label="Start, stopp og sikkerhet">
+      <div class="cycle">
+        <div class="cyc"><button class="big hold" id="kHold" aria-label="Matehold">O</button>MATEHOLD</div>
+        <div class="cyc"><button class="big start" id="kStart" aria-label="Cycle start">I</button>START</div>
+        <button class="estop down" id="kEstop" aria-label="Nødstopp"><i id="estopTxt">LÅST</i></button>
+        <div class="door"><span class="kvl">DØR</span><span class="state closed" id="doorState">LUKKET</span><button class="key sm" id="kDoor">ÅPNE</button></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="mer" id="mer" hidden>
+    <div class="plate-h">FORKLARING</div>
+    <div>
+      <h2>Slik gjør du</h2>
+      <ol class="lk-steps"><li><span>Slipp nødstoppen og trykk <b>RESET</b>.</span></li><li><span>Velg <b>HOME</b>. Kjør <b>Z</b> hjem først, så X og Y.</span></li><li><span>Velg <b>MDI</b>, skriv T2 M6, lukk døren og trykk <b>CYCLE START</b>.</span></li><li><span>Følg resten av oppgavene på skjermen.</span></li></ol>
+      <a class="lk-hb" href="https://verkstedhandboka.vercel.app/#m3-cnc" target="_blank" rel="noopener">Les mer i Verkstedhåndboka: 3.15 CNC-koder ↗</a>
+    </div>
+    <h3>Det viktigste i programmet</h3>
+    <ul>
+      <li><code>T2 M6</code> bytter til verktøy 2. Z går opp av seg selv.</li>
+      <li><code>G54</code> velger nullpunktet W.</li>
+      <li><code>G43 H2</code> slår på lengden til verktøy 2. Glemmer du den, går verktøyet for langt ned.</li>
+      <li><code>G0</code> hurtiggang, <code>G1</code> rett linje med mating F (mm/min).</li>
+      <li><code>G2</code> bue med klokka, <code>G3</code> mot klokka, sett ovenfra.</li>
+      <li><code>G81 Z-15 R2</code> borer et hull ved hver X Y. <code>G80</code> avslutter.</li>
+    </ul>
+    <h3>Om simulatoren</h3>
+    <p>Emnet er 100 × 60 × 41 mm stål i skrustikke. Verktøy: T1 planfres Ø50, T2 pinnefres Ø10, T3 bor Ø8,5. Simulatoren bruker G-kode (EIA/ISO), ikke Mazatrol. Vandringslengder (X 560, Y 430, Z 510 mm), hurtiggang (42 m/min) og maks turtall (12 000 min⁻¹) er omtrentlige. Simulatoren viser prinsippene i betjeningen og er et uoffisielt undervisningsverktøy, ikke tilknyttet Yamazaki Mazak. Følg alltid maskinens egen bruksanvisning og verkstedets rutiner.</p>
+  </section>
+  <footer>
+    <div class="ctrl">
+            <span class="seg" id="simSeg"><button data-s="1" class="on">×1</button><button data-s="5">×5</button><button data-s="20">×20</button></span>
+      <button class="plain" id="btnStock">NYTT EMNE</button>
+      <button class="plain" id="merbtn" type="button" aria-pressed="false" title="Slik gjør du og om simulatoren">FORKLARING</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const G54={X:-250,Y:-200,Z:-400};
+const LIM={X:[-560,0],Y:[-430,0],Z:[-510,0]};
+const RAPID=42000,JOGF=2000,SPMAX=12000;
+const RAP=[['F0',3],['25%',25],['50%',50],['100%',100]];
+/* Verktøy: L = lengde fra spindelnesen til spissen. parts = [radius, fra, til] målt opp fra spissen (til kollisjonssjekk). */
+const TOOLS={
+  1:{n:'PLANFRES Ø50',k:'T1 PLANFRES Ø50',D:50,L:70,cut:6,ap:4,type:'face',parts:[[25,0,35],[20,35,54],[31.75,54,70]]},
+  2:{n:'PINNEFRES Ø10',k:'T2 PINNEFRES Ø10',D:10,L:75,cut:22,ap:12,type:'end',parts:[[5,0,30],[17,30,40],[20,40,59],[31.75,59,75]]},
+  3:{n:'BOR Ø8,5',k:'T3 BOR Ø8,5',D:8.5,L:110,cut:45,ap:60,type:'drill',parts:[[4.25,0,65],[17,65,75],[20,75,94],[31.75,94,110]]}};
+/* Skrustikke og bord (W-koordinater, mm) */
+const BOX=[
+  {n:'den bevegelige bakken',x0:-25,x1:125,y0:-20,y1:0,z0:-50,z1:-15},
+  {n:'den faste bakken',x0:-25,x1:125,y0:60,y1:80,z0:-50,z1:-15},
+  {n:'den bevegelige delen av skrustikka',x0:-25,x1:125,y0:-60,y1:-20,z0:-80,z1:-25},
+  {n:'skrustikka',x0:-45,x1:145,y0:-100,y1:150,z0:-165,z1:-50},
+  {n:'den faste delen av skrustikka',x0:-45,x1:145,y0:80,y1:150,z0:-165,z1:-15},
+  {n:'bordet',x0:-1e4,x1:1e4,y0:-1e4,y1:1e4,z0:-400,z1:-165}];
+const SX=100,SY=60,TOP=1,BOT=-40,RES=0.5,NX=SX/RES,NY=SY/RES;
+const DEFAULT_PROG=`O2000 (BRAKETT 100X60 STAAL)
+(W = VENSTRE FREMRE HJORNE, OVERSIDEN)
+N10 G90 G17 G21 G40 G80
+N20 T1 M6 (PLANFRES D50)
+N30 G54 G0 X-30 Y15 S1200 M3
+N40 G43 H1 Z10 M8
+N50 G1 Z0 F400
+N60 X130
+N70 G0 Y45
+N80 G1 X-30
+N90 G0 Z50 M9
+N100 T2 M6 (PINNEFRES D10)
+N110 G54 G0 X15 Y30 S3000 M3
+N120 G43 H2 Z5 M8
+N130 G1 Z-3 F100
+N140 X45 F300
+N150 Y25
+N160 X15
+N170 Y35
+N180 X45
+N190 Y30
+N200 G0 Z5
+N210 X75
+N220 G1 Z-3 F100
+N230 X82 F300
+N240 G3 X68 R7
+N250 G3 X82 R7
+N260 G1 X75
+N270 G0 Z50 M9
+N280 T3 M6 (BOR D8.5)
+N290 G54 G0 X8 Y10 S1500 M3
+N300 G43 H3 Z10 M8
+N310 G98 G81 Z-15 R2 F120
+N320 X92
+N330 Y50
+N340 X8
+N350 G80 G0 Z50 M9
+N360 M5
+N370 G91 G28 Z0
+N380 G90
+N390 M30`;
+
+let H=new Float32Array(NX*NY).fill(TOP),hDirty=true;
+const colMax=new Float32Array(NX),colMin=new Float32Array(NX);
+const S={estop:true,alarms:[],log:[],mode:'JOG',inc:0.01,
+  mach:{X:-110,Y:-100,Z:-240},ref:{X:false,Y:false,Z:false},refOrder:[],
+  sp:{dir:0,rpm:0,ov:100},cool:false,tool:1,nextT:1,atc:0,rapIdx:1,feedOv:100,
+  doorOpen:false,single:false,run:null,hold:false,
+  modal:{mot:0,abs:90,F:0,S:0,h:0,cyc:0,ret:98,R:2,Zc:0,initZ:0},
+  jog:null,homing:null,cut:0,actFeed:0,moving:{X:0,Y:0,Z:0},load:{S:0,X:0,Y:0,Z:0},
+  task:{reset:false,mdiT2:false,inc:false,prog:false,prog5:false},done:[false,false,false,false,false,false,false],
+  sim:1,msg:'',msgT:0,page:'task',trace:[],rest:null,progRuns:0};
+const now=()=>new Date();
+S.alarms.push({code:'NØDSTOPP',txt:'Nødstopp er aktivert',t:now()});S.log.push(S.alarms[0]);
+
+let progText=DEFAULT_PROG;
+try{const s=localStorage.getItem('vcn-sim-prog');if(s)progText=s;}catch(e){}
+const saveProg=()=>{try{localStorage.setItem('vcn-sim-prog',progText);}catch(e){}};
+
+const T=()=>TOOLS[S.tool];
+const hLen=()=>S.modal.h&&TOOLS[S.modal.h]?TOOLS[S.modal.h].L:0;
+/* Posisjon i W-koordinater: X, Y og Z (Z = spissen når G43 er på, ellers spindelnesen) */
+const cur=()=>({X:S.mach.X-G54.X,Y:S.mach.Y-G54.Y,Z:S.mach.Z-G54.Z-hLen()});
+const tip=()=>({x:S.mach.X-G54.X,y:S.mach.Y-G54.Y,z:S.mach.Z-G54.Z-(S.atc>0&&S.atcEmpty?0:T().L)});
+function say(t){S.msg=t;S.msgT=6;}
+function alarm(code,txt){
+  if(S.alarms.some(a=>a.txt===txt))return;
+  const a={code,txt,t:now()};S.alarms.push(a);S.log.unshift(a);if(S.log.length>40)S.log.pop();
+  S.jog=null;S.homing=null;S.run=null;S.hold=false;
+  if(/KOLLISJON|OVERBELAST|NØDSTOPP|DØR/.test(code)){S.sp.dir=0;S.cool=false;}
+  releaseJogKeys();
+}
+
+/* ---------- geometri og kollisjon ---------- */
+const hAt=(i,j)=>H[i*NY+j];
+function circRect(cx,cy,r,b){const dx=Math.max(b.x0-cx,0,cx-b.x1),dy=Math.max(b.y0-cy,0,cy-b.y1);return dx*dx+dy*dy<r*r-1e-6;}
+function stockMaxIn(cx,cy,r){
+  let m=-1e9;const i0=Math.max(0,Math.floor((cx-r)/RES)),i1=Math.min(NX-1,Math.ceil((cx+r)/RES)),j0=Math.max(0,Math.floor((cy-r)/RES)),j1=Math.min(NY-1,Math.ceil((cy+r)/RES));
+  for(let i=i0;i<=i1;i++){const dx=(i+.5)*RES-cx;for(let j=j0;j<=j1;j++){const dy=(j+.5)*RES-cy;if(dx*dx+dy*dy<=r*r){const h=H[i*NY+j];if(h>m)m=h;}}}
+  return m;
+}
+const g43tip=()=>S.modal.h?'':' Glemte du G43 H (verktøylengde)?';
+function engage(p,rapid,lateral){
+  const t=T();if(S.atcEmpty)return true;
+  const x=p.x,y=p.y,z=p.z,r=t.D/2;
+  // holder og spindel mot skrustikke og bord
+  for(const [pr,a,b] of t.parts){const z0=z+a,z1=z+b;
+    for(const bx of BOX)if(z0<bx.z1-1e-6&&z1>bx.z0&&circRect(x,y,pr,bx)){alarm('KOLLISJON',(a?'Verktøyholderen':'Verktøyet')+` traff ${bx.n}.`+(a?'':g43tip()));return false;}
+    if(a>=t.cut&&z0<TOP&&x+pr>0&&x-pr<SX&&y+pr>0&&y-pr<SY&&stockMaxIn(x,y,pr)>z0+1e-4){alarm('KOLLISJON','Verktøyholderen traff emnet – verktøyet stikker ikke langt nok ut for denne dybden');return false;}
+  }
+  if(z>=TOP-1e-6||x+r<=0||x-r>=SX||y+r<=0||y-r>=SY)return true;
+  const i0=Math.max(0,Math.floor((x-r)/RES)),i1=Math.min(NX-1,Math.ceil((x+r)/RES)),j0=Math.max(0,Math.floor((y-r)/RES)),j1=Math.min(NY-1,Math.ceil((y+r)/RES));
+  const drill=t.type==='drill',r2=r*r;let depth=0;
+  for(let i=i0;i<=i1;i++){const dx=(i+.5)*RES-x;for(let j=j0;j<=j1;j++){const dy=(j+.5)*RES-y,d2=dx*dx+dy*dy;if(d2>r2)continue;
+    const lim=drill?z+Math.sqrt(d2)*0.6:z,h=H[i*NY+j];if(h>lim+1e-4&&h-lim>depth)depth=h-lim;}}
+  if(depth<=5e-4)return true;
+  if(rapid){alarm('KOLLISJON','Hurtiggang (G0) inn i emnet.'+g43tip());return false;}
+  if(S.sp.rpm<20){alarm('KOLLISJON','Verktøyet traff emnet mens spindelen sto stille. Start spindelen med M3 først.');return false;}
+  if(depth>t.cut+1e-3){alarm('KOLLISJON',`Skaftet traff emnet – ${depth.toFixed(1)} mm er dypere enn eggen på ${t.n} (${t.cut} mm).`+g43tip());return false;}
+  if(drill&&lateral&&depth>0.3){alarm('OVERBELASTNING','Boret ble kjørt sideveis i materialet. Et bor skal bare gå rett ned (Z).');return false;}
+  if(!drill&&depth>t.ap+1e-3){alarm('OVERBELASTNING',`Skjæredybde ${depth.toFixed(1)} mm er for mye for ${t.n} (maks ${t.ap} mm i ett kutt).`+g43tip());return false;}
+  for(let i=i0;i<=i1;i++){const dx=(i+.5)*RES-x;for(let j=j0;j<=j1;j++){const dy=(j+.5)*RES-y,d2=dx*dx+dy*dy;if(d2>r2)continue;
+    const lim=drill?z+Math.sqrt(d2)*0.6:z,k=i*NY+j;if(H[k]>lim)H[k]=lim;}}
+  hDirty=true;S.cut=Math.max(S.cut,depth);
+  return true;
+}
+/* p = programmert posisjon (X, Y, Z med lengdekompensasjon) */
+function place(p,rapid,lateral){
+  const m={X:p.X+G54.X,Y:p.Y+G54.Y,Z:p.Z+hLen()+G54.Z};
+  for(const ax of ['X','Y','Z']){const L=LIM[ax];if(m[ax]<L[0]-1e-6||m[ax]>L[1]+1e-6){alarm('SLAGLENGDE',`Akse ${ax}${m[ax]>L[1]?'+':'−'}: programvare-endebryter nådd`);return false;}}
+  S.mach.X=m.X;S.mach.Y=m.Y;S.mach.Z=m.Z;
+  return engage(tip(),rapid,lateral);
+}
+const dist=(a,b)=>Math.hypot(b.X-a.X,b.Y-a.Y,b.Z-a.Z);
+function travel(a,b,rapid){
+  const d=dist(a,b),n=Math.max(1,Math.ceil(d/0.25)),lat=Math.abs(b.X-a.X)+Math.abs(b.Y-a.Y)>1e-6;
+  for(let k=1;k<=n;k++){const f=k/n;if(!place({X:a.X+(b.X-a.X)*f,Y:a.Y+(b.Y-a.Y)*f,Z:a.Z+(b.Z-a.Z)*f},rapid,lat))return false;}
+  S.moving.X+=Math.abs(b.X-a.X);S.moving.Y+=Math.abs(b.Y-a.Y);S.moving.Z+=Math.abs(b.Z-a.Z);
+  addTrace(rapid);return true;
+}
+function addTrace(rapid){
+  if(S.atcEmpty)return;const p=tip(),l=S.trace[S.trace.length-1];
+  if(l&&l.rapid===rapid&&Math.hypot(l.x-p.x,l.y-p.y,l.z-p.z)<0.3)return;
+  S.trace.push({x:p.x,y:p.y,z:p.z,rapid});if(S.trace.length>8000)S.trace.splice(0,1000);
+}
+
+/* ---------- NC-tolker ---------- */
+function parse(text){
+  const out=[];
+  text.split(/\r?\n/).forEach((raw,li)=>{
+    const s=raw.replace(/\(.*?\)/g,'').replace(/;.*$/,'').toUpperCase().trim();
+    if(!s||s==='%'||/^O\d+$/.test(s))return;
+    const re=/([A-Z])\s*([+-]?\d*\.?\d+)/g,words=[];let m;
+    while((m=re.exec(s)))words.push([m[1],parseFloat(m[2])]);
+    if(s.replace(re,'').trim())throw new Error(`Linje ${li+1}: kan ikke lese «${raw.trim()}»`);
+    out.push({li,raw:raw.trim(),words});
+  });
+  return out;
+}
+function loadBlock(b){
+  const q=S.run.q,v={},gs=[],ms=[],M=S.modal;
+  for(const [L,val] of b.words){
+    if(L==='G')gs.push(Math.round(val*10)/10);
+    else if(L==='M')ms.push(val);
+    else if('XYZIJRFSTHPN'.includes(L))v[L]=val;
+    else throw new Error(`adressen ${L} støttes ikke i simulatoren`);
+  }
+  let home=false,dwell=false,cycNew=false;
+  for(const g of gs){
+    if(g<=3)M.mot=g;
+    else if(g===4)dwell=true;else if(g===28)home=true;
+    else if(g===90||g===91)M.abs=g;
+    else if(g===43){if(v.H==null)throw new Error('G43 trenger H (f.eks. G43 H1)');if(!TOOLS[v.H])throw new Error(`H${v.H} finnes ikke i verktøydataene (H1–H3)`);M.h=v.H;}
+    else if(g===49)M.h=0;
+    else if(g===81){M.cyc=81;cycNew=true;}
+    else if(g===80)M.cyc=0;
+    else if(g===98||g===99)M.ret=g;
+    else if([17,21,40,54,94].includes(g)){}
+    else if(g===41||g===42)throw new Error(`G${g} (radiuskompensasjon) er ikke med i denne simulatoren`);
+    else throw new Error(`G${g} støttes ikke`);
+  }
+  for(const m of ms)if(![0,1,3,4,5,6,8,9,30].includes(m))throw new Error(`M${m} støttes ikke`);
+  if(v.H!=null&&!gs.includes(43))throw new Error('H brukes sammen med G43');
+  if(v.F!=null)M.F=v.F;
+  if(v.S!=null)M.S=Math.min(v.S,SPMAX);
+  if(v.T!=null){if(!TOOLS[v.T])throw new Error(`T${v.T} finnes ikke i magasinet (T1–T3)`);S.nextT=v.T;}
+  if(ms.includes(6))q.push({t:'tool',n:S.nextT});
+  for(const m of ms){if(m===3||m===4)q.push({t:'spin',dir:m===3?1:-1});if(m===8)q.push({t:'cool',on:true});}
+  const has=['X','Y','Z'].some(k=>v[k]!=null);
+  if(home){
+    const ax=['X','Y','Z'].filter(k=>v[k]!=null);if(!ax.length)ax.push('X','Y','Z');
+    if(M.abs===90&&ax.some(k=>v[k]))throw new Error('Bruk G91 G28 Z0 for å kjøre Z hjem');
+    ax.forEach(a=>q.push({t:'home',ax:a}));
+  }
+  else if(dwell)q.push({t:'dwell',s:v.P!=null?v.P/1000:(v.X??0)});
+  else if(M.cyc===81&&(has||cycNew)){
+    if(v.Z!=null)M.Zc=v.Z;if(v.R!=null)M.R=v.R;
+    if(cycNew)M.initZ=cur().Z;
+    if(M.Zc>=M.R)throw new Error('G81: Z (bunnen av hullet) må være lavere enn R');
+    if(!M.F)throw new Error('G81 trenger mating F');
+    if(v.X!=null||v.Y!=null||cycNew){
+      const c=cur(),xy={X:v.X??c.X,Y:v.Y??c.Y};
+      q.push({t:'move',to:{...xy,Z:c.Z},rapid:true},{t:'move',to:{...xy,Z:M.R},rapid:true,rel:'R'},{t:'move',to:{...xy,Z:M.Zc},rapid:false},{t:'move',to:{...xy,Z:M.ret===98?M.initZ:M.R},rapid:true,rel:'back'});
+    }
+  }
+  else if(has||(M.mot>=2&&(v.I!=null||v.J!=null)))q.push({t:'move',v,mot:M.mot,abs:M.abs});
+  for(const m of ms){if(m===5)q.push({t:'spin',dir:0});if(m===9)q.push({t:'cool',on:false});if(m===0||m===1)q.push({t:'pause'});if(m===30)q.push({t:'end'});}
+}
+function arcPts(a,b,v,cw){
+  let cx,cy;const dx=b.X-a.X,dy=b.Y-a.Y,d=Math.hypot(dx,dy);
+  if(v.R!=null){
+    const rad=Math.abs(v.R);if(d<1e-6)throw new Error('hel sirkel må programmeres med I og J');
+    if(rad<d/2-1e-3)throw new Error(`R${v.R} er for liten for buen`);
+    const h=Math.sqrt(Math.max(rad*rad-d*d/4,0)),mx=(a.X+b.X)/2,my=(a.Y+b.Y)/2;
+    let sg=cw?-1:1;if(v.R<0)sg=-sg;
+    cx=mx-sg*h*dy/d;cy=my+sg*h*dx/d;
+  }else if(v.I!=null||v.J!=null){cx=a.X+(v.I||0);cy=a.Y+(v.J||0);}
+  else throw new Error('G2/G3 trenger R eller I og J');
+  const rad=Math.hypot(a.X-cx,a.Y-cy),a0=Math.atan2(a.Y-cy,a.X-cx),a1=Math.atan2(b.Y-cy,b.X-cx);
+  if(Math.abs(Math.hypot(b.X-cx,b.Y-cy)-rad)>0.05)throw new Error('sluttpunktet ligger ikke på buen');
+  let sw=cw?a0-a1:a1-a0;while(sw<=1e-9)sw+=2*Math.PI;while(sw>2*Math.PI+1e-9)sw-=2*Math.PI;
+  const n=Math.max(8,Math.ceil(sw*rad/0.25)),pts=[];
+  for(let i=1;i<n;i++){const an=a0+(cw?-1:1)*sw*i/n;pts.push({X:cx+rad*Math.cos(an),Y:cy+rad*Math.sin(an),Z:a.Z+(b.Z-a.Z)*i/n});}
+  pts.push(b);return pts;
+}
+const targetRpm=()=>S.sp.dir?Math.min(S.modal.S*S.sp.ov/100,SPMAX):0;
+function step(a,budget){
+  switch(a.t){
+  case 'tool':{
+    if(a.ph==null){
+      if(!TOOLS[a.n]){alarm('PROGRAMFEIL',`T${a.n} finnes ikke i magasinet`);return 0;}
+      if(a.n===S.tool){a.done=true;return budget;}
+      S.sp.dir=0;a.ph=0;a.pts=[{...cur(),Z:-G54.Z-hLen()}];a.k=0;a.pos=cur();a.rapid=true;
+    }
+    if(a.ph===0){const r=walk(a,budget);if(a.done){a.done=false;a.ph=1;a.tm=2.4;S.atc=1;say(`Verktøyskift: T${S.tool} ut, T${a.n} inn`);return r;}return 0;}
+    a.tm-=budget;S.atcEmpty=a.tm<1.8&&a.tm>0.6;if(a.tm<1.2&&S.tool!==a.n)S.tool=a.n;
+    if(a.tm<=0){S.atc=0;S.atcEmpty=false;a.done=true;return -a.tm;}return 0;}
+  case 'spin':{
+    S.sp.dir=a.dir;if(!a.dir){a.done=true;return budget;}
+    const tr=targetRpm();if(tr<1){alarm('PROGRAMFEIL','Spindelstart uten turtall – programmer S før M3/M4');return 0;}
+    if(Math.abs(S.sp.rpm-tr)<tr*0.02+1){a.done=true;return budget;}return 0;}
+  case 'cool':S.cool=a.on;a.done=true;return budget;
+  case 'dwell':if(a.tm==null)a.tm=a.s;a.tm-=budget;if(a.tm<=0){a.done=true;return -a.tm;}return 0;
+  case 'pause':S.run.paused=true;a.done=true;say('Programstopp (M0/M1) – trykk CYCLE START for å fortsette');return 0;
+  case 'end':finishRun(true);return 0;
+  case 'home':
+    if(!a.pts){const c=cur();a.pts=[{...c,[a.ax]:a.ax==='Z'?-G54.Z-hLen():-G54[a.ax]}];a.rapid=true;a.k=0;a.pos=c;}
+    return walk(a,budget);
+  case 'move':{
+    if(!a.pts){
+      const c=cur();let t;
+      if(a.to){t=a.to;}
+      else{t={...c};const v=a.v;for(const k of ['X','Y','Z'])if(v[k]!=null)t[k]=a.abs===91?c[k]+v[k]:v[k];a.rapid=a.mot===0;}
+      a.pts=a.mot>=2?arcPts(c,t,a.v,a.mot===2):[t];a.k=0;a.pos=c;
+    }
+    return walk(a,budget);}
+  }
+  a.done=true;return budget;
+}
+function walk(a,budget){
+  let sp;
+  if(a.rapid)sp=RAPID*RAP[S.rapIdx][1]/100;
+  else{if(!S.modal.F)throw new Error('mating F er ikke programmert');sp=Math.min(S.modal.F*S.feedOv/100,RAPID);}
+  S.actFeed=sp;
+  const end=a.pts[a.pts.length-1],c=cur();
+  S.rest={X:end.X-c.X,Y:end.Y-c.Y,Z:end.Z-c.Z};
+  if(sp<=0)return 0;
+  let d=sp/60*budget;
+  while(d>1e-9){
+    const tg=a.pts[a.k],L=dist(a.pos,tg);
+    if(L<=d){
+      if(!travel(a.pos,tg,a.rapid))return 0;
+      a.pos=tg;d-=L;a.k++;
+      if(a.k>=a.pts.length){
+        a.done=true;S.rest=null;
+        if(a.ax){S.ref[a.ax]=true;if(!S.refOrder.includes(a.ax))S.refOrder.push(a.ax);}
+        return d/(sp/60);
+      }
+    }else{
+      const f=d/L,p={X:a.pos.X+(tg.X-a.pos.X)*f,Y:a.pos.Y+(tg.Y-a.pos.Y)*f,Z:a.pos.Z+(tg.Z-a.pos.Z)*f};
+      if(!travel(a.pos,p,a.rapid))return 0;a.pos=p;d=0;
+    }
+  }
+  return 0;
+}
+function finishRun(m30){
+  const R=S.run,src=R&&R.src;S.run=null;S.rest=null;
+  if(m30){
+    S.sp.dir=0;S.cool=false;
+    if(src==='MEM'&&S.mode==='MEM'){S.task.prog=true;
+      // oppgave 7: den firkantede lommen er 5 mm dyp
+      if(Math.abs(hAt(60,60)+5)<0.05&&Math.abs(hAt(20,60)+5)<0.05)S.task.prog5=true;}
+    say('Programslutt M30 – programmet er tilbakestilt');
+  }
+  else say(src==='MDI'?'MDI ferdig':'Programmet sluttet uten M30');
+  if(src==='MDI'&&S.tool===2&&R.mdiT)S.task.mdiT2=true;
+}
+function runTick(dt){
+  const R=S.run;if(!R||R.paused||S.hold||S.alarms.length)return;
+  let budget=dt,guard=0;
+  try{
+    while(budget>0&&S.run&&!S.run.paused&&guard++<200){
+      if(!R.cur){
+        if(!R.q.length){
+          if(R.loaded){R.loaded=false;R.idx++;if(S.single&&R.idx<R.blocks.length){R.paused=true;say('SINGLE BLOCK – trykk CYCLE START for neste blokk');return;}}
+          if(R.idx>=R.blocks.length){finishRun(false);return;}
+          const b=R.blocks[R.idx];
+          try{loadBlock(b);}catch(e){alarm('PROGRAMFEIL',`Linje ${b.li+1}: ${e.message}`);return;}
+          R.loaded=true;continue;
+        }
+        R.cur=R.q.shift();
+      }
+      budget=step(R.cur,budget);
+      if(!S.run)return;
+      if(R.cur&&R.cur.done)R.cur=null;
+    }
+  }catch(e){const b=R.blocks[R.idx];alarm('PROGRAMFEIL',`Linje ${b?b.li+1:'?'}: ${e.message}`);}
+}
+
+/* ---------- betjening ---------- */
+const manualModes=['JOG','RAPID','HOME','INC'];
+function blocked(){if(S.estop){say('Nødstopp er aktiv – slipp den og trykk RESET');return true;}if(S.alarms.length){say('Alarm aktiv – rett feilen og trykk RESET');return true;}return false;}
+function setMode(m,inc){
+  if(S.run){say('Program er aktivt – trykk RESET før du bytter modus');return;}
+  S.mode=m;if(inc)S.inc=inc;S.jog=null;S.homing=null;
+  if(m==='MDI')showPage('mdi');else if(m==='MEM')showPage('prog');
+  renderKeys();
+}
+function cycleStart(){
+  if(blocked())return;
+  if(S.doorOpen){say('Lukk døren før CYCLE START');return;}
+  if(S.mode!=='MEM'&&S.mode!=='MDI'){say('CYCLE START virker bare i MEMORY eller MDI');return;}
+  if(S.run){if(S.run.paused||S.hold){S.run.paused=false;S.hold=false;say('Fortsetter');}return;}
+  if(!S.ref.X||!S.ref.Y||!S.ref.Z){alarm('NULLPUNKT','X, Y og Z er ikke nullpunktkjørt – bruk HOME først');return;}
+  const text=S.mode==='MDI'?$('mdi').value:progText;
+  let blocks;try{blocks=parse(text);}catch(e){alarm('PROGRAMFEIL',e.message);return;}
+  if(!blocks.length){say('Programmet er tomt');return;}
+  S.run={src:S.mode==='MDI'?'MDI':'MEM',blocks,idx:0,q:[],cur:null,loaded:false,paused:false,mdiT:/T\s*0*2\b[^\n]*M\s*0*6\b|M\s*0*6\b[^\n]*T\s*0*2\b/i.test(text)};
+  if(S.run.src==='MEM'){S.trace=[];}
+  say(S.mode==='MDI'?'MDI startet':'Program O2000 startet');
+}
+function feedHold(){if(S.run&&!S.hold){S.hold=true;say('MATEHOLD – aksene står. Trykk CYCLE START for å fortsette');}else if(!S.run)say('Ingen program kjører');}
+function reset(){
+  if(S.estop){say('Slipp nødstoppen først');return;}
+  S.alarms=[];S.run=null;S.hold=false;S.jog=null;S.homing=null;S.sp.dir=0;S.cool=false;S.rest=null;
+  if(S.atc){S.atc=0;S.atcEmpty=false;}
+  S.modal.cyc=0;S.task.reset=true;say('RESET utført');
+}
+function toggleEstop(){
+  if(!S.estop){S.estop=true;S.sp.rpm=0;alarm('NØDSTOPP','Nødstopp er aktivert');}
+  else{S.estop=false;say('Nødstopp sluppet – trykk RESET');}
+}
+function toggleDoor(){
+  S.doorOpen=!S.doorOpen;
+  if(S.doorOpen&&(S.run&&!S.run.paused&&!S.hold||S.sp.rpm>0))alarm('DØR','Døren ble åpnet under drift – spindel og akser stoppet');
+  else say(S.doorOpen?'Døren er åpen':'Døren er lukket');
+}
+function manSpin(dir){
+  if(dir&&blocked())return;
+  if(S.run){say('Program kjører – spindelen styres av programmet');return;}
+  if(dir&&S.doorOpen){say('Lukk døren før spindelstart');return;}
+  if(dir&&!manualModes.includes(S.mode)){say('Manuell spindelstart virker i JOG, RAPID, HOME og ×-modus');return;}
+  if(dir&&S.modal.S<=0){S.modal.S=1000;say('Ingen S programmert – starter med 1000 min⁻¹');}
+  S.sp.dir=dir;
+}
+function jogStart(ax,dir){
+  if(blocked())return false;
+  if(S.run){say('Program er aktivt – trykk RESET først');return false;}
+  if(S.mode==='HOME'){
+    if(ax!=='Z'&&!S.ref.Z)say('Tips: kjør Z hjem først, så verktøyet kommer opp og klar av skrustikka');
+    S.homing=ax;return true;
+  }
+  if(S.mode==='JOG'||S.mode==='RAPID'){S.jog={ax,dir};return true;}
+  if(S.mode==='INC'){const c=cur(),t={...c};t[ax]=Math.round((c[ax]+dir*S.inc)*1e4)/1e4;S.task.inc=true;travel(c,t,false);return false;}
+  say('Velg JOG, RAPID, ×-steg eller HOME for å bruke aksetastene');return false;
+}
+function manualTick(dt){
+  if(S.jog){
+    const {ax,dir}=S.jog,sp=S.mode==='RAPID'?RAPID*RAP[S.rapIdx][1]/100:JOGF*S.feedOv/100;
+    S.actFeed=sp;const d=sp/60*dt*dir;
+    if(d){const c=cur(),t={...c};t[ax]+=d;if(!travel(c,t,S.mode==='RAPID'))S.jog=null;}
+  }
+  if(S.homing){
+    const ax=S.homing,sp=RAPID*RAP[S.rapIdx][1]/100/60*dt,m=S.mach[ax],nm=Math.abs(m)<=sp?0:m-Math.sign(m)*sp;
+    const c=cur(),t={...c};t[ax]+=nm-m;
+    if(travel(c,t,true)&&nm===0){S.mach[ax]=0;S.ref[ax]=true;if(!S.refOrder.includes(ax))S.refOrder.push(ax);S.homing=null;say(`${ax} er nullpunktkjørt`);}
+  }
+}
+
+/* ---------- UI ---------- */
+const dro=$('dro'),cells={};
+['X','Y','Z'].forEach(ax=>{const d=document.createElement('div');d.className='ax';
+  d.innerHTML=`<span class="l">${ax}<i class="dot"></i></span><span class="v">0.000</span><span class="m"><span>MASKIN <b></b></span><span>REST <b></b></span></span>`;
+  dro.appendChild(d);cells[ax]={dot:d.querySelector('.dot'),v:d.querySelector('.v'),m:d.querySelectorAll('.m b')[0],r:d.querySelectorAll('.m b')[1]};});
+const PAGES={pos:'POSISJON',prog:'PROGRAM',mdi:'MDI',tool:'VERKTØY',wpc:'NULLPUNKT',alarm:'ALARM',task:'OPPGAVER'};
+function showPage(p){
+  S.page=p;for(const id in PAGES)$('pg-'+id).hidden=id!==p;
+  document.querySelectorAll('#softkeys [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+  $('pageTitle').textContent=PAGES[p];
+  if(p==='prog')renderProg(true);if(p==='alarm')renderAlarm();if(p==='task')renderTasks();if(p==='tool')renderTools();
+}
+const modeName=()=>S.mode==='INC'?`STEG ×${String(S.inc).replace('.',',')} mm`:{MEM:'MEMORY',MDI:'MDI',JOG:'JOG',RAPID:'RAPID',HOME:'HOME'}[S.mode];
+function renderKeys(){
+  document.querySelectorAll('.key.mode').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode&&(!b.dataset.inc||+b.dataset.inc===S.inc)));
+  $('kSingle').classList.toggle('on',S.single);$('modeTitle').textContent=modeName();
+}
+const knobAngle=(i,n,span)=>-span/2+span*i/(n-1);
+function renderKnobs(){
+  $('knRapid').style.setProperty('--a',knobAngle(S.rapIdx,RAP.length,240)+'deg');$('vRapid').textContent=RAP[S.rapIdx][0];
+  $('knFeed').style.setProperty('--a',knobAngle(S.feedOv/10,16,270)+'deg');$('vFeed').textContent=S.feedOv+'%';
+  $('vSpOv').textContent=S.sp.ov+'%';
+}
+let editing=false,lastHL=-2;
+function renderProg(force){
+  $('plist').hidden=editing;$('prog').hidden=!editing;$('btnEdit').textContent=editing?'FERDIG':'REDIGER';
+  if(editing)return;
+  const hl=S.run&&S.run.src==='MEM'&&S.run.blocks[S.run.idx]?S.run.blocks[S.run.idx].li:-1;
+  if(!force&&hl===lastHL)return;lastHL=hl;
+  const pl=$('plist');pl.innerHTML='';
+  progText.split(/\r?\n/).forEach((l,i)=>{const d=document.createElement('div');d.textContent=l||' ';if(i===hl)d.className='cur';else if(/^\s*\(/.test(l))d.className='c';pl.appendChild(d);});
+  const c=pl.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'});
+}
+function renderTools(){
+  const tb=$('ttb');tb.innerHTML='';
+  for(const n in TOOLS){const t=TOOLS[n],tr=document.createElement('tr');if(+n===S.tool)tr.className='on';
+    tr.innerHTML=`<td>T${n}${+n===S.tool?' ◂':''}</td><td>${t.n.replace(/ Ø.*/,'')}</td><td class="n">${String(t.D).replace('.',',')}</td><td class="n">H${n} = ${t.L.toFixed(3)}</td><td class="n">${t.type==='drill'?'–':t.ap+' mm'}</td>`;tb.appendChild(tr);}
+}
+function renderAlarm(){
+  const el=$('alist');el.innerHTML='';
+  if(!S.log.length){el.innerHTML='<div>Ingen alarmer.</div>';return;}
+  S.log.forEach(a=>{const d=document.createElement('div');if(!S.alarms.includes(a))d.className='old';
+    d.innerHTML='<b></b><span></span><time></time>';d.children[0].textContent=a.code;d.children[1].textContent=a.txt;d.children[2].textContent=a.t.toLocaleTimeString('nb-NO');el.appendChild(d);});
+}
+const TASKS=[
+  ['Klargjør maskinen','Trykk på nødstoppen for å slippe den. Trykk deretter RESET for å kvittere alarmen.'],
+  ['Nullpunktkjør Z, X og Y','Velg HOME. Trykk Z+ og vent til Z står helt oppe. Trykk så X og Y. Z går alltid først, så verktøyet kommer opp og klar av skrustikka og emnet.'],
+  ['Bytt til pinnefresen i MDI','Velg MDI og skriv T2 M6. Lukk døren og trykk CYCLE START. Z går opp, og verktøyveksleren setter T2 (pinnefres Ø10) i spindelen.'],
+  ['Kjør over nullpunktet W','Velg JOG og kjør verktøyet nær det venstre, fremre hjørnet av emnet. Velg så ×0,1 og ×0,01, og trykk X og Y til skjermen viser X 0.000 og Y 0.000.'],
+  ['Start spindelen i MDI','Velg MDI og skriv S3000 M3. Lukk døren og trykk CYCLE START. Spindelen skal gå 3000 min⁻¹ med 100 % spindeloverstyring.'],
+  ['Kjør program O2000','Åpne PROGRAM og les gjennom. Velg MEMORY, sett hurtiggang til 25 % og slå på SINGLE for de første blokkene. Hold hånden ved MATEHOLD. Kjør programmet helt til M30.'],
+  ['Gjør lommen dypere','Den firkantede lommen er 3 mm dyp. Trykk REDIGER og endre N130 til G1 Z-5 F100. Trykk NYTT RÅEMNE, velg MEMORY og kjør til M30. Simulatoren måler dybden i lommen.'],
+];
+function checkTasks(){
+  const c=cur(),c4=S.ref.X&&S.ref.Y&&S.ref.Z;
+  const v=[S.task.reset&&!S.estop&&!S.alarms.length,
+    c4&&S.refOrder[0]==='Z',
+    S.task.mdiT2,
+    S.task.inc&&S.mode==='INC'&&Math.abs(c.X)<0.0005&&Math.abs(c.Y)<0.0005,
+    (!S.run||S.run.src==='MDI')&&S.sp.dir===1&&S.sp.ov===100&&Math.round(S.sp.rpm)===3000,
+    S.task.prog,S.task.prog5];
+  let ch=false;v.forEach((x,i)=>{if(x&&!S.done[i]){S.done[i]=true;ch=true;say(`Oppgave ${i+1} fullført`);}});
+  if(ch&&S.page==='task')renderTasks();
+  if(!S.done[1]&&c4&&S.refOrder[0]!=='Z'&&!S.warnedOrder){S.warnedOrder=true;say('X eller Y ble kjørt hjem før Z. Prøv igjen med Z først for å få oppgave 2.');S.ref.X=S.ref.Y=S.ref.Z=false;S.refOrder=[];}
+}
+function renderTasks(){
+  const el=$('tasks'),n=S.done.filter(Boolean).length,cu=S.done.indexOf(false);
+  el.innerHTML=`<div class="prog">${n} AV ${TASKS.length} FULLFØRT</div>`;
+  TASKS.forEach(([t,d],i)=>{const x=document.createElement('div');x.className='t'+(S.done[i]?' done':'')+(i===cu?' cur':'');x.title='Klikk for å vise eller skjule forklaringen';x.onclick=()=>x.classList.toggle('open');x.innerHTML=`<span class="n">${S.done[i]?'✓':i+1}</span><div><h4></h4><p></p></div>`;x.querySelector('h4').textContent=t;x.querySelector('p').textContent=d;el.appendChild(x);});
+}
+const f3=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
+function renderScreen(){
+  const c=cur(),rest=S.rest||{};
+  for(const ax of ['X','Y','Z']){const k=cells[ax];k.dot.classList.toggle('on',S.ref[ax]);k.v.textContent=f3(c[ax]);k.m.textContent=f3(S.mach[ax]);k.r.textContent=rest[ax]!=null?f3(rest[ax]):'0.000';}
+  $('iTool').textContent=S.atcEmpty?'SKIFTER …':T().k;
+  $('iRpm').textContent=`${Math.round(S.sp.rpm)} min⁻¹ ${S.sp.dir<0?'↺':S.sp.dir>0?'↻':''}`;
+  $('iFeed').textContent=`${Math.round(S.actFeed)} mm/min`;
+  const R=S.run,M=S.modal;
+  $('progTitle').textContent=R?(R.src==='MDI'?'MDI':'O2000'):'O2000';
+  if(S.page==='pos'){
+    const b=R&&R.blocks[R.idx],nw=b&&b.words.find(x=>x[0]==='N');
+    $('iProg').textContent=R?(R.src==='MDI'?'MDI':'O2000'):'O2000';
+    $('iBlk').textContent=b?(nw?'N'+nw[1]:'L'+(b.li+1)):'–';
+    $('iCur').textContent=b?b.raw:'–';$('iNext').textContent=R&&R.blocks[R.idx+1]?R.blocks[R.idx+1].raw:'–';
+    $('iModal').textContent=`G0${M.mot} G17 G${M.abs} G94 G54 ${M.h?'G43':'G49'} G${M.cyc||80} G${M.ret}`;
+    $('iH').textContent=M.h?`G43 H${M.h} = ${TOOLS[M.h].L.toFixed(3)}`:'AV (G49)';
+    $('iCool').textContent=S.cool?'PÅ (M8)':'AV (M9)';$('iS').textContent=`S${M.S} · F${M.F}`;
+    $('iOv').textContent=`G0 ${RAP[S.rapIdx][0]} · F ${S.feedOv}% · S ${S.sp.ov}%`;
+    for(const a of ['S','X','Y','Z'])$('l'+a).style.width=Math.min(100,S.load[a])+'%';
+  }
+  $('sClock').textContent=now().toLocaleTimeString('nb-NO');
+  const msg=$('msg');
+  if(S.alarms.length){const a=S.alarms[S.alarms.length-1];msg.textContent=`ALARM · ${a.code} · ${a.txt}`;msg.className='msg al';}
+  else{msg.textContent=S.msgT>0?S.msg:(S.run?(S.hold?'MATEHOLD':S.run.paused?'Venter på CYCLE START':'Program kjører'):'Klar');msg.className='msg';}
+  $('modeTitle').textContent=modeName();
+  $('kEstop').classList.toggle('down',S.estop);$('estopTxt').textContent=S.estop?'LÅST':'';
+  $('doorState').textContent=S.doorOpen?'ÅPEN':'LUKKET';$('doorState').className='state '+(S.doorOpen?'open':'closed');
+  $('kDoor').textContent=S.doorOpen?'LUKK':'ÅPNE';
+  $('spF').classList.toggle('on',S.sp.dir===1);$('spR').classList.toggle('on',S.sp.dir===-1);$('kCool').classList.toggle('on',S.cool);
+  $('kStart').classList.toggle('lit',!!(S.run&&!S.run.paused&&!S.hold));
+  if(S.page==='prog')renderProg(false);
+  if(S.page==='tool'&&S.lastTool!==S.tool){S.lastTool=S.tool;renderTools();}
+}
+
+/* ---------- grafikk: arbeidsrommet forfra (X–Z) og ovenfra (X–Y), europeisk projeksjon ---------- */
+const cv=$('cv'),ctx=cv.getContext('2d');
+const INK='#14181d',LINE='#3d454c';
+let view={x0:-38,x1:138,z0:-72,z1:100,y0:-32,y1:92},spinPh=0;
+const off=document.createElement('canvas');off.width=NX;off.height=NY;const octx=off.getContext('2d'),img=octx.createImageData(NX,NY);
+function fitView(dt){
+  const p=tip(),L=T().L;
+  let x0=-38,x1=138,z0=-72,z1=Math.min(Math.max(60,p.z+L+20),100),y0=-32,y1=92;
+  x0=Math.min(x0,p.x-45);x1=Math.max(x1,p.x+45);y0=Math.min(y0,p.y-40);y1=Math.max(y1,p.y+40);
+  const k=1-Math.exp(-dt*4);for(const [a,b] of [['x0',x0],['x1',x1],['z0',z0],['z1',z1],['y0',y0],['y1',y1]])view[a]+=(b-view[a])*k;
+}
+function rebuildStock(){
+  for(let i=0;i<NX;i++){let mx=-1e9,mn=1e9;for(let j=0;j<NY;j++){const h=H[i*NY+j];if(h>mx)mx=h;if(h<mn)mn=h;}colMax[i]=mx;colMin[i]=mn;}
+  const d=img.data;
+  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){
+    const h=H[i*NY+j],o=((NY-1-j)*NX+i)*4;let r,g,b;
+    if(h>=TOP-1e-3){r=205;g=196;b=180;}            // råflate
+    else{const t=Math.min(1,Math.max(0,-h/16));r=226-t*80;g=231-t*76;b=236-t*70;} // bearbeidet: mørkere jo dypere
+    const nb=[[i-1,j],[i+1,j],[i,j-1],[i,j+1]];let edge=false;
+    for(const [a,c] of nb){if(a<0||c<0||a>=NX||c>=NY)continue;if(H[a*NY+c]-h>0.15){edge=true;break;}}
+    if(edge){r=45;g=52;b=58;}
+    d[o]=r;d[o+1]=g;d[o+2]=b;d[o+3]=255;
+  }
+  octx.putImageData(img,0,0);hDirty=false;
+}
+/* Felles pil (fast regel): symmetrisk spiss (11 × 8) i enden, linja stopper ved basen, spissen følger tangenten */
+function pilSpiss(tx,ty,ux,uy,f,L=11,B=8){const bx=tx-ux*L,by=ty-uy*L,nx=-uy*B/2,ny=ux*B/2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(bx+nx,by+ny);ctx.lineTo(bx-nx,by-ny);ctx.closePath();ctx.fillStyle=f;ctx.fill();}
+function pilLinje(x1,y1,x2,y2,f,w=1.4){const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;ctx.strokeStyle=f;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-ux*10,y2-uy*10);ctx.stroke();pilSpiss(x2,y2,ux,uy,f);}
+function pilBue(cx,cy,rx,ry,a0,a1,f,w=1.4){
+  const P=g=>[cx+rx*Math.cos(g*Math.PI/180),cy+ry*Math.sin(g*Math.PI/180)],s=Math.sign(a1-a0),[tx,ty]=P(a1);
+  let ab=a1;while(Math.abs(ab-a0)>1&&Math.hypot(P(ab)[0]-tx,P(ab)[1]-ty)<10)ab-=s*.5;
+  ctx.strokeStyle=f;ctx.lineWidth=w;ctx.beginPath();for(let g=a0;s>0?g<=ab:g>=ab;g+=s*2){const [x,y]=P(g);g===a0?ctx.moveTo(x,y):ctx.lineTo(x,y);}const [x1,y1]=P(ab);ctx.lineTo(x1,y1);ctx.stroke();
+  const d=Math.hypot(tx-x1,ty-y1);pilSpiss(tx,ty,(tx-x1)/d,(ty-y1)/d,f);
+}
+function wSym(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#fff';ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,6,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle=INK;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,6,-Math.PI/2,0);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,6,Math.PI/2,Math.PI);ctx.closePath();ctx.fill();ctx.restore();}
+function lab(t,x,y,al='left',c=INK,sz=12,wt=600,bg){ctx.font=`${wt} ${sz}px "Barlow Condensed","Arial Narrow",sans-serif`;ctx.textAlign=al;ctx.textBaseline='middle';
+  if(bg){const w=ctx.measureText(t).width,x0=al==='right'?x-w:al==='center'?x-w/2:x;ctx.fillStyle=bg;ctx.fillRect(x0-4,y-sz*.65,w+8,sz*1.3);}ctx.fillStyle=c;ctx.fillText(t,x,y);}
+function grad(x0,y0,x1,y1,st){const g=ctx.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>g.addColorStop(o,c));return g;}
+function draw(){
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,Hh=cv.clientHeight;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(Hh*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);
+  if(hDirty)rebuildStock();
+  const v=view,xr=v.x1-v.x0,zr=v.z1-v.z0,yr=v.y1-v.y0,gap=10;
+  const s=Math.min((W-16)/xr,(Hh-gap-36)/(zr+yr));
+  const ox=(W-xr*s)/2,Hf=zr*s+18,Ht=Hh-Hf-gap;
+  const X=x=>ox+(x-v.x0)*s,Zs=z=>18+(v.z1-z)*s,Ys=y=>Hf+gap+8+(v.y1-y)*s;
+  const p=tip(),t=T();
+  /* ===== FORFRA ===== */
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,Hf);ctx.clip();
+  ctx.fillStyle='#f4f6f9';ctx.fillRect(0,0,W,Hf);
+  ctx.strokeStyle='#e4e9ef';ctx.lineWidth=1;ctx.beginPath();
+  for(let x=Math.ceil(v.x0/10)*10;x<v.x1;x+=10){ctx.moveTo(X(x),0);ctx.lineTo(X(x),Hf);}for(let z=Math.ceil(v.z0/10)*10;z<v.z1;z+=10){ctx.moveTo(0,Zs(z));ctx.lineTo(W,Zs(z));}ctx.stroke();
+  const rectF=(x0,x1,z0,z1,fill,st=LINE)=>{ctx.fillStyle=fill;ctx.fillRect(X(x0),Zs(z1),(x1-x0)*s,(z1-z0)*s);ctx.strokeStyle=st;ctx.lineWidth=1.1;ctx.strokeRect(X(x0),Zs(z1),(x1-x0)*s,(z1-z0)*s);};
+  // bord med T-spor (sporene går langs X)
+  rectF(v.x0-50,v.x1+50,-215,-165,grad(0,Zs(-165),0,Zs(-215),[[0,'#a7b0b8'],[1,'#7f8991']]));
+  ctx.strokeStyle='#5d666e';ctx.beginPath();ctx.moveTo(0,Zs(-170));ctx.lineTo(W,Zs(-170));ctx.stroke();
+  // skrustikke: fot, hus, bevegelig bakke med bakkeplate, skrue
+  rectF(-60,160,-165,-150,'#7b858d');
+  rectF(-45,145,-150,-50,grad(X(-45),0,X(145),0,[[0,'#6f7981'],[.45,'#98a2aa'],[1,'#6a737b']]));
+  rectF(-25,125,-80,-50,grad(0,Zs(-50),0,Zs(-80),[[0,'#9aa4ac'],[1,'#7b858d']]));
+  rectF(-25,125,-50,-15,grad(0,Zs(-15),0,Zs(-50),[[0,'#b0b8bf'],[1,'#8e979f']]));
+  for(const bx of [10,90]){ctx.beginPath();ctx.arc(X(bx),Zs(-32),4*s,0,7);ctx.fillStyle='#6f7880';ctx.fill();ctx.strokeStyle=LINE;ctx.stroke();ctx.beginPath();ctx.arc(X(bx),Zs(-32),2*s,0,7);ctx.fillStyle='#3d454c';ctx.fill();}
+  ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6,xx=X(50)+12*s*Math.cos(a),yy=Zs(-105)+12*s*Math.sin(a);k?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.closePath();ctx.fillStyle='#545d65';ctx.fill();ctx.strokeStyle=INK;ctx.stroke();
+  ctx.beginPath();ctx.arc(X(50),Zs(-105),5*s,0,7);ctx.strokeStyle='#2b3035';ctx.stroke();
+  // emnet: synlig over bakkene, silhuett per kolonne (ett helt stykke, avsatser blir loddrette streker)
+  ctx.beginPath();ctx.moveTo(X(0),Zs(-15));
+  for(let i=0;i<NX;i++){ctx.lineTo(X(i*RES),Zs(colMax[i]));ctx.lineTo(X((i+1)*RES),Zs(colMax[i]));}
+  ctx.lineTo(X(SX),Zs(-15));ctx.closePath();
+  ctx.fillStyle=grad(0,Zs(TOP),0,Zs(-15),[[0,'#d3d9df'],[1,'#b4bdc6']]);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.3;ctx.stroke();
+  // skjulte kanter: bunnen av lommer/hull (strekpunkt), og emnet bak bakken
+  ctx.setLineDash([5,3]);ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();
+  let on=false;
+  for(let i=0;i<NX;i++){const hid=colMin[i]<colMax[i]-0.2;
+    if(hid){const zx=Zs(Math.max(colMin[i],-15));if(!on){ctx.moveTo(X(i*RES),Zs(colMax[i]));ctx.lineTo(X(i*RES),zx);on=true;}else ctx.lineTo(X(i*RES),zx);ctx.lineTo(X((i+1)*RES),zx);}
+    else if(on){ctx.lineTo(X(i*RES),Zs(colMax[i]));on=false;}}
+  if(on)ctx.lineTo(X(SX),Zs(colMax[NX-1]));
+  ctx.moveTo(X(0),Zs(-15));ctx.lineTo(X(0),Zs(BOT));ctx.lineTo(X(SX),Zs(BOT));ctx.lineTo(X(SX),Zs(-15));
+  ctx.stroke();ctx.setLineDash([]);
+  // bane
+  const trace=(fx,fy)=>{for(let i=1;i<S.trace.length;i++){const a=S.trace[i-1],b=S.trace[i];ctx.strokeStyle=b.rapid?'#e03131':'#1c6fd1';ctx.lineWidth=b.rapid?1:1.5;ctx.setLineDash(b.rapid?[5,4]:[]);ctx.beginPath();ctx.moveTo(fx(a),fy(a));ctx.lineTo(fx(b),fy(b));ctx.stroke();}ctx.setLineDash([]);};
+  trace(a=>X(a.x),a=>Zs(a.z));
+  // W og akser
+  wSym(X(0),Zs(0));lab('W',X(0)-9,Zs(0)-10,'right');
+  { const bx=12,by=Hf-14;pilLinje(bx,by,bx+40,by,INK);pilLinje(bx,by,bx,by-40,INK);lab('X+',bx+44,by,'left');lab('Z+',bx,by-48,'center');}
+  lab('FORFRA · X–Z',W-8,11,'right','#3d454c',12,700,'rgba(244,246,249,.92)');
+  // spindel og verktøy
+  const gz=p.z+(S.atcEmpty?0:t.L),cx=X(p.x),P=(dx,z)=>[cx+dx*s,Zs(z)];
+  const body=(r0,r1,za,zb,c0,c1)=>{const [xa,ya]=P(-r0,za),[xb]=P(r0,za),[xc,yc]=P(r1,zb),[xd]=P(-r1,zb);ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,ya);ctx.lineTo(xc,yc);ctx.lineTo(xd,yc);ctx.closePath();
+    ctx.fillStyle=grad(cx-Math.max(r0,r1)*s,0,cx+Math.max(r0,r1)*s,0,[[0,c0],[.4,c1],[1,c0]]);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();};
+  body(70,70,gz+40,gz+400,'#3a4046','#69737c');         // spindelhus
+  body(48,48,gz,gz+40,'#59626a','#a3acb4');             // spindelnese
+  ctx.strokeStyle=INK;ctx.beginPath();ctx.moveTo(...P(-48,gz+8));ctx.lineTo(...P(48,gz+8));ctx.stroke();
+  if(S.cool&&!S.atcEmpty){ // kjølevæske fra dysen på spindelhuset
+    const [nx,ny]=P(-62,gz+2),[tx,ty]=P(-t.D/2,p.z+Math.min(6,t.cut*.6));
+    ctx.strokeStyle='#495057';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(...P(-60,gz+30));ctx.quadraticCurveTo(...P(-66,gz+12),nx,ny);ctx.stroke();
+    ctx.strokeStyle='#339af0';ctx.lineWidth=1;for(const o of [-5,0,5]){ctx.beginPath();ctx.moveTo(nx,ny);ctx.lineTo(tx+o,ty-o*.6);ctx.stroke();}
+  }
+  if(!S.atcEmpty){
+    body(31.75,31.75,gz-16,gz,'#5f6870','#b5bdc4');     // BT40-flens
+    ctx.strokeStyle=INK;ctx.beginPath();ctx.moveTo(...P(-31.75,gz-6));ctx.lineTo(...P(31.75,gz-6));ctx.moveTo(...P(-31.75,gz-10));ctx.lineTo(...P(31.75,gz-10));ctx.stroke();
+    const z=p.z,ph=spinPh,dir=S.sp.dir||1;
+    if(t.type==='face'){
+      body(20,20,z+35,gz-16,'#5f6870','#b5bdc4');
+      body(23,25,z+8,z+35,'#4d555c','#9aa3ab');
+      body(25,25,z,z+8,'#4d555c','#9aa3ab');
+      for(let k=0;k<5;k++){const a=ph*dir+k*2*Math.PI/5,sn=Math.sin(a);if(sn<0)continue;const xx=25*Math.cos(a),[ix,iy]=P(xx,z);const wv=Math.max(2,6*sn)*s;
+        ctx.fillStyle='#d9a31b';ctx.strokeStyle=INK;ctx.lineWidth=.8;ctx.fillRect(ix-wv/2,iy-6*s,wv,6*s);ctx.strokeRect(ix-wv/2,iy-6*s,wv,6*s);}
+    }else{
+      body(20,14,z+(t.type==='drill'?75:40),z+t.parts[2][2],'#5f6870','#b5bdc4');   // spennhylsechuck
+      body(17,17,z+t.parts[1][1],z+t.parts[1][2],'#4d555c','#a9b2ba');             // mutter
+      const r=t.D/2,zf=z+(t.type==='drill'?2.55:0);
+      body(r,r,z+t.cut,z+t.parts[1][1],'#6c757d','#c3cad1');                       // skaft
+      body(r,r,zf,z+t.cut,'#5d666e','#b9c1c8');                                    // skjærende del
+      // spiraler som går rundt med spindelen
+      ctx.save();const [l0]=P(-r,0),[l1]=P(r,0);ctx.beginPath();ctx.rect(l0,Zs(z+t.cut),l1-l0,Zs(zf)-Zs(z+t.cut));ctx.clip();
+      ctx.strokeStyle='#2b3035';ctx.lineWidth=1.1;const pitch=t.type==='drill'?24:14,shift=((ph*dir/(2*Math.PI))%1+1)%1*pitch;
+      for(let zz=zf-2*pitch+shift;zz<z+t.cut+pitch;zz+=pitch/2){ctx.beginPath();ctx.moveTo(...P(-r,zz));ctx.lineTo(...P(r,zz+pitch*.35));ctx.stroke();}
+      ctx.restore();
+      if(t.type==='drill'){ctx.beginPath();ctx.moveTo(...P(-r,zf));ctx.lineTo(...P(0,z));ctx.lineTo(...P(r,zf));ctx.closePath();ctx.fillStyle='#8e979f';ctx.fill();ctx.strokeStyle=INK;ctx.stroke();}
+      else{ctx.strokeStyle=INK;ctx.beginPath();ctx.moveTo(...P(-r,z));ctx.lineTo(...P(r,z));ctx.stroke();}
+    }
+    // rotasjonspil rundt verktøyholderen (M3 = med klokka sett ovenfra: forsiden går fra høyre mot venstre)
+    if(S.sp.rpm>1){const zc=t.type==='face'?z+44:z+t.parts[2][1]+8,rx=(t.type==='face'?32:28)*s,ry=rx/2.5,[ax,ay]=P(0,zc);
+      if(S.sp.dir>=0)pilBue(ax,ay,rx,ry,5,200,INK);else pilBue(ax,ay,rx,ry,175,-20,INK);}
+  }
+  ctx.restore();
+  // skillelinje
+  ctx.strokeStyle='#8d9196';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,Hf+gap/2);ctx.lineTo(W,Hf+gap/2);ctx.stroke();
+  /* ===== OVENFRA ===== */
+  const top0=Hf+gap;ctx.save();ctx.beginPath();ctx.rect(0,top0,W,Ht);ctx.clip();
+  ctx.fillStyle='#f4f6f9';ctx.fillRect(0,top0,W,Ht);
+  const rectT=(x0,x1,y0,y1,fill,st=LINE)=>{ctx.fillStyle=fill;ctx.fillRect(X(x0),Ys(y1),(x1-x0)*s,(y1-y0)*s);ctx.strokeStyle=st;ctx.lineWidth=1.1;ctx.strokeRect(X(x0),Ys(y1),(x1-x0)*s,(y1-y0)*s);};
+  rectT(v.x0-50,v.x1+50,v.y0-50,v.y1+50,'#c9d0d6');
+  for(const sy of [-75,25,125]){rectT(v.x0-50,v.x1+50,sy-9,sy+9,'#a3acb4');}
+  rectT(-60,160,-100,150,'#7b858d');
+  rectT(-45,145,-100,150,grad(X(-45),0,X(145),0,[[0,'#59636b'],[.5,'#7d878f'],[1,'#57616a']]));
+  rectT(-25,125,0,60,'#4d565e');                                  // bunnen mellom bakkene
+  rectT(-25,125,60,80,'#8a949c');rectT(-25,125,-20,0,'#8a949c');   // bakkeplater
+  rectT(-25,125,-60,-20,'#6c767e');                               // bevegelig del
+  rectT(42,58,-128,-100,'#6a737b');                               // skrue
+  rectT(39,61,-138,-128,'#545d65',INK);
+  // emnet ovenfra
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(off,X(0),Ys(SY),SX*s,SY*s);ctx.imageSmoothingEnabled=true;
+  ctx.strokeStyle=INK;ctx.lineWidth=1.3;ctx.strokeRect(X(0),Ys(SY),SX*s,SY*s);
+  trace(a=>X(a.x),a=>Ys(a.y));
+  wSym(X(0),Ys(0));lab('W',X(0)-9,Ys(0)+10,'right',INK,12,700,'rgba(244,246,249,.92)');
+  { const bx=12,by=top0+Ht-14;pilLinje(bx,by,bx+40,by,INK);pilLinje(bx,by,bx,by-40,INK);lab('X+',bx+44,by,'left',INK,12,600,'rgba(244,246,249,.92)');lab('Y+',bx,by-48,'center',INK,12,600,'rgba(244,246,249,.92)');}
+  lab('OVENFRA · X–Y',W-8,top0+11,'right','#3d454c',12,700,'rgba(244,246,249,.92)');
+  if(!S.atcEmpty){
+    const tx=X(p.x),ty=Ys(p.y),r=t.D/2*s;
+    ctx.setLineDash([4,3]);ctx.strokeStyle='#56606c';ctx.lineWidth=1;ctx.beginPath();ctx.arc(tx,ty,31.75*s,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(28,111,209,.18)';ctx.beginPath();ctx.arc(tx,ty,r,0,7);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.stroke();
+    ctx.setLineDash([10,3,2,3]);ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(tx-r-6,ty);ctx.lineTo(tx+r+6,ty);ctx.moveTo(tx,ty-r-6);ctx.lineTo(tx,ty+r+6);ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.restore();
+}
+
+/* ---------- kontroller ---------- */
+function knob(el,get,set,n){
+  const ch=d=>{const v=Math.max(0,Math.min(n-1,get()+d));set(v);renderKnobs();};
+  el.addEventListener('click',e=>{const r=el.getBoundingClientRect();ch(e.clientX<r.left+r.width/2?-1:1);});
+  el.addEventListener('wheel',e=>{e.preventDefault();ch(e.deltaY>0?-1:1);},{passive:false});
+  el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){ch(1);e.preventDefault();}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ch(-1);e.preventDefault();}});
+}
+function releaseJogKeys(){document.querySelectorAll('.j.held').forEach(b=>b.classList.remove('held'));}
+knob($('knRapid'),()=>S.rapIdx,v=>S.rapIdx=v,RAP.length);
+knob($('knFeed'),()=>S.feedOv/10,v=>S.feedOv=v*10,16);
+$('spUp').onclick=()=>{S.sp.ov=Math.min(120,S.sp.ov+10);renderKnobs();};
+$('spDn').onclick=()=>{S.sp.ov=Math.max(50,S.sp.ov-10);renderKnobs();};
+document.querySelectorAll('.key.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode,b.dataset.inc?+b.dataset.inc:null));
+$('kSingle').onclick=()=>{S.single=!S.single;renderKeys();};
+$('kReset').onclick=reset;$('kStart').onclick=cycleStart;$('kHold').onclick=feedHold;$('kEstop').onclick=toggleEstop;$('kDoor').onclick=toggleDoor;
+$('spF').onclick=()=>manSpin(1);$('spR').onclick=()=>manSpin(-1);$('spStop').onclick=()=>{if(S.run){say('Program kjører – bruk MATEHOLD eller RESET');return;}S.sp.dir=0;};
+$('kCool').onclick=()=>{if(S.run){say('Kjølevæsken styres av programmet (M8/M9)');return;}if(!S.cool&&S.doorOpen){say('Lukk døren først');return;}S.cool=!S.cool;};
+document.querySelectorAll('.j').forEach(b=>{
+  const ax=b.dataset.jog[0],dir=b.dataset.jog[1]==='+'?1:-1;
+  const down=e=>{e.preventDefault();if(b.setPointerCapture&&e.pointerId!=null)try{b.setPointerCapture(e.pointerId);}catch(_){}
+    if(jogStart(ax,dir))b.classList.add('held');};
+  const up=()=>{b.classList.remove('held');if(S.jog&&S.jog.ax===ax)S.jog=null;if(S.homing===ax&&S.mode!=='HOME')S.homing=null;};
+  b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
+  b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){jogStart(ax,dir);b.classList.add('held');e.preventDefault();}});
+  b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up();});
+});
+document.querySelectorAll('#softkeys [data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('btnEdit').onclick=()=>{if(S.run&&S.run.src==='MEM'){say('Programmet kjører – trykk RESET før du redigerer');return;}
+  if(editing){progText=$('prog').value;saveProg();editing=false;}else{$('prog').value=progText;editing=true;}renderProg(true);};
+$('btnDefault').onclick=()=>{if(S.run&&S.run.src==='MEM'){say('Programmet kjører – trykk RESET først');return;}progText=DEFAULT_PROG;saveProg();editing=false;renderProg(true);say('Eksempelprogrammet O2000 er lastet inn');};
+$('btnMdiClr').onclick=()=>{$('mdi').value='';$('mdi').focus();};
+$('btnStock').onclick=()=>{if(S.run){say('Trykk RESET før du setter inn nytt råemne');return;}H.fill(TOP);hDirty=true;S.trace=[];say('Nytt råemne 100 × 60 mm er spent fast i skrustikka');};
+document.querySelectorAll('#simSeg button').forEach(b=>b.onclick=()=>{S.sim=+b.dataset.s;document.querySelectorAll('#simSeg button').forEach(x=>x.classList.toggle('on',x===b));});
+function setMer(on){document.querySelector('.wrap').classList.toggle('mer-on',on);$('mer').hidden=!on;$('merbtn').setAttribute('aria-pressed',String(on));}
+$('merbtn').onclick=()=>setMer($('mer').hidden);
+const sl=$('lkSlikLink');if(sl)sl.onclick=e=>{e.preventDefault();setMer(true);};
+$('g54x').textContent=G54.X.toFixed(3);$('g54y').textContent=G54.Y.toFixed(3);$('g54z').textContent=G54.Z.toFixed(3);
+
+let last=performance.now(),uiT=0;
+function frame(t){
+  const rdt=Math.min(0.05,(t-last)/1000);last=t;const dt=rdt*S.sim;
+  S.cut=0;S.moving={X:0,Y:0,Z:0};S.actFeed=0;
+  const tr=S.estop?0:targetRpm(),acc=8000*dt;
+  S.sp.rpm=Math.abs(tr-S.sp.rpm)<=acc?tr:S.sp.rpm+Math.sign(tr-S.sp.rpm)*acc;
+  if(!S.sp.dir&&S.sp.rpm<1)S.sp.rpm=0;
+  spinPh+=S.sp.rpm/60*2*Math.PI*rdt*0.02;
+  if(!S.estop&&!S.alarms.length){const sub=Math.max(1,Math.ceil(dt/0.02));for(let i=0;i<sub;i++){runTick(dt/sub);manualTick(dt/sub);}}
+  const k=1-Math.exp(-rdt*6),c=S.cut>0;
+  S.load.S+=((c?Math.min(100,15+S.cut*12):S.sp.rpm>0?4:0)-S.load.S)*k;
+  for(const a of ['X','Y','Z'])S.load[a]+=((S.moving[a]>0?(c?35:10):0)-S.load[a])*k;
+  if(S.msgT>0)S.msgT-=rdt;
+  checkTasks();fitView(rdt);draw();
+  uiT+=rdt;if(uiT>0.06){uiT=0;renderScreen();}
+  requestAnimationFrame(frame);
+}
+renderKeys();renderKnobs();renderScreen();showPage('task');
+say('Start med oppgavene: slipp nødstoppen og trykk RESET');
+requestAnimationFrame(frame);
+window.__S=S;
+})();
+</script>
+
+<!--lk:js--><script>(function(){var r=document.documentElement,s=1,b=document.getElementById("lkSize");
+var root=document.querySelector('.wrap');if(root){root.classList.add("lk-rot");if(!root.id)root.id="simulator";}
+var a=document.getElementById("lkSimLink");if(a&&root)a.href="#"+root.id;
+b.onclick=function(){s=s>=1.3?1:+(s+.15).toFixed(2);r.style.setProperty("--lk-scale",s);b.textContent=s===1?"A+":"A"+Math.round(s*100)+"%";window.dispatchEvent(new Event("resize"));};
+document.getElementById("lkTheme").onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";window.dispatchEvent(new Event("resize"));};
+var g=document.getElementById("lkBig"),big=false,f=1,fs=document.fullscreenElement!==undefined;
+function pass(){if(!big||!root)return;r.style.setProperty("--lk-scale",1);var w=root.getBoundingClientRect().width||1;
+var z=Math.max(.5,Math.min(2.5,Math.floor(Math.min(2,(r.clientWidth-24)/w)*f*100)/100));r.style.setProperty("--lk-scale",z);window.dispatchEvent(new Event("resize"));}
+function sett(on){if(on===big)return;big=on;r.classList.toggle("lk-big",on);g.textContent=on?"✕ Avslutt storskjerm":"⛶ Storskjerm";
+f=1;if(on){pass();if(root)root.scrollIntoView();}else{s=1;b.textContent="A+";r.style.setProperty("--lk-scale",1);window.dispatchEvent(new Event("resize"));window.scrollTo(0,0);}}
+document.getElementById("lkMinus").onclick=function(){f=Math.max(.5,f-.1);pass();};
+document.getElementById("lkPlus").onclick=function(){f=Math.min(1.5,f+.1);pass();};
+g.onclick=function(){var on=!big;sett(on);try{if(on&&fs&&!document.fullscreenElement)r.requestFullscreen().catch(function(){});
+if(!on&&document.fullscreenElement)document.exitFullscreen().catch(function(){});}catch(e){}};
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&big)sett(false);});
+var t;window.addEventListener("resize",function(e){if(!big||!e.isTrusted)return;clearTimeout(t);t=setTimeout(pass,150);});})();</script><script>(function(){var h=document.querySelector(".lk-intro h1");if(!h)return;
+var hint="Kopier tittel og lenke til simulatoren (for Teams eller OneNote)",lenke=location.origin+location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/");
+var st=document.createElement("style");st.textContent=".lk-kopi{margin-left:.3em;vertical-align:middle;font:700 22px/1 system-ui,sans-serif;color:inherit;background:none;border:0;border-radius:8px;padding:2px 8px;cursor:pointer;opacity:.45}.lk-kopi:hover,.lk-kopi:focus-visible{opacity:1;background:var(--lk-blue-soft)}.lk-kopi::before{content:attr(data-t)}@media print{.lk-kopi{display:none}}";document.head.appendChild(st);
+var b=document.createElement("button");b.type="button";b.className="lk-kopi";b.dataset.t="⋯";b.title=hint;b.setAttribute("aria-label",hint);
+function stil(el,px,ekstra){var cs=getComputedStyle(el);return "color:"+cs.color+";font-weight:"+cs.fontWeight+";text-transform:"+cs.textTransform+";letter-spacing:"+cs.letterSpacing+";font-size:"+px+"px;margin:0 0 6px;font-family:'Segoe UI',Calibri,Arial,sans-serif"+(ekstra||"");}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+b.onclick=async function(e){e.preventDefault();var k=document.querySelector(".lk-intro .lk-kicker"),l=document.querySelector(".lk-intro .lk-lead"),navn=h.textContent.trim();
+var html="<div style=\"font-family:'Segoe UI',Calibri,Arial,sans-serif\">"+(k?"<div style=\""+stil(k,13)+"\">"+esc(k.textContent.trim())+"</div>":"")+
+"<h1 style=\""+stil(h,26)+"\">Simulator: "+esc(navn)+"</h1>"+(l?"<p style=\""+stil(l,15)+"\">"+esc(l.textContent.trim())+"</p>":"")+
+"<p style=\"margin:8px 0 0;font-size:14px;font-family:'Segoe UI',Calibri,Arial,sans-serif\"><a href=\""+lenke+"\">"+lenke+"</a></p></div>";
+try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob(["Simulator: "+navn+"\n"+lenke],{type:"text/plain"})})]);b.dataset.t="✓ Kopiert";}
+catch(x){try{await navigator.clipboard.writeText("Simulator: "+navn+"\n"+lenke);b.dataset.t="✓ Kopiert";}catch(y){prompt("Kopier lenken:",lenke);}}
+setTimeout(function(){b.dataset.t="⋯";},2000);};h.appendChild(b);})();</script><!--lk:js-slutt--><!--lk:oppdater--><script>
+/* Oppdater-knapp (samme som i Verkstedhåndboka): når siden er endret på nettet, kommer
+   «Ny versjon av siden er klar. Oppdater» nederst. Siden sjekkes når du kommer tilbake til den
+   (ny fane, åpner PC-en igjen) og hvert 10. minutt mens den vises. Sjekken er en liten
+   HEAD-forespørsel (bare overskrifter, ikke selve siden), så sidene blir ikke tregere. */
+(function () {
+  if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+  var url = location.pathname + location.search, forrige = null, sist = 0, vist = false;
+  function hent() {
+    var o = { cache: "no-store", credentials: "same-origin" };
+    return fetch(url, { method: "HEAD", cache: o.cache, credentials: o.credentials }).then(function (r) {
+      if (!r.ok || r.redirected) return null;
+      var m = r.headers.get("etag") || r.headers.get("last-modified");
+      if (m) return m;
+      // Ingen ETag: sammenlign innholdet (skjer bare om serveren ikke sender ETag).
+      return fetch(url, o).then(function (r) { return r.ok && !r.redirected ? r.text() : null; }).then(function (t) {
+        if (t == null) return null;
+        for (var h = 0, i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+        return "h" + h + "-" + t.length;
+      });
+    }).catch(function () { return null; });
+  }
+  function vis() {
+    if (vist) return; vist = true;
+    var st = document.createElement("style");
+    st.textContent = ".pwa-toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;box-sizing:border-box;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:#1c2228;color:#fff;font:14px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)}" +
+      ".pwa-toast button{font:inherit;font-weight:600;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:6px 10px;cursor:pointer}@media print{.pwa-toast{display:none!important}}";
+    document.head.appendChild(st);
+    var t = document.createElement("div"); t.className = "pwa-toast"; t.setAttribute("role", "status");
+    t.innerHTML = '<span>Ny versjon av siden er klar.</span><button type="button">Oppdater</button>';
+    t.querySelector("button").onclick = function () { location.reload(); };
+    document.body.appendChild(t);
+  }
+  function sjekk() {
+    if (vist || document.visibilityState === "hidden" || Date.now() - sist < 60000) return;
+    sist = Date.now();
+    hent().then(function (m) {
+      if (!m) return;
+      if (forrige === null) forrige = m; else if (m !== forrige) vis();
+    });
+  }
+  // Første sjekk venter til siden er ferdig lastet, så den ikke tar tid fra innlastingen.
+  window.addEventListener("load", function () {
+    setTimeout(function () { sist = 0; sjekk(); }, 4000);
+    document.addEventListener("visibilitychange", sjekk);
+    window.addEventListener("focus", sjekk);
+    setInterval(function () { sist = 0; sjekk(); }, 600000);
+  });
+})();
+</script><!--lk:oppdater-slutt--></body></html>
