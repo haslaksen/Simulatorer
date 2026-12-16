@@ -322,14 +322,18 @@ function caliper(p,o){
     g+=`<line class="tk" x1="${i}" y1="10.5" x2="${i}" y2="${10.5-len}"/>`;
     if(i%10===0) g+=`<text class="lbl" x="${i}" y="5.3" font-size="3.6" text-anchor="middle">${i}</text>`;
   }
-  // fast del: nebb oppe, hode, kjeft nede
-  g+=`<path class="edge" d="M-7 -21 H-4.6 C-3.6 -15 -3 -10 -3 -6.5 V60 L-4.2 59 Q-8.5 52 -10.5 45 L-17 24 V-6.5 H-7 Z" ${ST}/>`;
-  // glider: nebb, kjeft, tommelgrep, låseskrue, ramme
-  g+=`<path class="edge" d="M${x-9.4} -21 H${x-7} V-5 H${x-3} V0 H${x-13.5} C${x-13.5} -8 ${x-11.6} -15 ${x-9.4} -21 Z" ${ST}/>`;
-  g+=`<path class="edge" d="M${x-3} 23 V60 L${x-1.8} 59 Q${x+2} 52 ${x+3.5} 45 L${x+7} 29 Q${x+8} 24.5 ${x+11.5} 23 Z" ${ST}/>`;
-  g+=`<path class="edge" d="M${x+12} 23 V27.5 H${x+Lv-1} Q${x+Lv+5} 31.5 ${x+Lv+8} 30 V23 Z" ${ST}/>`;
-  g+=`<rect class="edge" x="${ls-2.2}" y="-7.4" width="4.4" height="2.8" rx=".5" ${ST}/>`;
-  for(const a of [-1.4,-.5,.4,1.3]) g+=`<line class="knurl" x1="${ls+a}" y1="-7" x2="${ls+a}" y2="-5"/>`;
+  // fast del (som malen): nebb med frigang, hode over skinna, kjeft med avsats og smal tupp
+  g+=`<path class="edge" d="M-7 -21 H-5.2 L-3 -9 V25 L-3.7 25.6 L-3 26.2 V60.4 Q-3.4 61 -4 60.5 L-9.6 51 L-15.6 31.5 L-17 29.5 V-6.5 H-7 V-8 L-6.3 -8.6 L-7 -9.2 Z" ${ST}/>`;
+  // skruer i enden av skinna
+  for(const yy of [3.4,14.6]) g+=`<circle class="edge" cx="${MAX+9.6}" cy="${yy}" r="1" ${ST}/><line class="knurl" x1="${MAX+8.9}" y1="${yy}" x2="${MAX+10.3}" y2="${yy}"/>`;
+  // glider: nebb, kjeft, tommelhjul, låseskrue, ramme
+  g+=`<path class="edge" d="M${x-9.2} -21 H${x-7} V-6.6 L${x-7.7} -6 L${x-7} -5.4 V-5 H${x-3} V0 H${x-12.4} L${x-12.4} -6 Z" ${ST}/>`;
+  g+=`<path class="edge" d="M${x-3} 24 V25 L${x-2.3} 25.6 L${x-3} 26.2 V60.4 Q${x-2.6} 61 ${x-2} 60.5 L${x+2} 52 L${x+8} 30 V24 Z" ${ST}/>`;
+  const wx=x+Lv+3.6;
+  g+=`<circle class="edge" cx="${wx}" cy="24" r="4.4" ${ST}/>`;
+  for(let a=-3.6;a<=3.61;a+=0.9) g+=`<line class="knurl" x1="${wx+a}" y1="24" x2="${wx+a}" y2="${24+Math.sqrt(Math.max(0,4.4*4.4-a*a))-0.4}"/>`;
+  g+=`<rect class="edge" x="${ls-2.6}" y="-8.4" width="5.2" height="3.4" rx=".6" ${ST}/>`;
+  for(const a of [-1.8,-.9,0,.9,1.8]) g+=`<line class="knurl" x1="${ls+a}" y1="-8" x2="${ls+a}" y2="-5.4"/>`;
   g+=`<rect class="edge" x="${x-3}" y="-5" width="${W}" height="6.2" rx=".8" ${ST}/>`;
   g+=`<rect class="edge" x="${x-3}" y="10.5" width="${W}" height="13.5" rx=".8" ${ST}/>`;
   g+=`<rect class="plate" x="${x-1.2}" y="10.5" width="${Lv+3.4}" height="8.4"/>`;
