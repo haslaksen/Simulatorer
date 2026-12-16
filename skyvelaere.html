@@ -320,7 +320,7 @@ function caliper(p,o){
   for(let i=0;i<=MAX;i++){
     const len=i%10===0?4.4:i%5===0?3.2:2.2;
     g+=`<line class="tk" x1="${i}" y1="10.5" x2="${i}" y2="${10.5-len}"/>`;
-    if(i%10===0) g+=`<text class="lbl" x="${i}" y="5.3" font-size="3.6" text-anchor="middle">${i/10}</text>`;
+    if(i%10===0) g+=`<text class="lbl" x="${i}" y="5.3" font-size="3.6" text-anchor="middle">${i}</text>`;
   }
   // fast del: nebb oppe, hode, kjeft nede
   g+=`<path class="edge" d="M-7 -21 H-4.6 C-3.6 -15 -3 -10 -3 -6.5 V60 L-4.2 59 Q-8.5 52 -10.5 45 L-17 24 V-6.5 H-7 Z" ${ST}/>`;
