@@ -260,20 +260,21 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   const MAX = 2500;               // spindelvandring i hundredeler
   // Mål i mm, tatt fra malen (spindel Ø6,35 som referanse)
   const G = {
-    spR:3.175,                 // spindel Ø6,35
-    anR:2.9, anLen:3.8,        // ambolt
-    hubLen:18.2, hubTop:-9.2, hubBot:13,   // lagerhus med lås
-    slR:8.2,                   // hylse
-    zero:3.9,                  // nullstrek fra lagerhuset
-    edgeR:8.4, thR:9.8, bevel:1.5, band:6.5, // skråkant og gradert bånd på trommelen
-    body:23, knurl:26, knR:10,              // trommelkropp og riflet hylse
-    neckR:5.2, neckLen:5.8, raR:5.9, raLen:13 // skralle
+    spR:3.2,                   // spindel Ø6,4
+    anR:3.3, anLen:3.3,        // ambolt
+    hubOff:28.2, hubLen:15.9, hubTop:-8, hubBot:17.4,   // lagerhus (stålblokk) med lås
+    capH:2.3,                  // lys kant der blokkene møter bøylen
+    slR:6.4,                   // hylse
+    zero:4.6,                  // nullstrek fra lagerhuset
+    edgeR:7.0, thR:9.0, band:6.7,  // konisk, gradert del av trommelen
+    body:18.5, knurl:22, knR:9.4,  // trommelkropp og riflet del
+    neckR:3.8, neckLen:7, raR:4.6, raLen:9.6 // skralle
   };
+  // Bøylen er en halv ring under to stålblokker (ambolt og lagerhus), som i Håkons modell
   const RANGES = [
-    {off:0,  name:'0–25 mm',  outer:{cx:13.5, cy:16.7, r:32},   inner:{cx:13.5, cy:18.7, r:17.3}},
-    {off:25, name:'25–50 mm', outer:{cx:26,   cy:16.7, r:44.5}, inner:{cx:26,   cy:18.7, r:29.8}},
+    {off:0,  name:'0–25 mm',  ring:{cx:13.1, cy:19.7, ro:31.7, ri:15.4}},
+    {off:25, name:'25–50 mm', ring:{cx:25.6, cy:19.7, ro:44.2, ri:27.9}},
   ];
-  const ARM = {x0:-13.8, x1:-3.8, top:-4.4};
   const THLEN = G.band + G.body + G.knurl;
   // Flate gråtoner som i malen
   const K = {frame:'#8b8d8f', frameEdge:'#77797b', steel:'#cfd2d4', steelEdge:'#a9adb0', sleeve:'#dfe1e2', band:'#d6d8d9',
@@ -316,11 +317,27 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     skra:  ['#8c9297','#d9dde0','#c6cacd','#aeb3b7','#80868b'],   // skråkant
     kropp: ['#5f6468','#b4b9bc','#979c9f','#7b8084','#565b5f'],   // trommelkropp
     rifl:  ['#666b6f','#a9aeb1','#8f9497','#767b7f','#5a5f63'],   // riflet hylse
-    bøyle: ['#8a9299','#7a838a','#6c757c','#5f676e','#566066']    // lakkert bøyle
+    blokk: ['#c9ced2','#eef0f2','#e2e5e8','#c4c9cd','#9ea4a9'],   // stålblokker, lys fra venstre
+    lakk:  '#647c8a', lakkKant:'#4c6170'                         // lakkert bøyle (blågrå)
   };
   function grad(ctx, y0, y1, pal){
     const g = ctx.createLinearGradient(0, y0, 0, y1), st = [0,.22,.5,.8,1];
     pal.forEach((c,i)=>g.addColorStop(st[i], c)); return g;
+  }
+  // riflet flate: kryssende skrålinjer innenfor et avrundet rektangel
+  function rrect(ctx, x, y, w, h, r){
+    ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+  }
+  function knurl(ctx, x, y, w, h, step, r){
+    ctx.save(); rrect(ctx, x, y, w, h, r);
+    ctx.fillStyle = grad(ctx, y, y+h, P.krom); ctx.fill(); ctx.clip();
+    ctx.strokeStyle = 'rgba(70,76,82,.55)'; ctx.lineWidth = Math.max(.6, step*.16);
+    ctx.beginPath();
+    for(let d = -h; d < w + h; d += step){ ctx.moveTo(x+d, y); ctx.lineTo(x+d+h, y+h); ctx.moveTo(x+d+h, y); ctx.lineTo(x+d, y+h); }
+    ctx.stroke(); ctx.restore();
+    rrect(ctx, x, y, w, h, r); ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1; ctx.stroke();
   }
   function cyl(ctx, x, y0, w, h, pal){
     ctx.fillStyle = grad(ctx, y0, y0+h, pal); ctx.fillRect(x, y0, w, h);
@@ -338,7 +355,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     const cy = H*0.5;
     const xe = Math.round(Math.min(W - 11*ppm, W*0.56));   // trommelkant
     const R = G.thR*ppm, sr = G.slR*ppm;
-    L = {R};
+    L = {R: G.edgeR*ppm};
     lc.clearRect(0,0,W,H);
 
     const xz = xe - v*ppm;                  // nullstrek
@@ -346,10 +363,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     if(xh > 0){
       // bøylen (lagerhuset) med avfaset nese der hylsen kommer ut
       const top = cy + G.hubTop*ppm, bot = cy + G.hubBot*ppm, ch = 1.2*ppm;
-      lc.fillStyle = grad(lc, top, bot, P.bøyle);
-      lc.beginPath(); lc.moveTo(-2, top); lc.lineTo(xh-ch, top); lc.lineTo(xh, top+ch); lc.lineTo(xh, bot-ch); lc.lineTo(xh-ch, bot); lc.lineTo(-2, bot); lc.closePath(); lc.fill();
+      const hg = lc.createLinearGradient(xh - G.hubLen*ppm, 0, xh, 0);
+      P.blokk.forEach((c,i)=>hg.addColorStop(i/(P.blokk.length-1), c));
+      lc.fillStyle = hg;
+      lc.beginPath(); lc.moveTo(-2, top); lc.lineTo(xh-ch, top); lc.quadraticCurveTo(xh, top, xh, top+ch); lc.lineTo(xh, bot); lc.lineTo(-2, bot); lc.closePath(); lc.fill();
       lc.strokeStyle = 'rgba(0,0,0,.45)'; lc.lineWidth = 1.2; lc.stroke();
-      lc.strokeStyle = 'rgba(255,255,255,.25)'; lc.beginPath(); lc.moveTo(xh-ch, top+1); lc.lineTo(xh-ch, bot-1); lc.stroke();
     }
     const sx0 = Math.max(0, xh);
     cyl(lc, sx0, cy-sr, xe+4-sx0, sr*2, P.krom);
@@ -370,21 +388,21 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         lc.beginPath(); lc.moveTo(xh2,cy); lc.lineTo(xh2,cy+1.1*ppm); lc.stroke();
       }
     }
-    // trommel: skråkant, lyst gradert bånd, mørkere kropp
-    const xb = xe + G.bevel*ppm, xband = xe + G.band*ppm;
+    // trommel: konisk gradert del, blank kropp, riflet del
+    const xband = xe + G.band*ppm, er = G.edgeR*ppm, xk = xband + G.body*ppm;
     lc.fillStyle = grad(lc, cy-R, cy+R, P.band);
-    lc.beginPath(); lc.moveTo(xe,cy-G.edgeR*ppm); lc.lineTo(xb,cy-R); lc.lineTo(xband,cy-R); lc.lineTo(xband,cy+R); lc.lineTo(xb,cy+R); lc.lineTo(xe,cy+G.edgeR*ppm); lc.closePath(); lc.fill();
-    lc.strokeStyle = 'rgba(0,0,0,.35)'; lc.lineWidth = 1; lc.stroke();
-    if(xband < W){ cyl(lc, xband, cy-R, W-xband+2, 2*R, P.kropp); }
-    lc.strokeStyle = K.steelEdge; lc.lineWidth = 1;
-    lc.beginPath(); lc.moveTo(xb,cy-R); lc.lineTo(xb,cy+R); lc.stroke();
+    lc.beginPath(); lc.moveTo(xe,cy-er); lc.lineTo(xband,cy-R); lc.lineTo(xband,cy+R); lc.lineTo(xe,cy+er); lc.closePath(); lc.fill();
+    lc.strokeStyle = 'rgba(0,0,0,.4)'; lc.lineWidth = 1; lc.stroke();
+    if(xband < W){ cyl(lc, xband, cy-R, Math.min(W+2, xk)-xband, 2*R, P.krom); }
+    if(xk < W){ knurl(lc, xk, cy-G.knR*ppm, W-xk+20, 2*G.knR*ppm, 1.1*ppm, Math.min(8, 0.8*ppm)); }
+    lc.strokeStyle = 'rgba(0,0,0,.35)'; lc.beginPath(); lc.moveTo(xband,cy-R); lc.lineTo(xband,cy+R); lc.stroke();
     const t = anim % 50;
     lc.textAlign='left'; lc.textBaseline='middle';
     const fs = Math.round(1.5*ppm);
     for(let k=0;k<50;k++){
       const a = (k - t)/50*2*Math.PI;
       const c = Math.cos(a); if(c<=0.05) continue;
-      const y = cy - R*Math.sin(a);
+      const y = cy - er*Math.sin(a);
       const major = k%5===0;
       lc.globalAlpha = Math.min(1, c*1.3);
       lc.strokeStyle = K.ink; lc.lineWidth = major?1.7:1.2;
@@ -402,11 +420,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
   // ---------- Hele mikrometeret i målestokk ----------
   function geom(r){
-    const R0 = RANGES[r];
-    const hubL = R0.off + 30.8, hubE = hubL + G.hubLen;
-    const xmin = R0.outer.cx - R0.outer.r;
+    const R0 = RANGES[r], ring = R0.ring;
+    const hubL = R0.off + G.hubOff, hubE = hubL + G.hubLen;
+    const xmin = ring.cx - ring.ro;
     const xmax = hubE + G.zero + 25 + THLEN + G.neckLen + G.raLen;
-    return {R0, hubL, hubE, xmin, xmax, ymin:G.hubTop, ymax:R0.outer.cy + R0.outer.r};
+    return {R0, hubL, hubE, xmin, xmax, ymin:-G.knR, ymax:ring.cy + ring.ro};
   }
   function drawOver(){
     const W = over.getBoundingClientRect().width;
@@ -424,109 +442,127 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     const ox = (W - (cur.xmax - cur.xmin)*p)/2 - cur.xmin*p;
     const oy = topPad - big.ymin*p;
     const X = x => ox + x*p, Y = y => oy + y*p;
-    OV.R = G.thR*p;
+    OV.R = G.edgeR*p;
     $('scaletxt').textContent = 'Begge måleområdene i samme målestokk';
+    const lw = Math.max(1, .25*p);
 
-    // bøyle: venstre arm + lagerhus + nedre halvsirkel, minus U-åpning
-    const O = R0.outer, I = R0.inner;
-    const hubR = Math.min(O.cx + O.r + 3.5, hubE);
-    oc.fillStyle = grad(oc, Y(G.hubTop), Y(O.cy+O.r), P.bøyle);
+    // bøyle: halv ring, blågrå lakk
+    const Rg = R0.ring;
     oc.beginPath();
-    oc.moveTo(X(ARM.x0), Y(O.cy - 9));
-    oc.lineTo(X(ARM.x0), Y(ARM.top+1.2)); oc.quadraticCurveTo(X(ARM.x0), Y(ARM.top), X(ARM.x0+1.2), Y(ARM.top));
-    oc.lineTo(X(ARM.x1), Y(ARM.top)); oc.lineTo(X(ARM.x1), Y(I.cy));
-    oc.arc(X(I.cx), Y(I.cy), I.r*p, Math.PI, 0, true);
-    oc.lineTo(X(hubL), Y(G.hubTop+1.2)); oc.quadraticCurveTo(X(hubL), Y(G.hubTop), X(hubL+1.2), Y(G.hubTop));
-    oc.lineTo(X(hubE), Y(G.hubTop)); oc.lineTo(X(hubE), Y(G.hubBot));
-    oc.quadraticCurveTo(X(hubE), Y(O.cy-2), X(O.cx+O.r), Y(O.cy));
-    oc.arc(X(O.cx), Y(O.cy), O.r*p, 0, Math.PI, false);
-    // liten innsving ved venstre arm, som i malen
-    oc.quadraticCurveTo(X(O.cx-O.r), Y(O.cy-6), X(ARM.x0), Y(O.cy - 9));
-    oc.closePath(); oc.fill();
-    oc.strokeStyle = '#4b5359'; oc.lineWidth = 1.2; oc.stroke();
-    // tekst på bøylen
-    const fsz = Math.max(8, 2.6*p);
-    oc.fillStyle = '#eef1f3'; oc.font = `500 ${fsz}px Barlow, sans-serif`; oc.textAlign='center'; oc.textBaseline='middle';
-    oc.fillText(`${R0.name}  0,01 mm`, X(O.cx), Y((I.cy+I.r + O.cy+O.r)/2));
+    oc.arc(X(Rg.cx), Y(Rg.cy), Rg.ro*p, 0, Math.PI, false);
+    oc.lineTo(X(Rg.cx-Rg.ri), Y(Rg.cy));
+    oc.arc(X(Rg.cx), Y(Rg.cy), Rg.ri*p, Math.PI, 0, true);
+    oc.closePath();
+    oc.fillStyle = P.lakk; oc.fill(); oc.strokeStyle = P.lakkKant; oc.lineWidth = lw; oc.stroke();
+    const fsz = Math.max(8, 2.4*p);
+    oc.fillStyle = '#ffffff'; oc.font = `500 ${fsz}px Barlow, sans-serif`; oc.textAlign='center'; oc.textBaseline='middle';
+    const ym = Rg.cy + (Rg.ri + Rg.ro)/2*Math.sin(Math.PI*0.27);
+    oc.fillText(R0.name, X(Rg.cx - (Rg.ri+Rg.ro)/2*Math.cos(Math.PI*0.27)), Y(ym));
+    oc.fillText('0,01 mm', X(Rg.cx + (Rg.ri+Rg.ro)/2*Math.cos(Math.PI*0.27)), Y(ym));
+
+    // stålblokk med horisontal glans (lys venstre side)
+    function blokk(path, x0, x1){
+      const g = oc.createLinearGradient(X(x0), 0, X(x1), 0);
+      P.blokk.forEach((c,i)=>g.addColorStop(i/(P.blokk.length-1), c));
+      path(); oc.fillStyle = g; oc.fill(); oc.strokeStyle = 'rgba(0,0,0,.45)'; oc.lineWidth = lw; oc.stroke();
+    }
+    const capTop = Rg.cy - G.capH;
+    // ambolt-blokk: skrå venstre side
+    const aL = Rg.cx - Rg.ro + 1, aR = Rg.cx - Rg.ri - 1, aTop = -G.anR - 0.3, aTL = -G.anLen - 4.8;
+    blokk(()=>{ oc.beginPath(); oc.moveTo(X(aTL), Y(aTop)); oc.lineTo(X(aR), Y(aTop)); oc.lineTo(X(aR), Y(capTop)); oc.lineTo(X(aL), Y(capTop)); oc.closePath(); }, aL, aR);
+    // lagerhus
+    blokk(()=>{ rrect(oc, X(hubL), Y(G.hubTop), G.hubLen*p, (capTop-G.hubTop)*p + 2, 1.2*p); }, hubL, hubE);
+    // lyse kanter der blokkene sitter på bøylen
+    [[Rg.cx-Rg.ro, Rg.cx-Rg.ri], [Rg.cx+Rg.ri, Rg.cx+Rg.ro]].forEach(([x0,x1])=>{
+      rrect(oc, X(x0), Y(capTop), (x1-x0)*p, G.capH*p, .9*p);
+      oc.fillStyle = grad(oc, Y(capTop), Y(Rg.cy), P.krom); oc.fill();
+      oc.strokeStyle = 'rgba(0,0,0,.4)'; oc.lineWidth = lw; oc.stroke();
+    });
 
     // arbeidsstykke
     const gap = R0.off + v;
     if(mode==='lesav' && gap > 0.3){
-      oc.fillStyle = C.work; oc.fillRect(X(0), Y(-7), gap*p, 14*p);
+      oc.fillStyle = C.work; oc.fillRect(X(0), Y(-5), gap*p, 10*p);
     }
-    // ambolt og spindel
+    // ambolt og spindel, med mørkere målflater
     cyl(oc, X(-G.anLen), Y(-G.anR), G.anLen*p, 2*G.anR*p, P.krom);
     cyl(oc, X(gap), Y(-G.spR), (hubL-gap)*p, 2*G.spR*p, P.krom);
-    oc.strokeStyle = 'rgba(0,0,0,.4)'; oc.lineWidth = 1;
-    oc.beginPath(); oc.moveTo(X(0), Y(-G.anR)); oc.lineTo(X(0), Y(G.anR)); oc.moveTo(X(gap), Y(-G.spR)); oc.lineTo(X(gap), Y(G.spR)); oc.stroke();
-    // lås: skrue med spor og liten spak
-    const lx = hubL + G.hubLen*0.53, lr = 4.6;
-    oc.fillStyle = '#5a5c5e';
-    oc.save(); oc.translate(X(lx), Y(0)); oc.rotate(Math.PI/4);
-    oc.fillRect(0, -1.1*p, (lr+3)*p, 2.2*p); oc.restore();
-    oc.beginPath(); oc.arc(X(lx), Y(0), lr*p, 0, 7); oc.fillStyle = '#e4e6e7'; oc.fill();
-    oc.lineWidth = Math.max(1.5, .7*p); oc.strokeStyle = '#5a5c5e'; oc.stroke();
-    oc.beginPath(); oc.arc(X(lx), Y(0), (lr-1.3)*p, 0, 7); oc.fillStyle = '#c9cbcd'; oc.fill();
-    oc.strokeStyle = '#4a4c4e'; oc.lineWidth = Math.max(1.5, .9*p);
-    oc.beginPath(); oc.moveTo(X(lx-2.3), Y(2.3)); oc.lineTo(X(lx+2.3), Y(-2.3)); oc.stroke();
-    // hylse med skala
+    oc.fillStyle = 'rgba(60,66,72,.55)';
+    oc.fillRect(X(0)-.6*p, Y(-G.anR), .6*p, 2*G.anR*p);
+    oc.fillRect(X(gap), Y(-G.spR), .6*p, 2*G.spR*p);
+    // krage der spindelen går inn i lagerhuset
+    cyl(oc, X(hubL-1.3), Y(-5.4), 1.3*p, 10.8*p, P.krom);
+    oc.strokeStyle = 'rgba(0,0,0,.45)'; oc.lineWidth = lw; oc.strokeRect(X(hubL-1.3), Y(-5.4), 1.3*p, 10.8*p);
+
+    // lås: ring med knott (+) og spak ned mot høyre
+    const lx = hubL + 4.0 + G.hubLen*0.12, ly = -0.4, lr = 4.4;
+    const sp = [[lx+1.6, ly+2.6], [lx+5.6, ly+10]];
+    oc.lineCap = 'round';
+    oc.strokeStyle = 'rgba(0,0,0,.5)'; oc.lineWidth = 2.8*p;
+    oc.beginPath(); oc.moveTo(X(sp[0][0]), Y(sp[0][1])); oc.lineTo(X(sp[1][0]), Y(sp[1][1])); oc.stroke();
+    oc.strokeStyle = '#d9dde0'; oc.lineWidth = 2.8*p - 2*lw;
+    oc.stroke(); oc.lineCap = 'butt';
+    oc.beginPath(); oc.arc(X(lx), Y(ly), lr*p, 0, 7);
+    oc.fillStyle = grad(oc, Y(ly-lr), Y(ly+lr), P.krom); oc.fill();
+    oc.strokeStyle = 'rgba(0,0,0,.5)'; oc.lineWidth = lw; oc.stroke();
+    oc.beginPath(); oc.arc(X(lx), Y(ly), 2.9*p, 0, 7); oc.fillStyle = '#ffffff'; oc.fill();
+    oc.strokeStyle = '#2b2d2f'; oc.lineWidth = Math.max(1.2, .55*p); oc.stroke();
+    oc.lineWidth = Math.max(1.5, .75*p);
+    oc.beginPath(); oc.moveTo(X(lx-1.6), Y(ly)); oc.lineTo(X(lx+1.6), Y(ly)); oc.moveTo(X(lx), Y(ly-1.6)); oc.lineTo(X(lx), Y(ly+1.6)); oc.stroke();
+
+    // hylse med skala: hele mm over linja, halve mm under, 0–25
     const te = hubE + G.zero + v;
     cyl(oc, X(hubE), Y(-G.slR), (te-hubE+1)*p, 2*G.slR*p, P.krom);
-    oc.strokeStyle = K.ink; oc.lineWidth = 1;
-    oc.beginPath(); oc.moveTo(X(hubE+G.zero-0.5), Y(0)); oc.lineTo(X(te), Y(0)); oc.stroke();
+    oc.strokeStyle = K.ink; oc.lineWidth = Math.max(.8, .18*p);
+    oc.beginPath(); oc.moveTo(X(hubE+G.zero-1.2), Y(0)); oc.lineTo(X(te), Y(0)); oc.stroke();
     if(p >= 2.2){
       oc.fillStyle = K.ink; oc.font = `600 ${Math.max(7,1.6*p)}px Barlow, sans-serif`; oc.textAlign='center'; oc.textBaseline='bottom';
       for(let m=0; m<=25 && hubE+G.zero+m <= te; m++){
         const x = hubE+G.zero+m;
-        oc.beginPath(); oc.moveTo(X(x), Y(0)); oc.lineTo(X(x), Y(m%5?-1:-1.6)); oc.stroke();
-        if(m<25 && x+0.5 <= te){ oc.beginPath(); oc.moveTo(X(x+0.5), Y(0)); oc.lineTo(X(x+0.5), Y(1)); oc.stroke(); }
-        if(m%5===0 && p>=2.6) oc.fillText(String(m+R0.off), X(x), Y(-1.9));
+        oc.beginPath(); oc.moveTo(X(x), Y(0)); oc.lineTo(X(x), Y(m%5?-1.1:-1.7)); oc.stroke();
+        if(m<25 && x+0.5 <= te){ oc.beginPath(); oc.moveTo(X(x+0.5), Y(0)); oc.lineTo(X(x+0.5), Y(1.1)); oc.stroke(); }
+        if(m%5===0 && p>=2.6) oc.fillText(String(m+R0.off), X(x), Y(-2.0));
       }
     }
-    // trommel: skråkant + lyst gradert bånd
-    const xb = te + G.bevel, xband = te + G.band;
+    // trommel: konisk gradert del 0–50
+    const xband = te + G.band;
     oc.fillStyle = grad(oc, Y(-G.thR), Y(G.thR), P.band);
-    oc.beginPath(); oc.moveTo(X(te),Y(-G.edgeR)); oc.lineTo(X(xb),Y(-G.thR)); oc.lineTo(X(xband),Y(-G.thR));
-    oc.lineTo(X(xband),Y(G.thR)); oc.lineTo(X(xb),Y(G.thR)); oc.lineTo(X(te),Y(G.edgeR)); oc.closePath(); oc.fill();
-    oc.strokeStyle = 'rgba(0,0,0,.35)'; oc.lineWidth = 1; oc.stroke();
-    oc.strokeStyle = K.steelEdge; oc.beginPath(); oc.moveTo(X(xb),Y(-G.thR)); oc.lineTo(X(xb),Y(G.thR)); oc.stroke();
+    oc.beginPath(); oc.moveTo(X(te),Y(-G.edgeR)); oc.lineTo(X(xband),Y(-G.thR));
+    oc.lineTo(X(xband),Y(G.thR)); oc.lineTo(X(te),Y(G.edgeR)); oc.closePath(); oc.fill();
+    oc.strokeStyle = 'rgba(0,0,0,.45)'; oc.lineWidth = lw; oc.stroke();
     if(p >= 2.2){
       const t = anim % 50;
       oc.strokeStyle = K.ink; oc.fillStyle = K.ink; oc.textAlign='left'; oc.textBaseline='middle';
       for(let k=0;k<50;k++){
         const a = (k - t)/50*2*Math.PI, c = Math.cos(a); if(c<=0.1) continue;
-        const y = -G.thR*Math.sin(a), major = k%5===0;
-        oc.globalAlpha = Math.min(1, c*1.4); oc.lineWidth = major?1.1:0.7;
-        oc.beginPath(); oc.moveTo(X(te+0.3), Y(y)); oc.lineTo(X(te+(major?2.4:1.6)), Y(y)); oc.stroke();
+        const y = -G.edgeR*Math.sin(a), major = k%5===0;
+        oc.globalAlpha = Math.min(1, c*1.4); oc.lineWidth = major?Math.max(1,.22*p):Math.max(.7,.15*p);
+        oc.beginPath(); oc.moveTo(X(te+0.2), Y(y)); oc.lineTo(X(te+(major?2.2:1.5)), Y(y)); oc.stroke();
         if(major && p>=2.6){
-          oc.save(); oc.translate(X(te+2.9), Y(y)); oc.scale(1,c);
-          oc.font = `600 ${Math.max(7,1.5*p)}px Barlow, sans-serif`; oc.fillText(String(k),0,0); oc.restore();
+          oc.save(); oc.translate(X(te+2.6), Y(y*1.06)); oc.scale(1,c);
+          oc.font = `600 ${Math.max(7,1.4*p)}px Barlow, sans-serif`; oc.fillText(String(k),0,0); oc.restore();
         }
       }
       oc.globalAlpha = 1;
     }
-    // trommelkropp
+    // blank trommelkropp og riflet del
     const xk = xband + G.body;
-    cyl(oc, X(xband), Y(-G.thR), G.body*p, 2*G.thR*p, P.kropp);
-    // riflet hylse (litt større)
-    cyl(oc, X(xk), Y(-G.knR), G.knurl*p, 2*G.knR*p, P.rifl);
-    oc.strokeStyle = 'rgba(0,0,0,.28)'; oc.lineWidth = 1;
-    for(let x = xk+0.8; x < xk+G.knurl; x += 1.1){ oc.beginPath(); oc.moveTo(X(x), Y(-G.knR+0.6)); oc.lineTo(X(x), Y(G.knR-0.6)); oc.stroke(); }
-    oc.strokeStyle = K.bodyLo; oc.strokeRect(X(xk), Y(-G.knR), G.knurl*p, 2*G.knR*p);
-    // skralle
+    cyl(oc, X(xband), Y(-G.thR), G.body*p, 2*G.thR*p, P.krom);
+    oc.strokeStyle = 'rgba(0,0,0,.45)'; oc.lineWidth = lw; oc.strokeRect(X(xband), Y(-G.thR), G.body*p, 2*G.thR*p);
+    knurl(oc, X(xk), Y(-G.knR), G.knurl*p, 2*G.knR*p, 1.25*p, .9*p);
+    // skralle: hals med hull og riflet knott
     const xc = xk + G.knurl;
     cyl(oc, X(xc), Y(-G.neckR), G.neckLen*p, 2*G.neckR*p, P.krom);
+    oc.beginPath(); oc.arc(X(xc+G.neckLen*0.15), Y(0), Math.max(1.5,.4*p), 0, 7); oc.fillStyle = K.ink; oc.fill();
     const xr = xc + G.neckLen;
-    cyl(oc, X(xr), Y(-G.raR), G.raLen*p, 2*G.raR*p, P.rifl);
-    oc.strokeStyle = 'rgba(0,0,0,.18)';
-    for(let x = xr+1; x < xr+G.raLen; x += 1.3){ oc.beginPath(); oc.moveTo(X(x), Y(-G.raR+0.5)); oc.lineTo(X(x), Y(G.raR-0.5)); oc.stroke(); }
+    knurl(oc, X(xr), Y(-G.raR), G.raLen*p, 2*G.raR*p, 1.0*p, .8*p);
     // lupe-markering
     oc.strokeStyle=C.accent; oc.lineWidth=1.5; oc.setLineDash([3,3]);
     oc.strokeRect(X(te-6), Y(-G.thR)-2, 12*p, 2*G.thR*p+4); oc.setLineDash([]);
     // etiketter med strek ned til delen
     oc.font=`600 ${W<500?11:12}px Barlow, sans-serif`; oc.textAlign='center'; oc.textBaseline='bottom';
-    const labels = [[-G.anLen/2,'ambolt',-G.anR],[(Math.max(gap,0)+hubL)/2,'spindel',-G.spR],[lx,'lås',-lr],[(hubE+te)/2,'hylse',-G.slR],[te+G.band+G.body/2,'trommel',-G.thR],[xr+G.raLen/2,'skralle',-G.raR]];
-    const rows = [Y(G.hubTop)-6, Y(G.hubTop)-22], lastR = [-1e9,-1e9];
+    const labels = [[-G.anLen/2,'ambolt',-G.anR],[(Math.max(gap,0)+hubL)/2,'spindel',-G.spR],[lx,'lås',ly-lr],[(hubE+te)/2,'hylse',-G.slR],[xband+G.body/2,'trommel',-G.thR],[xr+G.raLen/2,'skralle',-G.raR]];
+    const rows = [Y(-G.knR)-6, Y(-G.knR)-22], lastR = [-1e9,-1e9];
     labels.forEach(([x,s,ty])=>{
       const px = X(x), w = oc.measureText(s).width;
       if(px-w/2 < 2 || px+w/2 > W-2) return;
