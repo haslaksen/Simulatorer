@@ -272,7 +272,7 @@ main.wrap.mer-on>#practice,main.wrap.mer-on>#free{display:none}
         <li>Finn den ene noniusstreken som står i flukt med en strek på hovedskalaen.</li>
         <li>Gang nummeret på den streken med oppløsningen (f.eks. 7 × 0,05 = 0,35 mm) og legg det til heltallet.</li>
       </ol>
-      <p>Tallene på hovedskalaen er centimeter: 1 betyr 10 mm, 2 betyr 20 mm. Tallene på noniusen er tideler: 3 betyr 0,3 mm.</p>
+      <p>Tallene på hovedskalaen er millimeter: 10, 20, 30 mm osv. Tallene på noniusen er tideler: 3 betyr 0,3 mm.</p>
     </div>
     <div>
       <h2>Noniustyper</h2>
@@ -320,7 +320,7 @@ function caliper(p,o){
   for(let i=0;i<=MAX;i++){
     const len=i%10===0?4.4:i%5===0?3.2:2.2;
     g+=`<line class="tk" x1="${i}" y1="10.5" x2="${i}" y2="${10.5-len}"/>`;
-    if(i%10===0) g+=`<text class="lbl" x="${i}" y="5.3" font-size="3.6" text-anchor="middle">${i/10}</text>`;
+    if(i%10===0) g+=`<text class="lbl" x="${i}" y="5.3" font-size="3.6" text-anchor="middle">${i}</text>`;
   }
   // fast del: nebb oppe, hode, kjeft nede
   g+=`<path class="edge" d="M-7 -21 H-4.6 C-3.6 -15 -3 -10 -3 -6.5 V60 L-4.2 59 Q-8.5 52 -10.5 45 L-17 24 V-6.5 H-7 Z" ${ST}/>`;
@@ -400,7 +400,7 @@ function check(e){
   if(!S.answered){S.tries++; if(ok)S.right++; S.answered=true; score();}
   if(ok){S.showKey=true;fb.innerHTML=`<p class="msg ok">Riktig! Skyvelæren viser ${fmt(S.v)} mm.</p>`+calc();render();return;}
   const d=decomp(S.v); let hint;
-  if(Math.floor(u/100)!==d.m) hint='Sjekk hele millimeter. Se på hovedskalaen rett til venstre for nullstreken på noniusen. Husk at tallene der er centimeter.';
+  if(Math.floor(u/100)!==d.m) hint='Sjekk hele millimeter. Se på hovedskalaen rett til venstre for nullstreken på noniusen.';
   else if(u%S.res!==0) hint=`Hele millimeter stemmer, men med ${rs()} mm nonius må desimalene gå opp i ${rs()}.`;
   else hint='Hele millimeter stemmer. Sjekk desimalene: finn noniusstreken som flukter best med en strek på hovedskalaen. Zoom inn i lupen.';
   fb.innerHTML=`<p class="msg bad">Ikke riktig ennå. ${hint}</p>`;
