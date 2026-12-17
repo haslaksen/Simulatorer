@@ -48,7 +48,7 @@
 :root{--lk-w:1000px}
 :root[data-theme]{--bg:var(--lk-bg);--panel:var(--lk-panel);--fg:var(--lk-ink);--muted:var(--lk-muted);--line:var(--lk-line);--accent:var(--lk-orange);--accent-ink:var(--lk-on-accent);--ok:var(--lk-green);--bad:var(--lk-red);--chip:var(--lk-steel-soft);--lens:var(--lk-orange);--display:var(--lk-font);--body:var(--lk-font);--mono:var(--lk-mono);}
 .wrap > header{display:none!important}
-svg .lbl,svg .vlbl{font-family:"Barlow Condensed","Arial Narrow",sans-serif}</style><!--lk:head-slutt--></head><body><!--lk:start-->
+svg .lbl,svg .vlbl{font-family:"Barlow",Arial,sans-serif;font-weight:500!important}</style><!--lk:head-slutt--></head><body><!--lk:start-->
 <div class="lk-top" role="banner">
   <a class="lk-brand" href="index.html">Simulator · <span>Skyvelære</span></a>
   <nav class="lk-nav"><a href="#mer" id="lkSlikLink">Slik gjør du</a><a id="lkSimLink" href="#simulator">Simulator</a><a href="index.html">Alle simulatorer</a></nav>
@@ -67,7 +67,7 @@ svg .lbl,svg .vlbl{font-family:"Barlow Condensed","Arial Narrow",sans-serif}</st
 <title>Skyvelære-simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: one-column workbench — caliper overview, loupe on the vernier, then task panel and reading guide */
 :root{
@@ -171,6 +171,7 @@ td{font-family:var(--mono)}
 .lens{fill:none;stroke:var(--lens);stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
 .wk{stroke:var(--work-lo);stroke-width:1;vector-effect:non-scaling-stroke}
 .knurl{stroke:var(--steel-lo);stroke-width:1;vector-effect:non-scaling-stroke}
+.dl{stroke:var(--edge);stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 /* Liten PC: oppgaven står til høyre for skyvelæra, så begge synes uten å rulle */
 @media (min-width:1000px){
@@ -310,42 +311,57 @@ function defs(p){return `<defs>
 </defs>`;}
 
 function caliper(p,o){
+  // Tegnet etter Håkons malfigur (2026-12-17). Formene står i malens mål; DY flytter dem så nullstreken møter noniusen ved y=10,5.
   const C=c(),x=S.v/100,s=C.L/C.n,d=decomp(S.v);
-  let g=defs(p);
-  const Lv=C.L,W=Lv+11,ls=x+(Lv+5)/2,e=MAX+12+x,ST=`fill="url(#${p}st)"`;
-  // Målflatene står 3 mm til venstre for nullstrekene, som på en ekte skyvelære
-  if(S.mode==='practice'&&x>0) g+=`<rect class="wk" x="-3" y="26" width="${x}" height="24" fill="url(#${p}wk)"/>`;
-  g+=`<path class="edge" d="M${MAX+8} 7 H${Math.max(MAX+12,e-5)} V7.8 H${e} V9.5 H${MAX+8} Z" ${ST}/>`;
-  g+=`<rect class="edge" x="-14" y="0" width="${MAX+26}" height="18" rx="1" ${ST}/>`;
+  const ST=`fill="url(#${p}st)"`, SV=`fill="url(#${p}sv)"`;
+  const e=211.9+x;
+  let g=defs(p)+`<defs><linearGradient id="${p}sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--steel-lo)"/><stop offset=".45" style="stop-color:var(--steel-hi)"/><stop offset="1" style="stop-color:var(--steel)"/></linearGradient>
+<pattern id="${p}kn" width=".6" height=".6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".6" height=".6" style="fill:var(--steel-hi)"/><path d="M0 0H.6M0 0V.6" style="stroke:var(--steel-lo)" stroke-width=".16"/></pattern></defs>`;
+  // Målflatene på kjeftene står 3,2 mm til venstre for nullstrekene
+  if(S.mode==='practice'&&x>0) g+=`<rect class="wk" x="-3.2" y="24" width="${x}" height="20" fill="url(#${p}wk)"/>`;
+  g+=`<g transform="translate(0 .6)">`;
+  // dybdestang
+  g+=`<path class="edge" d="M212 3.2 H${e-4.2} L${e-3.7} 4.8 H${e} V6.6 H212 Z" ${ST}/>`;
+  // fast hode: nebb oppe og kjeft nede (spiss tupp ved målflata)
+  g+=`<path class="edge" d="M-18.1 -1.5 V-5.1 H-15.4 Q-15 -4.6 -14.5 -4.6 H-14.2 Q-13.7 -4.6 -13.5 -5.1 H-11.1 V-10.1 H-12.1 V-21.1 C-9 -20.4 -5.1 -16.4 -5.1 -10.3 V-1.5 Z" ${SV}/>`;
+  g+=`<path class="dl" d="M-7.1 -15.6 V-7.3 H-10.6 V-5.1" fill="none"/>`;
+  g+=`<path class="edge" d="M-18.1 11.4 V18.2 L-9.2 44.2 Q-7.6 47.5 -5.2 47.5 H-3.2 V20.9 H-4.3 V11.4 Z" ${SV}/>`;
+  g+=`<path class="dl" d="M-8.7 44.9 L-8.3 39.3 Q-5.8 38.6 -3.2 38.4" fill="none"/>`;
+  // skinne med skruer
+  g+=`<rect class="edge" x="-18.1" y="-1.45" width="230.6" height="12.85" ${ST}/>`;
+  g+=`<path class="dl" d="M-18.1 0.05 H212.5 M-18.1 10.2 H212.5" fill="none"/>`;
+  for(const yy of [1.4,8.3]) g+=`<circle class="edge" cx="208.4" cy="${yy}" r="1.35" ${ST}/><path class="dl" d="M207.6 ${yy+.8} L209.2 ${yy-.8}"/>`;
+  g+=`</g>`;
+  // hovedskala (mm)
   for(let i=0;i<=MAX;i++){
-    const len=i%10===0?4.4:i%5===0?3.2:2.2;
+    const len=i%10===0?3.7:i%5===0?2.5:1.6;
     g+=`<line class="tk" x1="${i}" y1="10.5" x2="${i}" y2="${10.5-len}"/>`;
-    if(i%10===0) g+=`<text class="lbl" x="${i}" y="5.3" font-size="3.6" text-anchor="middle">${i}</text>`;
+    if(i%10===0) g+=`<text class="lbl" x="${i}" y="5.9" font-size="3.6" text-anchor="middle">${i}</text>`;
   }
-  // fast del (som malen): nebb med frigang, hode over skinna, kjeft med avsats og smal tupp
-  g+=`<path class="edge" d="M-7 -21 H-5.2 L-3 -9 V25 L-3.7 25.6 L-3 26.2 V60.4 Q-3.4 61 -4 60.5 L-9.6 51 L-15.6 31.5 L-17 29.5 V-6.5 H-7 V-8 L-6.3 -8.6 L-7 -9.2 Z" ${ST}/>`;
-  // skruer i enden av skinna
-  for(const yy of [3.4,14.6]) g+=`<circle class="edge" cx="${MAX+9.6}" cy="${yy}" r="1" ${ST}/><line class="knurl" x1="${MAX+8.9}" y1="${yy}" x2="${MAX+10.3}" y2="${yy}"/>`;
-  // glider: nebb, kjeft, tommelhjul, låseskrue, ramme
-  g+=`<path class="edge" d="M${x-9.2} -21 H${x-7} V-6.6 L${x-7.7} -6 L${x-7} -5.4 V-5 H${x-3} V0 H${x-12.4} L${x-12.4} -6 Z" ${ST}/>`;
-  g+=`<path class="edge" d="M${x-3} 24 V25 L${x-2.3} 25.6 L${x-3} 26.2 V60.4 Q${x-2.6} 61 ${x-2} 60.5 L${x+2} 52 L${x+8} 30 V24 Z" ${ST}/>`;
-  const wx=x+Lv+3.6;
-  g+=`<circle class="edge" cx="${wx}" cy="24" r="4.4" ${ST}/>`;
-  for(let a=-3.6;a<=3.61;a+=0.9) g+=`<line class="knurl" x1="${wx+a}" y1="24" x2="${wx+a}" y2="${24+Math.sqrt(Math.max(0,4.4*4.4-a*a))-0.4}"/>`;
-  g+=`<rect class="edge" x="${ls-2.6}" y="-8.4" width="5.2" height="3.4" rx=".6" ${ST}/>`;
-  for(const a of [-1.8,-.9,0,.9,1.8]) g+=`<line class="knurl" x1="${ls+a}" y1="-8" x2="${ls+a}" y2="-5.4"/>`;
-  g+=`<rect class="edge" x="${x-3}" y="-5" width="${W}" height="6.2" rx=".8" ${ST}/>`;
-  g+=`<rect class="edge" x="${x-3}" y="10.5" width="${W}" height="13.5" rx=".8" ${ST}/>`;
-  g+=`<rect class="plate" x="${x-1.2}" y="10.5" width="${Lv+3.4}" height="8.4"/>`;
-  g+=`<text class="small" x="${x+Lv+5}" y="22.4" font-size="1.7" text-anchor="end">${rs()} mm</text>`;
+  g+=`<g transform="translate(0 .6)">`;
+  // glider: nebb med blokk, kjeft, tommelhjul, topp med låseskrue, noniusplate
+  g+=`<path class="edge" d="M${x-15.2} -1.5 V-10.3 C${x-15.2} -16.4 ${x-11.6} -20.4 ${x-8} -21.1 V-10.1 H${x-8.8} V-5.1 H${x-2.1} V-1.5 Z" ${SV}/>`;
+  g+=`<path class="dl" d="M${x-11.3} -15.6 V-7.3 H${x-9.2} V-5.1 M${x-7.1} -5.1 V-1.5" fill="none"/>`;
+  g+=`<path class="edge" d="M${x-2.1} 17.9 V21.2 H${x-3.2} V47.5 H${x-1.5} Q${x+1} 47.5 ${x+2.4} 44.4 L${x+11.3} 17.9 Z" ${SV}/>`;
+  g+=`<path class="dl" d="M${x+2.1} 44.9 L${x+1.8} 39.3 Q${x-.6} 38.5 ${x-3.2} 38.4" fill="none"/>`;
+  const wx=x+45.4, wy=15.7, R=6;
+  let t='';for(let k=0;k<=72;k++){const a=k/72*Math.PI*2, r=k%2?R:R-.45;t+=(k?'L':'M')+(wx+r*Math.cos(a)).toFixed(2)+' '+(wy+r*Math.sin(a)).toFixed(2);}
+  g+=`<path class="edge" d="${t}Z" ${SV}/>`;
+  g+=`<rect class="edge" x="${x-2.1}" y="-5.1" width="53.6" height="6.75" ${ST}/>`;
+  g+=`<path class="dl" d="M${x-2.1} -3.7 H${x+51.5}" fill="none"/>`;
+  g+=`<rect class="edge" x="${x+23.4}" y="-7" width="2.2" height="2" ${ST}/>`;
+  g+=`<rect class="edge" x="${x+21.1}" y="-10.5" width="7" height="3.7" rx="1" fill="url(#${p}kn)"/>`;
+  g+=`<path class="edge" d="M${x-2.1} 9.9 H${x+51.5} V15.7 H${x+11.3} V17.9 H${x-2.1} Z" ${ST}/>`;
+  g+=`<path class="dl" d="M${x-2.1} 14.5 H${x+51.5} M${x-2.1} 15.7 H${x+11.3}" fill="none"/>`;
+  g+=`</g>`;
   for(let j=0;j<=C.n;j++){
-    const px=x+j*s,lab=(j*S.res)%10===0,len=j===0?3.6:lab?3.0:2.0;
+    const px=x+j*s,lab=(j*S.res)%10===0,len=j===0?2.6:lab?1.9:1.3;
     g+=`<line class="tk" x1="${px}" y1="10.5" x2="${px}" y2="${10.5+len}"/>`;
-    if(lab) g+=`<text class="vlbl" x="${px}" y="17" font-size="2.3" text-anchor="middle">${j*S.res/10}</text>`;
+    if(lab) g+=`<text class="vlbl" x="${px}" y="14.6" font-size="2.1" text-anchor="middle">${j*S.res/10}</text>`;
   }
   if(showing()){
     const hx=d.hit, vx=x+d.i*s;
-    g+=`<line class="hl" x1="${hx}" y1="10.5" x2="${hx}" y2="6"/><line class="hl" x1="${vx}" y1="10.5" x2="${vx}" y2="14.2"/>`;
+    g+=`<line class="hl" x1="${hx}" y1="10.5" x2="${hx}" y2="6.8"/><line class="hl" x1="${vx}" y1="10.5" x2="${vx}" y2="13.1"/>`;
     g+=`<path class="hlm" d="M${hx-0.8} 1.2 H${hx+0.8} L${hx} 2.4 Z"/>`;
   }
   return g;
@@ -355,16 +371,16 @@ function loupeGeom(){
   // Fit so the full height from main-scale numbers to vernier numbers (SPAN mm) shows at 1x on every nonius type
   const pc=window.innerWidth>=1100&&!document.documentElement.classList.contains('lk-big');
   const rest=window.innerHeight-(box.getBoundingClientRect().top+window.scrollY)-26;
-  const SPAN=18.2, cap=pc?Math.max(120,Math.min(300,rest)):Math.max(170,Math.min(280,window.innerHeight*.38));
+  const SPAN=15.6, cap=pc?Math.max(120,Math.min(300,rest)):Math.max(170,Math.min(280,window.innerHeight*.38));
   const W=box.clientWidth||600, fit=Math.min(W/(c().L+12),cap/SPAN), ppm=fit*S.z;
   const H=pc?Math.min(SPAN*ppm,cap):Math.min(SPAN*ppm,Math.max(cap,window.innerHeight*.6));
   const w=W/ppm,h=H/ppm,cx=S.v/100+S.off;
-  const y0=h>=SPAN?0.3:Math.max(0.3,Math.min(11.5-h/2,18.5-h));
+  const y0=h>=SPAN?0.3:Math.max(0.3,Math.min(11.5-h/2,15.9-h));
   return{W,H,w,h,x0:cx-w/2,y0,ppm};
 }
 
 function render(){
-  ov.setAttribute('viewBox',`-22 -25 ${MAX+34} 87`);
+  ov.setAttribute('viewBox',`-22 -23 ${MAX+34} 74`);
   const L=loupeGeom();
   ov.innerHTML=caliper('o')+`<rect class="lens" x="${L.x0}" y="${L.y0}" width="${L.w}" height="${L.h}" rx=".6"/>`;
   ov.classList.toggle('drag',S.mode==='free');
