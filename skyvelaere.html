@@ -317,14 +317,14 @@ function caliper(p,o){
   const e=211.9+x;
   let g=defs(p)+`<defs><linearGradient id="${p}sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--steel-lo)"/><stop offset=".45" style="stop-color:var(--steel-hi)"/><stop offset="1" style="stop-color:var(--steel)"/></linearGradient>
 <pattern id="${p}kn" width=".6" height=".6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".6" height=".6" style="fill:var(--steel-hi)"/><path d="M0 0H.6M0 0V.6" style="stroke:var(--steel-lo)" stroke-width=".16"/></pattern></defs>`;
-  // Målflatene på kjeftene står 3,2 mm til venstre for nullstrekene
+  // Målflatene på kjeftene står 3,2 mm til venstre for nullstrekene, på nebbene 10,1 mm (begge viser samme mål)
   if(S.mode==='practice'&&x>0) g+=`<rect class="wk" x="-3.2" y="24" width="${x}" height="20" fill="url(#${p}wk)"/>`;
   g+=`<g transform="translate(0 .6)">`;
   // dybdestang
   g+=`<path class="edge" d="M212 3.2 H${e-4.2} L${e-3.7} 4.8 H${e} V6.6 H212 Z" ${ST}/>`;
   // fast hode: nebb oppe og kjeft nede (spiss tupp ved målflata)
-  g+=`<path class="edge" d="M-18.1 -1.5 V-5.1 H-15.4 Q-15 -4.6 -14.5 -4.6 H-14.2 Q-13.7 -4.6 -13.5 -5.1 H-11.1 V-10.1 H-12.1 V-21.1 C-9 -20.4 -5.1 -16.4 -5.1 -10.3 V-1.5 Z" ${SV}/>`;
-  g+=`<path class="dl" d="M-7.1 -15.6 V-7.3 H-10.6 V-5.1" fill="none"/>`;
+  g+=`<path class="edge" d="M-18.1 -1.5 V-5.1 H-13.4 Q-13 -4.6 -12.5 -4.6 H-12.2 Q-11.7 -4.6 -11.5 -5.1 H-9.1 V-10.1 H-10.1 V-21.1 C-7 -20.4 -3.1 -16.4 -3.1 -10.3 V-1.5 Z" ${SV}/>`;
+  g+=`<path class="dl" d="M-5.1 -15.6 V-7.3 H-8.6 V-5.1" fill="none"/>`;
   g+=`<path class="edge" d="M-18.1 11.4 V18.2 L-9.2 44.2 Q-7.6 47.5 -5.2 47.5 H-3.2 V20.9 H-4.3 V11.4 Z" ${SV}/>`;
   g+=`<path class="dl" d="M-8.7 44.9 L-8.3 39.3 Q-5.8 38.6 -3.2 38.4" fill="none"/>`;
   // skinne med skruer
@@ -340,8 +340,8 @@ function caliper(p,o){
   }
   g+=`<g transform="translate(0 .6)">`;
   // glider: nebb med blokk, kjeft, tommelhjul, topp med låseskrue, noniusplate
-  g+=`<path class="edge" d="M${x-15.2} -1.5 V-10.3 C${x-15.2} -16.4 ${x-11.6} -20.4 ${x-8} -21.1 V-10.1 H${x-8.8} V-5.1 H${x-2.1} V-1.5 Z" ${SV}/>`;
-  g+=`<path class="dl" d="M${x-11.3} -15.6 V-7.3 H${x-9.2} V-5.1 M${x-7.1} -5.1 V-1.5" fill="none"/>`;
+  g+=`<path class="edge" d="M${x-17.3} -1.5 V-10.3 C${x-17.3} -16.4 ${x-13.7} -20.4 ${x-10.1} -21.1 V-10.1 H${x-10.9} V-5.1 H${x-2.1} V-1.5 Z" ${SV}/>`;
+  g+=`<path class="dl" d="M${x-13.4} -15.6 V-7.3 H${x-11.3} V-5.1 M${x-7.1} -5.1 V-1.5" fill="none"/>`;
   g+=`<path class="edge" d="M${x-2.1} 17.9 V21.2 H${x-3.2} V47.5 H${x-1.5} Q${x+1} 47.5 ${x+2.4} 44.4 L${x+11.3} 17.9 Z" ${SV}/>`;
   g+=`<path class="dl" d="M${x+2.1} 44.9 L${x+1.8} 39.3 Q${x-.6} 38.5 ${x-3.2} 38.4" fill="none"/>`;
   const wx=x+45.4, wy=15.7, R=6;
